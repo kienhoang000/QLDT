@@ -1,0 +1,470 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - STU Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/datn.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.pjax/2.0.1/jquery.pjax.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
+
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --sidebar-mini-width: 85px;
+            --primary-gradient: linear-gradient(135deg, #0d6efd 0%, #00c6ff 100%);
+            --hover-bg: #f8fafc;
+        }
+
+        body {
+            overflow: hidden;
+            background-color: #f4f7f6;
+        }
+
+        #adminSidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.04);
+            z-index: 1000;
+            white-space: nowrap;
+            overflow-x: hidden;
+        }
+
+        .sidebar-header {
+            flex: 0 0 75px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sidebar-menu {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 15px 12px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap !important;
+        }
+
+        .sidebar-footer {
+            flex: 0 0 auto;
+            padding: 20px 15px;
+            background: #ffffff;
+            border-top: 1px solid #f1f5f9;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.02);
+        }
+
+        .sidebar-menu .nav-link {
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: #64748b !important;
+            font-weight: 600;
+            padding: 12px 16px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+            .sidebar-menu .nav-link i {
+                transition: all 0.3s ease;
+                font-size: 1.25rem;
+            }
+
+            .sidebar-menu .nav-link:hover,
+            .sidebar-menu .nav-link.active {
+                background: var(--primary-gradient);
+                color: #ffffff !important;
+                box-shadow: 0 6px 15px rgba(13, 110, 253, 0.25);
+                transform: translateX(5px);
+            }
+
+                .sidebar-menu .nav-link:hover i,
+                .sidebar-menu .nav-link.active i {
+                    color: #ffffff !important;
+                    transform: scale(1.1);
+                }
+
+        .user-profile-card {
+            background: var(--hover-bg);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+            .user-profile-card:hover {
+                background: #ffffff;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+                border-color: #0d6efd;
+            }
+
+            /* Bánh răng xuất hiện khi hover */
+            .user-profile-card .profile-gear {
+                position: absolute;
+                right: 15px;
+                color: #adb5bd;
+                transition: all 0.3s ease;
+                opacity: 0.5;
+            }
+
+            .user-profile-card:hover .profile-gear {
+                color: #0d6efd;
+                opacity: 1;
+                transform: rotate(90deg);
+            }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        /* MINI SIDEBAR */
+        #adminSidebar.sidebar-mini {
+            width: var(--sidebar-mini-width);
+        }
+
+            #adminSidebar.sidebar-mini .sidebar-text, #adminSidebar.sidebar-mini .profile-gear {
+                display: none !important;
+                opacity: 0;
+            }
+
+            #adminSidebar.sidebar-mini .sidebar-header {
+                padding: 0;
+                justify-content: center;
+            }
+
+            #adminSidebar.sidebar-mini .brand-link {
+                display: none !important;
+            }
+
+            #adminSidebar.sidebar-mini .nav-link {
+                justify-content: center;
+                padding: 14px 0;
+            }
+
+                #adminSidebar.sidebar-mini .nav-link i {
+                    margin: 0 !important;
+                    font-size: 1.4rem;
+                }
+
+                #adminSidebar.sidebar-mini .nav-link:hover {
+                    transform: translateX(0) scale(1.1);
+                }
+
+            #adminSidebar.sidebar-mini .user-profile-card {
+                padding: 12px 0;
+                justify-content: center;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+            }
+
+                #adminSidebar.sidebar-mini .user-profile-card i.bi-person-circle {
+                    margin: 0 !important;
+                    font-size: 1.8rem;
+                }
+
+            #adminSidebar.sidebar-mini .sidebar-footer {
+                padding: 15px 10px;
+            }
+
+        /* NPROGRESS BAR */
+        #nprogress .bar {
+            background: #00c6ff !important;
+            height: 3px !important;
+        }
+
+        #nprogress .peg {
+            box-shadow: 0 0 10px #00c6ff, 0 0 5px #00c6ff !important;
+        }
+
+        #nprogress .spinner-icon {
+            border-top-color: #00c6ff !important;
+            border-left-color: #00c6ff !important;
+        }
+
+        #main-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #main-content::-webkit-scrollbar-thumb {
+            background: #adb5bd;
+            border-radius: 8px;
+        }
+
+        #main-content::-webkit-scrollbar-track {
+            background: #f4f7f6;
+        }
+    </style>
+</head>
+
+<body class="m-0 bg-light">
+
+    <div class="d-flex vh-100 w-100">
+
+        <aside id="adminSidebar">
+
+            <div class="sidebar-header">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="text-decoration-none d-flex align-items-center brand-link w-100">
+                    <div class="bg-primary bg-gradient p-2 rounded-3 me-2 d-flex align-items-center justify-content-center shadow-sm">
+                        <i class="bi bi-mortarboard-fill fs-5 text-white"></i>
+                    </div>
+                    <span class="fs-5 fw-bold text-dark sidebar-text mb-0 letter-spacing-1">STU PORTAL</span>
+                </a>
+                <button id="toggleSidebarBtn" class="btn btn-sm btn-light text-secondary border shadow-sm px-2 py-1 rounded-3">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+            </div>
+
+            <ul class="nav nav-pills flex-column sidebar-menu">
+                <li class="nav-item" title="Trang chủ">
+                    <a class="nav-link text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-grid-1x2-fill text-secondary me-3"></i>
+                        <span class="sidebar-text">Trang chủ tổng quan</span>
+                    </a>
+                </li>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item" title="Quản lý tài khoản">
+                        <a class="nav-link text-decoration-none" asp-controller="Accounts" asp-action="Index">
+                            <i class="bi bi-people-fill text-danger me-3"></i>
+                            <span class="sidebar-text">Quản lý tài khoản</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Quản lý Lớp học">
+                        <a class="nav-link text-decoration-none" asp-controller="Classes" asp-action="Index">
+                            <i class="bi bi-door-open-fill text-info me-3"></i>
+                            <span class="sidebar-text">Quản lý Lớp học</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Ôn luyện">
+                        <a class="nav-link text-decoration-none" asp-controller="Practice" asp-action="Index">
+                            <i class="bi bi-rocket-takeoff-fill text-success me-3"></i>
+                            <span class="sidebar-text">Phòng Ôn luyện</span>
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                {
+                    <li class="nav-item" title="Môn học">
+                        <a class="nav-link text-decoration-none" asp-controller="Subjects" asp-action="Index">
+                            <i class="bi bi-journal-text text-success me-3"></i>
+                            <span class="sidebar-text">Quản lý Môn học</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Chương / Bài học">
+                        <a class="nav-link text-decoration-none" asp-controller="Chapters" asp-action="Index">
+                            <i class="bi bi-book-half text-info me-3"></i>
+                            <span class="sidebar-text">Chương / Bài học</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Ngân hàng câu hỏi">
+                        <a class="nav-link text-decoration-none" asp-controller="Questions" asp-action="Index">
+                            <i class="bi bi-database-fill text-warning me-3"></i>
+                            <span class="sidebar-text">Ngân hàng câu hỏi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Đề thi">
+                        <a class="nav-link text-decoration-none" asp-controller="Exams" asp-action="Index">
+                            <i class="bi bi-file-earmark-text-fill text-danger me-3"></i>
+                            <span class="sidebar-text">Quản trị Đề thi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Chấm bài tự luận">
+                        <a class="nav-link text-decoration-none" asp-controller="GradeEssay" asp-action="Index">
+                            <i class="bi bi-journal-check text-primary me-3"></i>
+                            <span class="sidebar-text">Chấm bài tự luận</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Thống kê">
+                        <a class="nav-link text-decoration-none" asp-controller="Statistics" asp-action="Index">
+                            <i class="bi bi-graph-up-arrow text-primary me-3"></i>
+                            <span class="sidebar-text">Báo cáo Thống kê</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Kho đề cũ">
+                        <a class="nav-link text-decoration-none" asp-controller="PastExams" asp-action="Index">
+                            <i class="bi bi-archive-fill text-warning me-3"></i>
+                            <span class="sidebar-text">Kho tàng Đề cũ</span>
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("Student"))
+                {
+                    <li class="nav-item" title="Lịch sử thi của tôi">
+                        <a class="nav-link text-decoration-none" asp-controller="StudentResults" asp-action="Index">
+                            <i class="bi bi-clock-history text-danger me-3"></i>
+                            <span class="sidebar-text">Lịch sử thi của tôi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" title="Ôn luyện">
+                        <a class="nav-link text-decoration-none" asp-controller="Practice" asp-action="Index">
+                            <i class="bi bi-rocket-takeoff-fill text-success me-3"></i>
+                            <span class="sidebar-text">Phòng Ôn luyện</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <div class="sidebar-footer">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Profile" asp-action="Index" class="user-profile-card text-decoration-none" title="Cài đặt tài khoản & Mật khẩu">
+                        <i class="bi bi-person-circle text-primary fs-2 me-3"></i>
+                        <div class="sidebar-text overflow-hidden">
+                            <strong class="d-block text-dark text-truncate fs-6">@User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value</strong>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill small">Quản trị viên</span>
+                            }
+                            else if (User.IsInRole("Teacher"))
+                            {
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill small">Giảng viên</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 rounded-pill small fw-bold">Sinh viên</span>
+                            }
+                        </div>
+                        <i class="bi bi-gear-fill profile-gear fs-5"></i>
+                    </a>
+
+                    <a class="btn btn-danger w-100 fw-bold rounded-3 d-flex justify-content-center align-items-center shadow-sm" asp-controller="Auth" asp-action="Logout" data-pjax="false" title="Đăng xuất">
+                        <i class="bi bi-power me-2"></i> <span class="sidebar-text">Đăng xuất hệ thống</span>
+                    </a>
+                }
+                else
+                {
+                    <div class="user-profile-card">
+                        <i class="bi bi-person-circle text-secondary fs-2 me-3"></i>
+                        <div class="sidebar-text">
+                            <strong class="d-block text-dark">Khách truy cập</strong>
+                            <span class="badge bg-secondary rounded-pill small">Chưa đăng nhập</span>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary w-100 fw-bold rounded-3 d-flex justify-content-center align-items-center shadow-sm" asp-controller="Auth" asp-action="Login" data-pjax="false" title="Đăng nhập">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> <span class="sidebar-text">Đăng nhập</span>
+                    </a>
+                }
+            </div>
+
+        </aside>
+
+        <script>
+            if (localStorage.getItem('sidebar-mini') === 'true') { document.getElementById('adminSidebar').classList.add('sidebar-mini'); }
+        </script>
+
+        <div id="main-content" class="d-flex flex-column flex-grow-1" style="min-width: 0; height: 100vh; overflow-y: auto;">
+            <main id="pjax-container" class="flex-grow-1 px-4 pt-3 pb-4">
+                @RenderBody()
+                @await RenderSectionAsync("Scripts", required: false)
+            </main>
+
+            <footer class="border-top text-muted bg-white mt-auto py-3">
+                <div class="container-fluid text-center small fw-medium">
+                    &copy; 2026 - Hệ thống Quản lý Đề thi STU - Khoa Công nghệ Thông tin
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    @if (ViewData["HideChatbot"] as bool? != true)
+    {
+        <button class="btn btn-primary rounded-circle shadow-lg" id="ai-chat-btn" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; z-index: 9999; background: var(--primary-gradient); border: none;" onclick="toggleChat()">
+            <i class="bi bi-robot fs-3"></i>
+        </button>
+
+        <div class="card shadow-lg border-0" id="ai-chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 360px; height: 520px; z-index: 9999; border-radius: 20px; overflow: hidden;">
+            <div class="card-header text-white d-flex justify-content-between align-items-center py-3" style="background: var(--primary-gradient);">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-robot me-2"></i> Trợ lý học tập STU</h6>
+                <button type="button" class="btn-close btn-close-white" onclick="toggleChat()"></button>
+            </div>
+
+            <div class="card-body" id="chatHistory" style="background-color: #f8f9fa; height: 380px; overflow-y: auto; flex-grow: 1;">
+                <div class="d-flex mb-3">
+                    <div class="bg-white p-3 rounded-4 shadow-sm" style="max-width: 85%; border-bottom-left-radius: 0;">
+                        <span class="small text-dark fw-medium">Chào bạn! Mình là trợ lý học tập AI của STU PORTAL. Mình có thể giúp gì cho bài giảng hay bài ôn tập của bạn hôm nay?</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-white border-top p-3">
+                <div class="input-group bg-light rounded-pill p-1 border">
+                    <input type="text" id="chatInput" class="form-control bg-transparent border-0 shadow-none ps-3" placeholder="Nhập câu hỏi..." onkeypress="handleEnter(event)">
+                    <button class="btn btn-primary rounded-circle" style="width: 40px; height: 40px; padding: 0;" onclick="sendToAI()"><i class="bi bi-send-fill"></i></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Nút Toggle thu gọn Sidebar, ghi nhớ vào trình duyệt trạng thái thu gọn hay mở rộng 
+            $('#toggleSidebarBtn').on('click', function () {
+                var sidebar = $('#adminSidebar');
+                sidebar.toggleClass('sidebar-mini');
+                if (sidebar.hasClass('sidebar-mini')) {
+                    localStorage.setItem('sidebar-mini', 'true');
+                } else {
+                    localStorage.setItem('sidebar-mini', 'false');
+                }
+            });
+
+            // KÍCH HOẠT PJAX SPA (chuyển trang không cần tải lại navbar)
+            if ($.support.pjax) {
+                $(document).pjax('.sidebar-menu a.nav-link', '#pjax-container', {
+                    fragment: '#pjax-container',
+                    timeout: 8000
+                });
+                //hiệu ứng chuyển trang màu xanh lam
+                $(document).on('pjax:send', function() {
+                    NProgress.start();
+                    $('.sidebar-menu .nav-link').removeClass('active');
+                });
+
+                $(document).on('pjax:complete', function() {
+                    NProgress.done();
+                    $('#main-content').animate({ scrollTop: 0 }, 100);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

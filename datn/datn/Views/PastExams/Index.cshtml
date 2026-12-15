@@ -1,0 +1,377 @@
+﻿@model IEnumerable<datn.Models.PastExam>
+
+@{
+    ViewData["Title"] = "Kho Đề Thi Cũ (Ôn Tập) - STU";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .premium-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 24px;
+        color: white;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+        position: relative;
+        overflow: hidden;
+        padding: 40px 48px;
+    }
+
+        .premium-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    .premium-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s ease;
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* Màu cam cho Kho đề */
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px 24px;
+        box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+        }
+
+    .premium-table th {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        border-bottom: 2px solid #f1f5f9;
+        padding: 20px;
+        background: #ffffff;
+    }
+
+    .premium-table td {
+        padding: 20px;
+        vertical-align: middle;
+        color: #334155;
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    .premium-table tr:hover td {
+        background-color: #f8fafc;
+    }
+
+    .form-control-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s;
+        box-shadow: none !important;
+    }
+
+        .form-control-premium:focus {
+            background-color: #ffffff;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1) !important;
+        }
+
+    .badge-soft-secondary {
+        background-color: #f8fafc;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection {
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+        background-color: #f8fafc !important;
+        border-radius: 12px !important;
+        height: 48px !important;
+        padding: 4px 12px;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection__rendered {
+        color: #334155 !important;
+        line-height: 38px !important;
+    }
+
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection {
+        background-color: #ffffff !important;
+        border-color: #f59e0b !important;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1) !important;
+    }
+
+    .modal-select2-container .select2-selection__rendered {
+        padding-left: 32px !important;
+    }
+</style>
+
+<div class="container py-4 px-lg-5">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-4 fw-bold p-4 mb-4" style="background-color: #f0fdf4; color: #166534;" role="alert">
+            <i class="bi bi-check-circle-fill me-2 fs-5 align-middle text-success"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 rounded-4 fw-bold p-4 mb-4" style="background-color: #fef2f2; color: #991b1b;" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2 fs-5 align-middle text-danger"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="premium-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-10 p-3 rounded-circle me-4 shadow-sm border border-white border-opacity-10 d-flex justify-content-center align-items-center" style="width: 70px; height: 70px;">
+                <i class="bi bi-archive-fill fs-2 text-warning"></i>
+            </div>
+            <div>
+                <h1 class="fw-black text-white mb-1" style="letter-spacing: -1px;">KHO ĐỀ THI CŨ</h1>
+                <p class="text-white-50 fs-6 mb-0 fw-medium">Nơi lưu trữ các đề thi khóa trước để sinh viên ôn tập và thi thử</p>
+            </div>
+        </div>
+        <div class="position-relative" style="z-index: 10;">
+            <button type="button" class="btn btn-premium" data-bs-toggle="modal" data-bs-target="#uploadPastExamModal">
+                <i class="bi bi-cloud-arrow-up-fill me-2"></i>Tải Đề Lên Từ Word
+            </button>
+        </div>
+    </div>
+
+    <div class="premium-card overflow-hidden mb-5">
+        <div class="table-responsive">
+            <table class="table premium-table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 80px;">STT</th>
+                        <th style="width: 250px;">Tên / Mã Đề</th>
+                        <th>Môn Học</th>
+                        <th class="text-center">Năm học</th>
+                        <th class="text-center">Thời gian</th>
+                        <th class="text-center">Số câu</th>
+                        <th class="text-center">Người đăng</th>
+                        <th class="text-center" style="width: 140px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                                    <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 100px; height: 100px;">
+                                        <i class="bi bi-folder2-open fs-1 text-warning"></i>
+                                    </div>
+                                    <h4 class="fw-bold text-dark">Kho đề đang trống</h4>
+                                    <p class="text-muted fw-medium fs-6 mb-0">Chưa có đề thi nào được tải lên hệ thống.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int stt = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <span class="text-muted fw-bold">@(stt++)</span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark fs-6 d-block text-truncate" style="max-width: 220px;" title="@item.Title">@item.Title</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-soft-secondary px-3 py-2 rounded-pill fw-medium text-truncate" style="max-width: 180px;" title="@item.Subject?.SubjectName">
+                                        <i class="bi bi-journal-bookmark me-1"></i> @item.Subject?.SubjectName
+                                    </span>
+                                </td>
+                                <td class="text-center fw-bold text-primary">@item.AcademicYear</td>
+                                <td class="text-center fw-bold text-danger"><i class="bi bi-clock-history me-1"></i>@item.DurationInMinutes'</td>
+                                <td class="text-center">
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill fw-bold">
+                                        @(item.PastExamQuestions?.Count ?? 0) câu
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-inline-flex align-items-center bg-light rounded-pill px-3 py-1 border shadow-sm">
+                                        <i class="bi bi-person-circle text-muted me-2"></i>
+                                        <span class="text-secondary small fw-bold text-truncate" style="max-width: 100px;">@item.CreatedBy?.FullName</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-action="Details" asp-route-id="@item.PastExamId" class="btn btn-sm bg-info bg-opacity-10 text-info fw-bold rounded-3 px-3 border-0 shadow-none" title="Xem chi tiết đề">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <form asp-action="Delete" method="post" class="d-inline ajax-delete-form m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.PastExamId" />
+                                            <button type="button" class="btn btn-sm bg-danger bg-opacity-10 text-danger fw-bold rounded-3 px-3 border-0 shadow-none btn-delete-ajax" title="Xóa đề này">
+                                                <i class="bi bi-trash3-fill"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="uploadPastExamModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+            <div class="modal-header bg-white border-0 pt-4 px-5">
+                <h4 class="modal-title fw-bold text-dark"><i class="bi bi-cloud-arrow-up-fill text-warning me-2"></i>Upload Đề Thi Cũ</h4>
+                <button type="button" class="btn-close bg-light rounded-circle p-2" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/PastExams/ImportFromWord" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-body p-5 pt-3 text-start bg-white">
+                    <div class="alert alert-warning bg-opacity-10 border-warning border-opacity-25 shadow-sm small fw-medium rounded-4 p-4 mb-4 text-dark">
+                        <i class="bi bi-info-circle-fill text-warning me-2 fs-5 align-middle"></i>
+                        Hệ thống sẽ đối chiếu <b>CÂU HỎI + ĐÁP ÁN</b>. Nếu trùng hoàn toàn sẽ tái sử dụng dữ liệu cũ để tránh rác hệ thống, nếu mới sẽ tự động phân loại và lưu vào Ngân hàng câu hỏi.
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">Tên đề / Mã đề <span class="text-danger">*</span></label>
+                            <input type="text" name="title" class="form-control form-control-premium" placeholder="VD: Đề thi cuối kỳ C# - Khóa 15" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">Năm học <span class="text-danger">*</span></label>
+                            <input type="text" name="academicYear" class="form-control form-control-premium" placeholder="VD: 2023-2024" required />
+                        </div>
+
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">Môn học <span class="text-danger">*</span></label>
+
+                            <div class="position-relative modal-select2-container">
+                                <i class="bi bi-journal-bookmark position-absolute text-muted fs-5" style="top: 50%; left: 16px; transform: translateY(-50%); z-index: 10;"></i>
+                                <select name="subjectId" class="form-select select2-modal" required>
+                                    <option value="">Nhập & Chọn Môn Học</option>
+                                    @foreach (var sub in ViewBag.Subjects)
+                                    {
+                                        <option value="@sub.SubjectId">@sub.SubjectName</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">Thời gian (Phút) <span class="text-danger">*</span></label>
+                            <div class="position-relative">
+                                <i class="bi bi-clock-history position-absolute text-danger fs-5" style="top: 50%; left: 16px; transform: translateY(-50%);"></i>
+                                <input type="number" name="durationInMinutes" class="form-control form-control-premium ps-5 fw-bold text-danger" value="60" min="5" max="300" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">File Đề Thi (Word .docx) <span class="text-danger">*</span></label>
+                            <input type="file" name="uploadFile" class="form-control form-control-premium" accept=".docx" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 px-5 py-4">
+                    <button type="button" class="btn btn-white border fw-bold rounded-3 px-4" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-premium"><i class="bi bi-gear-fill me-2"></i>Tiến hành Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //bộ lọc tiếng việt cho select2
+            function matchVietnamese(params, data) {
+                if ($.trim(params.term) === '') return data;
+                if (typeof data.text === 'undefined') return null;
+
+                let term = window.vnNormalize ? window.vnNormalize(params.term) : params.term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                let text = window.vnNormalize ? window.vnNormalize(data.text) : data.text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+                if (text.indexOf(term) > -1) return data;
+                return null;
+            }
+
+            $('.select2-modal').select2({
+                theme: 'bootstrap-5',
+                width: '100%',
+                dropdownParent: $('#uploadPastExamModal'),
+                matcher: matchVietnamese
+            });
+
+            // XÓA ĐỀ BẰNG AJAX
+            $('.btn-delete-ajax').click(function () {
+                var btn = $(this);
+                var form = btn.closest('form');
+
+                Swal.fire({
+                    title: 'Xóa đề thi này?',
+                    text: "Chỉ xóa cấu trúc Đề thi. Các câu hỏi bên trong vẫn được giữ lại an toàn trong Ngân hàng câu hỏi.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ef4444',
+                    cancelButtonColor: '#94a3b8',
+                    confirmButtonText: 'Đồng ý xóa',
+                    cancelButtonText: 'Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: form.attr('action'),
+                            data: form.serialize(),
+                            success: function (res) {
+                                if (res.success) {
+                                    btn.closest('tr').fadeOut(300, function() { $(this).remove(); });
+                                    Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2500 });
+                                } else {
+                                    Swal.fire('Lỗi!', res.message, 'error');
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

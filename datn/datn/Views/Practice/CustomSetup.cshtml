@@ -1,0 +1,170 @@
+﻿@model IEnumerable<datn.Models.ExamDetail>
+
+@{
+    ViewData["Title"] = "Thiết lập đề Luyện tập";
+}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+
+<style>
+    .select2-container--bootstrap-5 .select2-selection {
+        border: 1px solid #0d6efd !important; 
+        box-shadow: none !important;
+        min-height: 48px; 
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        transition: all 0.2s ease;
+    }
+
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection {
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection__rendered {
+        line-height: 36px !important;
+        color: #1e293b !important;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container pt-1 pb-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white p-4 text-center rounded-top-4">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-gear-wide-connected me-2"></i>CẤU HÌNH ĐỀ TỰ LUYỆN</h3>
+                    <p class="mb-0 text-white-50 mt-1">Hệ thống sẽ bốc ngẫu nhiên các câu hỏi trắc nghiệm theo yêu cầu của bạn.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="StartCustom" method="post">
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2">1. Chọn môn học cần ôn <span class="text-danger">*</span></label>
+                            <select name="subjectId" id="subjectId" class="form-control" required>
+                                @foreach (var sub in ViewBag.Subjects)
+                                {
+                                    <option value="@sub.SubjectId">@sub.SubjectName</option>
+                                }
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2">2. Chọn các chương cần ôn tập (Bỏ trống = Ôn tất cả)</label>
+                            <div id="chapterCheckboxes" class="p-3 border rounded bg-light" style="max-height: 200px; overflow-y: auto;">
+                                <p class="text-muted small mb-0 fst-italic">Vui lòng chọn môn học trước...</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-2">3. Mức độ ưu tiên</label>
+                                <select name="level" class="form-select shadow-none">
+                                    <option value="">Trộn lẫn mọi độ khó</option>
+                                    <option value="Dễ">Mục tiêu qua môn (Dễ)</option>
+                                    <option value="Trung bình">Mức độ Trung bình</option>
+                                    <option value="Khó">Mục tiêu điểm A (Khó)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-2">4. Số lượng câu hỏi <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <input type="number" name="qty" class="form-control shadow-none border-success text-center fw-bold fs-5 text-success" value="20" min="1" max="50" required>
+                                    <span class="input-group-text bg-white">Câu (Max 50)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold rounded-pill shadow">
+                            <i class="bi bi-play-circle-fill me-2"></i>BẮT ĐẦU LUYỆN TẬP
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        // GÓI GỌN LOGIC VÀO HÀM INIT ĐỂ CHỐNG LỖI TÀNG HÌNH PJAX
+        function initPracticeSetup() {
+            var $subjectSelect = $('#subjectId');
+
+            // 1. Phá hủy Select2 cũ nếu có (Chống lỗi nhân bản giao diện)
+            if ($subjectSelect.hasClass("select2-hidden-accessible")) {
+                $subjectSelect.select2('destroy');
+            }
+
+            // 2. Khởi tạo Select2 mới
+            $subjectSelect.select2({
+                theme: 'bootstrap-5',
+                placeholder: "Gõ để tìm môn học...",
+                allowClear: true,
+                width: '100%', // Bắt buộc để không bị co rút 0px
+                language: {
+                    noResults: function () {
+                        return "Không tìm thấy môn học nào!";
+                    }
+                }
+            });
+
+            // 3. Gắn sự kiện gọi AJAX tải danh sách Chương
+            // Dùng .off().on() để chặn lỗi người dùng click 1 lần Server chạy 2 lần
+            $subjectSelect.off('change.loadChapter').on('change.loadChapter', function() {
+                var subId = $(this).val();
+                var $box = $('#chapterCheckboxes');
+
+                $box.html('<div class="d-flex justify-content-center align-items-center py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div><span class="text-primary fw-bold small">Đang tải chương học...</span></div>');
+
+                if (subId) {
+                    $.get('/Practice/GetChapters?subjectId=' + subId, function(data) {
+                        $box.empty();
+                        if(data.length === 0) {
+                            $box.html('<p class="text-danger fw-bold small mb-0"><i class="bi bi-exclamation-triangle-fill me-1"></i> Môn học này chưa có chương nào.</p>');
+                            return;
+                        }
+
+                        data.forEach(function(c) {
+                            let descHtml = '';
+                            if (c.description) {
+                                descHtml = `<small class="d-block text-muted mt-1 fst-italic"><i class="bi bi-info-circle me-1"></i>${c.description}</small>`;
+                            }
+                            $box.append(`
+                                <div class="form-check mb-3 border-bottom pb-2 border-light">
+                                    <input class="form-check-input shadow-none mt-2" type="checkbox" name="chapterIds" value="${c.chapterId}" id="chk_${c.chapterId}">
+                                    <label class="form-check-label w-100" style="cursor: pointer;" for="chk_${c.chapterId}">
+                                        <span class="text-dark fw-bold">${c.chapterName}</span>
+                                        ${descHtml}
+                                    </label>
+                                </div>
+                            `);
+                        });
+                    }).fail(function() {
+                        $box.html('<p class="text-danger fw-bold small mb-0">Lỗi kết nối! Không thể tải dữ liệu.</p>');
+                    });
+                } else {
+                    $box.html('<p class="text-muted small mb-0 fst-italic">Vui lòng chọn môn học trước...</p>');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            initPracticeSetup();
+        });
+
+        // Đánh thức khi bấm Back/Forward trình duyệt
+        window.addEventListener("pageshow", function(event) {
+            if (event.persisted) {
+                initPracticeSetup();
+            }
+        });
+
+        // Đánh thức khi chuyển trang bằng PJAX
+        $(document).on('pjax:complete', function() {
+            initPracticeSetup();
+        });
+    </script>
+}

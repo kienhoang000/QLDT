@@ -1,0 +1,389 @@
+﻿@model IEnumerable<datn.Models.Subject>
+
+@{
+    ViewData["Title"] = "Quản lý môn học - STU";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .premium-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 24px;
+        color: white;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+        position: relative;
+        overflow: hidden;
+        padding: 40px 48px;
+    }
+
+        .premium-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    /* Thẻ Card Trôi Nổi */
+    .premium-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s ease;
+    }
+
+    /* Nút bấm Gradient */
+    .btn-premium {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px 24px;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+    .btn-premium-success {
+        background: linear-gradient(135deg, #10b981 0%, #16a34a 100%);
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+        .btn-premium-success:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+    /* Bảng Hiện Đại */
+    .premium-table th {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        border-bottom: 2px solid #f1f5f9;
+        padding: 20px;
+        background: #ffffff;
+    }
+
+    .premium-table td {
+        padding: 20px;
+        vertical-align: middle;
+        color: #334155;
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    .premium-table tr:hover td {
+        background-color: #f8fafc;
+    }
+
+    /* Input Search Bo tròn */
+    .form-control-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s;
+        box-shadow: none !important;
+    }
+
+        .form-control-premium:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+        }
+
+    /* Soft Badges */
+    .badge-soft-secondary {
+        background-color: #f8fafc;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+</style>
+
+<div class="container py-4 px-lg-5">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-4 fw-bold p-4 mb-4" style="background-color: #f0fdf4; color: #166534;" role="alert">
+            <i class="bi bi-check-circle-fill me-2 fs-5 align-middle text-success"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="premium-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-10 p-3 rounded-circle me-4 shadow-sm border border-white border-opacity-10 d-flex justify-content-center align-items-center" style="width: 70px; height: 70px;">
+                <i class="bi bi-collection-fill fs-2 text-info"></i>
+            </div>
+            <div>
+                <h1 class="fw-black text-white mb-1" style="letter-spacing: -1px;">DANH MỤC MÔN HỌC</h1>
+                <p class="text-white-50 fs-6 mb-0 fw-medium">Quản lý danh sách các môn học thuộc hệ thống ngân hàng đề thi STU</p>
+            </div>
+        </div>
+        <div class="position-relative" style="z-index: 10;">
+            <a asp-action="Create" class="btn btn-premium btn-premium-success">
+                <i class="bi bi-plus-circle-fill me-2"></i>Thêm Môn Học Mới
+            </a>
+        </div>
+    </div>
+
+    <div class="premium-card overflow-hidden mb-5">
+        <div class="p-4 border-bottom border-light d-flex flex-wrap justify-content-between align-items-center bg-white gap-3">
+            <div class="fw-bold text-dark d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 44px; height: 44px;">
+                    <i class="bi bi-list-stars fs-5"></i>
+                </div>
+                <div>
+                    <span class="d-block text-muted small text-uppercase letter-spacing-1 mb-1">Trạng thái dữ liệu</span>
+                    <span class="fs-6">Đang hiển thị: <span class="badge bg-primary rounded-pill px-3 py-1 fs-6 shadow-sm"><span id="totalSubjectsCount">@Model.Count()</span> môn</span></span>
+                </div>
+            </div>
+
+            <div class="position-relative" style="width: 380px; max-width: 100%;">
+                <i class="bi bi-search position-absolute text-primary" style="top: 50%; left: 18px; transform: translateY(-50%); z-index: 10;"></i>
+                <input type="text" id="searchSubjectInput" class="form-control form-control-premium ps-5" placeholder="Lọc nhanh tên môn, mô tả..." />
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table premium-table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 80px;">STT</th>
+                        <th style="width: 300px;">Tên Môn Học</th>
+                        <th>Mô Tả Chi Tiết</th>
+                        <th class="text-center" style="width: 250px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectTableBody">
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+                                <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 100px; height: 100px;">
+                                        <i class="bi bi-inbox fs-1 text-primary opacity-50"></i>
+                                    </div>
+                                    <h4 class="fw-bold text-dark">Chưa có môn học nào</h4>
+                                    <p class="text-muted fw-medium fs-6 mb-4">Hiện tại hệ thống chưa có dữ liệu môn học. Hãy bắt đầu bằng việc tạo mới.</p>
+                                    <a asp-action="Create" class="btn btn-premium btn-premium-success px-4">Tạo môn học đầu tiên</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int stt = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr class="subject-row">
+                                <td class="text-center">
+                                    <span class="text-muted fw-bold stt-text">@(stt++)</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light text-primary rounded-3 d-flex justify-content-center align-items-center me-3 shadow-sm border border-light" style="width: 42px; height: 42px;">
+                                            <i class="bi bi-journal-text fs-5"></i>
+                                        </div>
+                                        <span class="fw-bold text-dark fs-6">@item.SubjectName</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (string.IsNullOrEmpty(item.Description))
+                                    {
+                                        <span class="badge badge-soft-secondary rounded-pill px-3 fw-medium italic small"><i class="bi bi-dash me-1"></i>Không có mô tả</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-secondary fw-medium text-wrap lh-base d-block" style="max-width: 450px;">
+                                            @item.Description
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-action="Edit" asp-route-id="@item.SubjectId" class="btn btn-sm bg-warning bg-opacity-10 text-warning fw-bold rounded-3 px-3 border-0 shadow-none" title="Chỉnh sửa">
+                                            <i class="bi bi-pencil-square"></i> Sửa
+                                        </a>
+
+                                        <button type="button" class="btn btn-sm bg-info bg-opacity-10 text-info fw-bold rounded-3 px-3 border-0 shadow-none" title="Chi tiết"
+                                                onclick="showDetailModal('@Html.Raw(item.SubjectName.Replace("'", "\\'"))', '@Html.Raw((item.Description ?? "Không có mô tả chi tiết.").Replace("'", "\\'").Replace("\n", "\\n").Replace("\r", ""))')">
+                                            <i class="bi bi-eye"></i> Xem
+                                        </button>
+
+                                        <form asp-action="Delete" asp-route-id="@item.SubjectId" method="post" style="display:inline;" class="ajax-delete-form m-0">
+                                            @Html.AntiForgeryToken()
+                                            <button type="button" class="btn btn-sm bg-danger bg-opacity-10 text-danger fw-bold rounded-3 px-3 border-0 shadow-none btn-delete-ajax" title="Xóa">
+                                                <i class="bi bi-trash3-fill"></i> Xóa
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    <tr id="noResultRow" style="display: none;">
+                        <td colspan="4" class="text-center py-5">
+                            <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-search fs-1 text-muted opacity-50"></i>
+                                </div>
+                                <h5 class="fw-bold text-dark">Không tìm thấy kết quả</h5>
+                                <p class="text-muted fw-medium fs-6 mb-0">Không có môn học nào khớp với từ khóa tìm kiếm của bạn.</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="subjectDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+            <div class="modal-header bg-white border-0 pt-4 px-5">
+                <h4 class="modal-title fw-bold text-dark"><i class="bi bi-info-circle-fill text-info me-2"></i>Chi tiết môn học</h4>
+                <button type="button" class="btn-close bg-light rounded-circle p-2" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-5 pt-2 text-dark bg-white">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-flex justify-content-center align-items-center me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-journal-text fs-3"></i>
+                    </div>
+                    <h4 id="modalSubjectName" class="fw-black mb-0 text-primary"></h4>
+                </div>
+
+                <div class="bg-light p-4 rounded-4 border border-light">
+                    <h6 class="text-muted text-uppercase fw-bold letter-spacing-1 mb-2" style="font-size: 0.8rem;"><i class="bi bi-card-text me-1"></i>Nội dung mô tả:</h6>
+                    <p id="modalSubjectDesc" class="mb-0 text-secondary fw-medium lh-lg" style="white-space: pre-line;"></p>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-0 px-5 py-4">
+                <button type="button" class="btn btn-white border fw-bold rounded-3 px-4 w-100" data-bs-dismiss="modal">Đóng cửa sổ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Hàm mở Modal Xem chi tiết
+        function showDetailModal(name, desc) {
+            $('#modalSubjectName').text(name);
+            $('#modalSubjectDesc').text(desc);
+            $('#subjectDetailModal').modal('show');
+        }
+
+        $(document).ready(function () {
+            // LỌC TÌM KIẾMTỐI ƯU HÓA TIẾNG VIỆT
+            window.removeVietnameseTones = window.removeVietnameseTones || function (str) {
+                if (!str) return "";
+                return str.normalize('NFD')
+                          .replace(/[\u0300-\u036f]/g, '')
+                          .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                          .toLowerCase();
+            };
+
+            $('#searchSubjectInput').on('keyup', function () {
+                var keyword = window.removeVietnameseTones($(this).val().trim());
+                var visibleCount = 0;
+
+                $('.subject-row').each(function () {
+                    var rowText = window.removeVietnameseTones($(this).text());
+                    if (keyword === "" || rowText.indexOf(keyword) > -1) {
+                        $(this).show();
+                        visibleCount++;
+                    } else {
+                        $(this).hide();
+                    }
+                });
+
+                // Cập nhật lại số đếm Môn học hiển thị
+                $('#totalSubjectsCount').text(visibleCount);
+
+                // Hiển thị/Ẩn row "Không có kết quả"
+                if (visibleCount === 0 && $('.subject-row').length > 0) {
+                    $('#noResultRow').show();
+                } else {
+                    $('#noResultRow').hide();
+                }
+
+                // Sắp xếp lại STT khi lọc
+                var currentStt = 1;
+                $('.subject-row:visible').each(function () {
+                    $(this).find('.stt-text').text(currentStt++);
+                });
+            });
+
+            // 2. XÓA MÔN HỌC BẰNG AJAX
+            $(document).on('click', '.btn-delete-ajax', function () {
+                var btn = $(this);
+                var form = btn.closest('form');
+                var row = btn.closest('.subject-row');
+
+                Swal.fire({
+                    title: 'Xóa môn học này?',
+                    text: "Lưu ý: Không thể xóa nếu môn học này đang chứa câu hỏi hoặc chương học trong hệ thống!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ef4444',
+                    cancelButtonColor: '#94a3b8',
+                    confirmButtonText: 'Đồng ý xóa',
+                    cancelButtonText: 'Hủy bỏ'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: form.attr('action'),
+                            data: form.serialize(),
+                            success: function (res) {
+                                if (res.success) {
+                                    row.fadeOut(300, function () {
+                                        $(this).remove();
+                                        // Tự động trừ số lượng hiển thị trên Badge
+                                        var currentCount = parseInt($('#totalSubjectsCount').text());
+                                        if(!isNaN(currentCount) && currentCount > 0){
+                                            $('#totalSubjectsCount').text(currentCount - 1);
+                                        }
+                                    });
+                                    Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: res.message, showConfirmButton: false, timer: 2500 });
+                                } else {
+                                    Swal.fire('Không thể xóa!', res.message, 'error');
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Lỗi kết nối!', 'Không thể kết nối đến máy chủ.', 'error');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

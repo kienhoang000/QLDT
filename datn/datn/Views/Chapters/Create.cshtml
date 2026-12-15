@@ -1,0 +1,169 @@
+﻿@model datn.Models.Chapter
+
+@{
+    ViewData["Title"] = "Thêm Chương Học Mới - STU";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .premium-card {
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+        border: 1px solid #ffffff;
+    }
+
+    .premium-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 32px 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .premium-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    .form-label-premium {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .form-control-premium, .form-select-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s;
+        box-shadow: none !important;
+    }
+
+        .form-control-premium:focus, .form-select-premium:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+        }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        border-radius: 14px;
+        padding: 14px 28px;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+    .btn-white {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-weight: 600;
+        border-radius: 14px;
+        padding: 14px 28px;
+        transition: all 0.2s;
+    }
+
+        .btn-white:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+
+            <div class="premium-card overflow-hidden">
+                <div class="premium-header d-flex align-items-center">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-circle me-4 shadow-sm border border-white border-opacity-10 d-flex justify-content-center align-items-center" style="width: 60px; height: 60px;">
+                        <i class="bi bi-plus-circle-fill fs-3 text-info"></i>
+                    </div>
+                    <div class="position-relative z-1">
+                        <h4 class="mb-1 fw-black text-white letter-spacing-1">THÊM CHƯƠNG MỚI</h4>
+                        <p class="mb-0 text-white-50 fw-medium small">Phân bổ cấu trúc kiến thức theo từng môn học cụ thể</p>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <label asp-for="SubjectId" class="form-label-premium text-primary">Thuộc Môn học <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <i class="bi bi-journal-bookmark position-absolute text-primary fs-5" style="top: 50%; left: 18px; transform: translateY(-50%); z-index: 10;"></i>
+                                    <select asp-for="SubjectId" class="form-select form-select-premium ps-5 fw-bold text-dark" asp-items="ViewBag.SubjectId" required>
+                                        <option value="">-- Vui lòng chọn môn học --</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="SubjectId" class="text-danger small mt-1 d-block fw-bold"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label asp-for="ChapterName" class="form-label-premium">Tên Chương / Bài học <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <i class="bi bi-fonts position-absolute text-muted fs-5" style="top: 50%; left: 18px; transform: translateY(-50%);"></i>
+                                    <input asp-for="ChapterName" class="form-control form-control-premium ps-5" placeholder="VD: Chương 1: Tổng quan về C#" required />
+                                </div>
+                                <span asp-validation-for="ChapterName" class="text-danger small mt-1 d-block fw-bold"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label asp-for="Description" class="form-label-premium">Mô tả chi tiết (Tùy chọn)</label>
+                                <div class="position-relative">
+                                    <i class="bi bi-body-text position-absolute text-muted fs-5" style="top: 14px; left: 18px;"></i>
+                                    <textarea asp-for="Description" class="form-control form-control-premium ps-5" rows="4" placeholder="Nhập mục tiêu hoặc nội dung tóm tắt của chương này..."></textarea>
+                                </div>
+                                <span asp-validation-for="Description" class="text-danger small mt-1 d-block fw-bold"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-5 text-muted opacity-25">
+
+                        <div class="d-flex justify-content-end gap-3">
+                            <a asp-action="Index" class="btn btn-white"><i class="bi bi-arrow-left me-2"></i>Quay lại</a>
+                            <button type="submit" class="btn btn-premium"><i class="bi bi-save-fill me-2"></i>Lưu Chương Học</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

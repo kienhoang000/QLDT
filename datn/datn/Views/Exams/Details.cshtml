@@ -1,0 +1,181 @@
+﻿@model datn.Models.Exam
+
+@{
+    ViewData["Title"] = "Xem trước đề thi - STU";
+    int questionIndex = 1;
+    double scorePerObj = ViewBag.ScorePerObjective != null ? (double)ViewBag.ScorePerObjective : 0;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .hero-banner {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .exam-paper {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        min-height: 800px;
+    }
+
+    .glow-btn {
+        background: linear-gradient(45deg, #11998e, #38ef7d); 
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4);
+        transition: all 0.3s ease;
+    }
+
+        .glow-btn:hover {
+            box-shadow: 0 8px 25px rgba(56, 239, 125, 0.6);
+            transform: translateY(-2px);
+        }
+
+    .question-block {
+        border-radius: 10px;
+        padding: 15px;
+        transition: background-color 0.2s;
+    }
+
+        .question-block:hover {
+            background-color: #f8fafc;
+        }
+
+    .option-box {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 15px;
+        height: 100%;
+        background-color: #ffffff;
+    }
+
+        .option-box.correct-ans {
+            background-color: rgba(25, 135, 84, 0.1);
+            border-color: #198754;
+        }
+</style>
+
+<div class="container py-4 px-lg-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0 mb-0">
+                <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none text-primary fw-bold"><i class="bi bi-arrow-left-circle-fill me-1"></i> Quản lý đề thi</a></li>
+                <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page">Xem trước / Xuất đề</li>
+            </ol>
+        </nav>
+        <div class="d-flex gap-2">
+            <a asp-action="Index" class="btn btn-light border fw-bold text-secondary shadow-sm"><i class="bi bi-x-lg me-1"></i> Đóng</a>
+
+            <a asp-action="ExportWord" asp-route-id="@Model.ExamId" class="btn glow-btn px-4 rounded-3 text-white">
+                <i class="bi bi-file-word-fill me-2 fs-5"></i> Xuất File Word
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-banner p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+        <div>
+            <h4 class="fw-bold mb-1"><i class="bi bi-search me-2 text-info"></i> CHẾ ĐỘ XEM TRƯỚC ĐỀ THI</h4>
+            <div class="text-white-50 small">Kiểm tra lại cấu trúc ma trận, nội dung câu hỏi trước khi xuất file hoặc phát hành.</div>
+        </div>
+
+        @if (ViewBag.IsSimulation == true)
+        {
+            <div class="mt-3 mt-md-0 bg-warning bg-opacity-25 border border-warning px-4 py-3 rounded-3 text-warning shadow-sm" style="max-width: 400px;">
+                <h6 class="fw-bold mb-1"><i class="bi bi-cpu-fill me-1"></i> Đang bật: Trình giả lập (Simulator)</h6>
+                <div class="small fw-medium">Đây là bản đề mô phỏng tự động bốc ngẫu nhiên. File Word xuất ra cũng sẽ bốc 1 bộ đề ngẫu nhiên mới!</div>
+            </div>
+        }
+        else
+        {
+            <div class="mt-3 mt-md-0 bg-white bg-opacity-10 border border-white border-opacity-25 px-4 py-2 rounded-pill shadow-sm">
+                <i class="bi bi-lock-fill text-warning me-1"></i> Đề chưa phát hành (Hiển thị toàn bộ Rổ)
+            </div>
+        }
+    </div>
+
+    <div class="exam-paper p-4 p-md-5 mx-auto">
+        <div class="row border-bottom border-2 border-dark pb-3 mb-4 text-center text-md-start align-items-center">
+            <div class="col-md-5 mb-3 mb-md-0">
+                <h6 class="fw-black mb-1">HỆ THỐNG QUẢN LÝ THI STU</h6>
+                <div class="text-dark fw-bold small text-uppercase">Khoa Công nghệ Thông tin</div>
+            </div>
+            <div class="col-md-2 text-center d-none d-md-block"><i class="bi bi-mortarboard display-4 text-dark opacity-25"></i></div>
+            <div class="col-md-5 text-md-end">
+                <h5 class="fw-black mb-1 text-uppercase">ĐỀ THI CHÍNH THỨC</h5>
+                <div class="fw-bold text-dark mb-1">Môn học: @Model.Subject?.SubjectName</div>
+            </div>
+        </div>
+
+        <div class="text-center my-4">
+            <h3 class="fw-black text-dark text-uppercase mb-2 lh-base">@Model.ExamName</h3>
+            <div class="fw-bold text-dark fs-5">Thời gian làm bài: @Model.Duration phút</div>
+        </div>
+
+        <div class="mt-4">
+            @if (Model.ExamDetails == null || !Model.ExamDetails.Any())
+            {
+                <div class="text-center py-5 text-muted"><i class="bi bi-file-earmark-x display-4 text-warning mb-3"></i><h5 class="fw-bold text-dark">Rổ câu hỏi đang trống!</h5></div>
+            }
+            else
+            {
+                foreach (var detail in Model.ExamDetails.OrderBy(ed => ed.QuestionOrder))
+                {
+                    double questionScore = detail.Question?.QuestionType == "Tự luận" ? detail.MaxScore : (scorePerObj > 0 ? scorePerObj : detail.MaxScore);
+
+                    <div class="question-block mb-4 border-bottom border-light pb-3">
+                        <div class="fw-bold text-dark d-flex align-items-start mb-2" style="line-height: 1.6; font-size: 1.05rem;">
+                            <span class="text-nowrap me-2 text-decoration-underline">Câu @questionIndex:</span>
+                            <div class="flex-grow-1">
+                                @detail.Question?.Content
+                                <span class="badge bg-light text-secondary border rounded-pill ms-2 small fw-semibold">@detail.Question?.Level</span>
+                                <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill ms-1 small fw-bold">@questionScore.ToString("0.##") điểm</span>
+                            </div>
+                        </div>
+
+                        @if (detail.Question?.QuestionOptions != null && detail.Question.QuestionOptions.Any())
+                        {
+                            <div class="row g-3 ms-md-4 ms-2 mt-2">
+                                @{
+                                    char optionPrefix = 'A';
+                                    foreach (var option in detail.Question.QuestionOptions)
+                                    {
+                                        <div class="col-md-6">
+                                            <div class="option-box @(option.IsCorrect ? "correct-ans" : "") d-flex">
+                                                <span class="fw-bold me-2 @(option.IsCorrect ? "text-success" : "text-dark")">@optionPrefix.</span>
+                                                <div class="@(option.IsCorrect ? "text-success fw-semibold" : "text-dark")">@option.OptionText</div>
+                                                @if (option.IsCorrect)
+                                                {
+                                                    <i class="bi bi-check-circle-fill text-success ms-auto" title="Đáp án đúng"></i>
+                                                }
+                                            </div>
+                                        </div>
+                                        optionPrefix++;
+                                    }
+                                }
+                            </div>
+                        }
+                        else if (detail.Question?.QuestionType == "Tự luận")
+                        {
+                            <div class="ms-md-4 ms-2 mt-3 p-3 bg-light border border-dashed rounded-3 text-muted small fst-italic text-center">
+                                <i class="bi bi-pencil-square me-1"></i> [Phần Tự luận - Thí sinh tự trình bày lời giải vào giấy thi]
+                            </div>
+                        }
+                    </div>
+                    questionIndex++;
+                }
+            }
+        </div>
+    </div>
+</div>

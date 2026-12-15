@@ -1,0 +1,205 @@
+﻿@model datn.Models.ExamResult
+@{
+    ViewData["Title"] = "Chi tiết bài làm - STU";
+    var essayAnswers = ViewBag.EssayAnswers as Dictionary<int, datn.Models.EssayAnswer> ?? new Dictionary<int, datn.Models.EssayAnswer>();
+    var studentAnswers = ViewBag.StudentAnswers as Dictionary<int, int> ?? new Dictionary<int, int>();
+    var displayQuestions = ViewBag.DisplayQuestions as List<datn.Models.ExamDetail> ?? new List<datn.Models.ExamDetail>();
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .hero-dashboard {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(44, 83, 100, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-dashboard::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 198, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+    .glass-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255,255,255,0.6);
+        margin-bottom: 24px;
+    }
+
+    .question-card {
+        border-left: 4px solid #0dcaf0;
+    }
+
+    .essay-card {
+        border-left: 4px solid #ffc107;
+    }
+
+    .border-dashed {
+        border-style: dashed !important;
+    }
+
+    .transition-all {
+        transition: all 0.2s ease;
+    }
+
+    .transform-scale {
+        transform: scale(1.01);
+    }
+</style>
+
+<div class="container py-4 px-lg-5 mb-5">
+    <div class="mb-4">
+        <a href="javascript:history.back()" class="btn btn-light bg-white border shadow-sm fw-bold rounded-pill px-4 text-secondary">
+            <i class="bi bi-arrow-left me-2"></i> Trở về lịch sử
+        </a>
+    </div>
+
+    <div class="hero-dashboard p-4 p-md-5 mb-5 d-flex flex-column flex-md-row align-items-center justify-content-between">
+        <div class="mb-4 mb-md-0 position-relative z-1 text-center text-md-start">
+            <span class="badge bg-white bg-opacity-25 text-white border border-white border-opacity-50 px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-journal-bookmark-fill me-1"></i> @Model.Exam?.Subject?.SubjectName
+            </span>
+            <h2 class="display-6 fw-black text-white mb-2">@Model.Exam?.ExamName</h2>
+            <div class="text-white-50 fw-medium"><i class="bi bi-clock-history me-1"></i> Nộp lúc: @Model.SubmitTime?.ToString("HH:mm:ss - dd/MM/yyyy")</div>
+        </div>
+
+        <div class="d-flex gap-3 position-relative z-1">
+            <div class="bg-white bg-opacity-10 border border-white border-opacity-25 rounded-4 p-3 text-center backdrop-blur shadow-sm" style="min-width: 140px;">
+                <div class="text-white-50 small text-uppercase fw-bold mb-1 letter-spacing-1">Điểm trắc nghiệm</div>
+                <h3 class="fw-black text-info mb-0">@Model.ObjectiveScore.ToString("0.##") <span class="fs-6 text-white-50">đ</span></h3>
+            </div>
+            <div class="bg-white rounded-4 p-3 text-center shadow" style="min-width: 140px;">
+                <div class="text-secondary small text-uppercase fw-bold mb-1 letter-spacing-1">Tổng điểm</div>
+                <h3 class="fw-black @(Model.Score >= 5 ? "text-success" : "text-danger") mb-0">@Model.Score.ToString("0.##") <span class="fs-6 text-muted">/10</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="fw-black text-dark mb-4 letter-spacing-1"><i class="bi bi-card-checklist text-primary me-2"></i>CHI TIẾT BÀI LÀM CỦA BẠN</h5>
+
+    @if (!displayQuestions.Any())
+    {
+        <div class="glass-card p-5 text-center">
+            <i class="bi bi-file-earmark-x display-4 text-muted mb-3 d-block"></i>
+            <h5 class="text-dark fw-bold">Không tìm thấy dữ liệu bài làm</h5>
+        </div>
+    }
+    else
+    {
+        int stt = 1;
+        @foreach (var item in displayQuestions)
+        {
+            var q = item.Question;
+            if (q == null) continue;
+
+            string cardClass = q.QuestionType == "Tự luận" ? "essay-card" : "question-card";
+            string badgeClass = q.QuestionType == "Tự luận" ? "bg-warning text-dark" : "bg-info text-dark";
+
+            <div class="glass-card @cardClass overflow-hidden">
+                <div class="bg-light bg-opacity-50 border-bottom p-3 px-4 d-flex justify-content-between align-items-start">
+                    <div class="fw-bold text-dark fs-6 pe-3">
+                        <span class="text-primary me-1">Câu @stt:</span> @q.Content
+                    </div>
+                    <span class="badge @badgeClass fw-bold rounded-pill px-3 shadow-sm flex-shrink-0">
+                        @q.QuestionType
+                    </span>
+                </div>
+
+                <div class="p-4">
+                    @if (q.QuestionType == "Tự luận")
+                    {
+                        <div class="mb-2 text-secondary small fw-bold text-uppercase"><i class="bi bi-pencil-square me-1"></i> Bài làm của bạn:</div>
+                        @if (essayAnswers.ContainsKey(q.QuestionId))
+                        {
+                            <div class="bg-light border rounded-3 p-3 text-dark mb-3" style="white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 0.95rem;">@essayAnswers[q.QuestionId].AnswerText</div>
+                            <div class="d-inline-flex align-items-center bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-4 py-2 small fw-bold shadow-sm">
+                                <i class="bi bi-bookmark-star-fill me-2 fs-5"></i>
+                                Điểm câu này: <span class="fs-5 ms-2 me-1">@(essayAnswers[q.QuestionId].EssayScore?.ToString() ?? "Chưa chấm")</span> / @item.MaxScore
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="bg-light border border-dashed rounded-3 p-4 text-center text-muted fst-italic">
+                                Sinh viên đã bỏ trống câu hỏi này.
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="row g-3">
+                            @{
+                                int? selectedOptionId = studentAnswers.ContainsKey(q.QuestionId) ? studentAnswers[q.QuestionId] : null;
+                            }
+
+                            @if (q.QuestionOptions != null)
+                            {
+                                char optionPrefix = 'A';
+                                foreach (var opt in q.QuestionOptions)
+                                {
+                                    bool isStudentSelected = (selectedOptionId == opt.OptionId);
+                                    bool isCorrectOption = opt.IsCorrect;
+
+                                    string optionClass = "bg-white text-dark border border-light shadow-sm";
+                                    string iconHtml = "";
+                                    string radioIcon = isStudentSelected ? "<i class='bi bi-record-circle-fill text-primary me-2 fs-5'></i>" : "<i class='bi bi-circle text-muted opacity-25 me-2 fs-5'></i>";
+
+                                    if (isStudentSelected && isCorrectOption)
+                                    {
+                                        optionClass = "bg-success bg-opacity-10 border-success border-opacity-50 text-success fw-bold shadow-sm transform-scale";
+                                        iconHtml = "<span class='badge bg-success shadow-sm'><i class='bi bi-check-circle-fill me-1'></i> Chọn Đúng</span>";
+                                        radioIcon = "<i class='bi bi-check-circle-fill text-success me-2 fs-5'></i>";
+                                    }
+                                    else if (isStudentSelected && !isCorrectOption)
+                                    {
+                                        optionClass = "bg-danger bg-opacity-10 border-danger border-opacity-50 text-danger fw-bold shadow-sm transform-scale";
+                                        iconHtml = "<span class='badge bg-danger shadow-sm'><i class='bi bi-x-circle-fill me-1'></i> Chọn Sai</span>";
+                                        radioIcon = "<i class='bi bi-x-circle-fill text-danger me-2 fs-5'></i>";
+                                    }
+                                    else if (!isStudentSelected && isCorrectOption)
+                                    {
+                                        optionClass = "bg-success bg-opacity-10 border-success border-opacity-50 text-success fw-bold border-dashed";
+                                        iconHtml = "<span class='badge bg-success bg-opacity-75'><i class='bi bi-lightbulb-fill me-1'></i> Đáp án</span>";
+                                    }
+
+                                    <div class="col-md-6">
+                                        <div class="p-3 rounded-3 d-flex align-items-center justify-content-between @optionClass transition-all" style="min-height: 60px;">
+                                            <span class="d-flex align-items-center">
+                                                @Html.Raw(radioIcon)
+                                                <span><span class="fw-black me-1">@optionPrefix.</span> @opt.OptionText</span>
+                                            </span>
+                                            @Html.Raw(iconHtml)
+                                        </div>
+                                    </div>
+                                    optionPrefix++;
+                                }
+                            }
+                        </div>
+
+                        @if (selectedOptionId == null)
+                        {
+                            <div class="mt-3 text-warning fw-bold small d-flex align-items-center">
+                                <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i> Sinh viên đã bỏ trống câu hỏi này.
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+            stt++;
+        }
+    }
+</div>

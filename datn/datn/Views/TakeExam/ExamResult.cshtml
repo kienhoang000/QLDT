@@ -1,0 +1,59 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Kết quả bài thi - STU";
+    double score = ViewBag.Score ?? 0;
+    int totalEssay = ViewBag.TotalEssay ?? 0;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+                    <div class="card-header @(score >= 5 ? "bg-success" : "bg-danger") bg-gradient text-white text-center py-4">
+                        <h4 class="fw-bold mb-0"><i class="bi bi-check-circle-fill"></i> NỘP BÀI THÀNH CÔNG!</h4>
+                    </div>
+                    <div class="card-body p-5 bg-white">
+                        <div class="d-flex flex-column align-items-center mb-4">
+
+                            
+                            <div class="rounded-circle @(score >= 5 ? "bg-success" : "bg-danger") bg-opacity-10 d-flex flex-column justify-content-center align-items-center mb-2" style="width: 140px; height: 140px;">
+                                <span class="display-4 fw-bold @(score >= 5 ? "text-success" : "text-danger")">@score</span>
+                                <small class="text-secondary fw-bold text-uppercase mt-1" style="font-size: 11px;">Thang điểm 10</small>
+                            </div>
+
+                           
+                            <p class="text-muted small mt-2 mb-0">
+                                <i class="bi bi-clock-history"></i> Thời gian nộp: <strong>@ViewBag.SubmitTime</strong>
+                            </p>
+
+                        </div>
+                        <div class="border rounded-3 p-3 bg-light mb-4 shadow-sm">
+                            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="bi bi-info-circle-fill text-primary me-2"></i>Thông tin bài thi</h6>
+                            <div class="d-flex justify-content-between mb-2 small">
+                                <span class="text-secondary">Tên đề thi:</span>
+                                <strong class="text-dark text-end">@ViewBag.ExamName</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2 small">
+                                <span class="text-secondary">Môn học:</span>
+                                <strong class="text-dark">@ViewBag.SubjectName</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2 small">
+                                <span class="text-secondary">Số câu trắc nghiệm đúng:</span>
+                                <strong class="text-success">@ViewBag.CorrectCount / @ViewBag.TotalObjective câu</strong>
+                            </div>
+                        </div>
+                        <div class="text-center pt-2">
+                            <a href="/" class="btn btn-dark w-100 py-2.5 fw-bold rounded-3 shadow-sm">
+                                <i class="bi bi-house-door-fill me-1"></i> TRỞ VỀ TRANG CHỦ PORTAL
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

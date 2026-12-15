@@ -1,0 +1,95 @@
+﻿@model datn.Models.Exam
+@{
+    ViewData["Title"] = "Chỉnh sửa Đề thi";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/airbnb.css">
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-primary text-white p-4 rounded-top-4 d-flex align-items-center">
+                    <i class="bi bi-pencil-square fs-3 me-3"></i>
+                    <h4 class="mb-0 fw-bold">CHỈNH SỬA ĐỀ THI</h4>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="ExamId" />
+
+                        <input type="hidden" asp-for="MaxTotalQuestions" />
+                        <input type="hidden" asp-for="MaxEssayQuestions" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Tên đề thi <span class="text-danger">*</span></label>
+                            <input asp-for="ExamName" class="form-control shadow-none border-primary" placeholder="VD: Đề thi Giữa kỳ Cấu trúc dữ liệu..." required />
+                            <span asp-validation-for="ExamName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-muted">Môn học (Không được phép sửa)</label>
+                                <select asp-for="SubjectId" class="form-select shadow-none bg-light" asp-items="ViewBag.SubjectId" disabled></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Áp dụng cho Lớp <span class="text-danger">*</span></label>
+                                <select asp-for="ClassId" class="form-select shadow-none border-primary" asp-items="ViewBag.ClassId" required>
+                                    <option value="">-- Chọn lớp học phần --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Thời gian làm bài (Phút) <span class="text-danger">*</span></label>
+                            <div class="input-group w-50">
+                                <input asp-for="Duration" type="number" class="form-control shadow-none text-center fw-bold text-primary" min="1" required />
+                                <span class="input-group-text bg-light"><i class="bi bi-clock-history text-secondary me-2"></i> Phút</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-success"><i class="bi bi-play-circle me-1"></i>Thời gian mở đề</label>
+                                <input asp-for="StartTime" type="text" class="form-control shadow-none datetimepicker" placeholder="Gõ hoặc chọn ngày giờ..." />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-danger"><i class="bi bi-stop-circle me-1"></i>Thời gian đóng đề</label>
+                                <input asp-for="EndTime" type="text" class="form-control shadow-none datetimepicker" placeholder="Gõ hoặc chọn ngày giờ..." />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary fw-bold px-4"><i class="bi bi-x-circle me-2"></i>Hủy bỏ</a>
+                            <button type="submit" class="btn btn-primary fw-bold px-5 shadow-sm"><i class="bi bi-floppy-fill me-2"></i>Lưu thay đổi</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/vn.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Khởi tạo bộ chọn ngày giờ
+            flatpickr(".datetimepicker", {
+                enableTime: true,
+                dateFormat: "Y-m-d\\TH:i",
+                altInput: true,
+                altFormat: "d/m/Y H:i", 
+                time_24hr: true,
+                allowInput: true,
+                locale: "vn" 
+            });
+        });
+    </script>
+}

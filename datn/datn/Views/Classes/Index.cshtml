@@ -1,0 +1,859 @@
+﻿@model IEnumerable<datn.Models.Class>
+@{
+    ViewData["Title"] = "Quản lý Lớp học & Điều phối - STU";
+}
+
+<!-- Tích hợp Font Inter chuẩn UI/UX Quốc tế -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+
+<style>
+
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Banner Đỉnh cao */
+    .premium-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 24px;
+        color: white;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+        position: relative;
+        overflow: hidden;
+        padding: 40px 48px;
+    }
+
+        .premium-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+    /* Thẻ Card Trôi Nổi (Floating Card) */
+    .premium-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s ease;
+    }
+
+        .premium-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+    /* Nút bấm (Button) Gradient */
+    .btn-premium {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px 24px;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+    /* Tabs (Nav Pills) Phong cách Segmented Control */
+    .premium-tabs {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        display: inline-flex;
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+
+        .premium-tabs .nav-link {
+            border-radius: 12px;
+            color: #64748b;
+            font-weight: 600;
+            padding: 12px 24px;
+            transition: all 0.3s;
+        }
+
+            .premium-tabs .nav-link.active {
+                background: #3b82f6;
+                color: white !important;
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+            }
+
+    /* Soft Badges (Huy hiệu mềm) */
+    .badge-soft-primary {
+        background-color: #eff6ff;
+        color: #2563eb;
+    }
+
+    .badge-soft-success {
+        background-color: #f0fdf4;
+        color: #16a34a;
+    }
+
+    .badge-soft-warning {
+        background-color: #fefce8;
+        color: #ca8a04;
+    }
+
+    .badge-soft-secondary {
+        background-color: #f8fafc;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* Bảng (Table) Hiện Đại */
+    .premium-table th {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        border-bottom: 2px solid #f1f5f9;
+        padding: 16px 20px;
+        background: #ffffff;
+    }
+
+    .premium-table td {
+        padding: 16px 20px;
+        vertical-align: middle;
+        color: #334155;
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    .premium-table tr:hover td {
+        background-color: #f8fafc;
+    }
+
+    /* Input & Select2 Bo tròn xịn xò */
+    .form-control-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s;
+    }
+
+        .form-control-premium:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+    .select2-container .select2-selection--single {
+        height: 48px !important;
+        padding: 6px 12px;
+        border-radius: 12px !important;
+        border: 1px solid #e2e8f0 !important;
+        background-color: #f8fafc !important;
+        transition: all 0.2s;
+    }
+
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection {
+        background-color: #ffffff !important;
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+        color: #334155;
+        font-weight: 600;
+        line-height: 34px;
+    }
+</style>
+
+<div class="container py-4 px-lg-5">
+
+    <!-- HERO HEADER -->
+    <div class="premium-banner mb-5">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-10 p-3 rounded-circle me-4 shadow-sm border border-white border-opacity-10 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                <i class="bi bi-grid-1x2-fill fs-2 text-info"></i>
+            </div>
+            <div>
+                <h1 class="fw-black text-white mb-1" style="letter-spacing: -1px;">ĐIỀU PHỐI LỚP HỌC</h1>
+                <p class="text-white-50 fs-6 mb-0 fw-medium">Trung tâm quản lý, phân công giảng dạy và cấu hình lớp tín chỉ</p>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 rounded-4 fw-bold p-4 mb-4" style="background-color: #fef2f2; color: #991b1b;" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2 fs-5 align-middle text-danger"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-4 fw-bold p-4 mb-4" style="background-color: #f0fdf4; color: #166534;" role="alert">
+            <i class="bi bi-check-circle-fill me-2 fs-5 align-middle text-success"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- TAB NAVIGATION CHUYỂN GIỮA -->
+    <div class="text-center">
+        <ul class="nav nav-pills premium-tabs" id="classesTab" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="list-tab" data-bs-toggle="tab" data-bs-target="#list-pane" type="button" role="tab"><i class="bi bi-folder-fill me-2"></i>1. Danh mục</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="assign-tab" data-bs-toggle="tab" data-bs-target="#assign-pane" type="button" role="tab"><i class="bi bi-journal-bookmark-fill me-2"></i>2. Phân công</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="students-tab" data-bs-toggle="tab" data-bs-target="#students-pane" type="button" role="tab"><i class="bi bi-people-fill me-2"></i>3. Xếp lớp</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="view-tab" data-bs-toggle="tab" data-bs-target="#view-pane" type="button" role="tab"><i class="bi bi-search me-2"></i>4. Tra cứu</button></li>
+        </ul>
+    </div>
+
+    <div class="tab-content" id="classesTabContent">
+
+        <!-- TAB 1: DANH MỤC LỚP HỌC -->
+        <div class="tab-pane fade show active" id="list-pane" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-xl-4 col-lg-5">
+                    <div class="premium-card p-4 p-xl-5">
+                        <h5 class="fw-bold text-dark mb-4">Tạo Lớp Học Mới</h5>
+                        <form id="createClassForm" asp-action="CreateClass" method="post">
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">Tên lớp học <span class="text-danger">*</span></label>
+                                <input type="text" name="className" class="form-control form-control-premium" required placeholder="VD: Nhập môn lập trình 1" />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">Niên khóa (Tự động) <span class="text-danger">*</span></label>
+                                <!-- ĐÃ THÊM readonly VÀ id ĐỂ JS TỰ ĐIỀN -->
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 border-light"><i class="bi bi-lock-fill text-muted"></i></span>
+                                    <input type="text" name="academicYear" id="autoAcademicYear" class="form-control form-control-premium bg-light text-muted border-start-0" readonly tabindex="-1" />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-premium w-100 mt-2"><i class="bi bi-plus-circle-fill me-2"></i> Khởi tạo lớp</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-8 col-lg-7">
+                    <div class="premium-card p-0 h-100 overflow-hidden">
+                        <div class="p-4 p-xl-5 border-bottom border-light d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Danh sách hiện tại</h5>
+                                <span class="text-muted small fw-medium">Tổng số: @ViewBag.TotalItems lớp học</span>
+                            </div>
+                            <form method="get" asp-action="Index" class="d-flex align-items-center">
+                                <div class="position-relative">
+                                    <i class="bi bi-search position-absolute text-muted" style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                                    <input type="text" name="searchStr" value="@ViewBag.CurrentSearch" class="form-control form-control-premium ps-5" placeholder="Tìm tên lớp..." style="width: 250px;" />
+                                </div>
+                                <button type="submit" class="btn btn-dark fw-bold ms-2 rounded-3 px-4" style="height: 48px;">Tìm</button>
+                                @if (!string.IsNullOrEmpty(ViewBag.CurrentSearch))
+                                {
+                                    <a asp-action="Index" class="btn btn-light text-danger border ms-2 rounded-3" style="height: 48px; line-height: 34px;" title="Xóa bộ lọc"><i class="bi bi-x-lg"></i></a>
+                                }
+                            </form>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table premium-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th width="10%" class="text-center">STT</th>
+                                        <th>Tên Lớp Học</th>
+                                        <th width="20%" class="text-center">Niên khóa</th>
+                                        <th width="20%" class="text-center">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model != null && Model.Any())
+                                    {
+                                        int stt = (ViewBag.CurrentPage - 1) * 10 + 1;
+                                        foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td class="text-center fw-bold text-muted">@stt</td>
+                                                <td><span class="fw-bold text-dark fs-6">@item.ClassName</span></td>
+                                                <td class="text-center"><span class="badge badge-soft-secondary px-3 py-2 rounded-pill fw-bold">@item.AcademicYear</span></td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-sm text-primary bg-primary bg-opacity-10 fw-bold rounded-3 px-3 me-1 border-0" data-bs-toggle="modal" data-bs-target="#editModal-@item.ClassId">Sửa</button>
+                                                    <button type="button" class="btn btn-sm text-danger bg-danger bg-opacity-10 fw-bold rounded-3 px-3 border-0" onclick="deleteClassAjax(@item.ClassId)">Xóa</button>
+                                                </td>
+                                            </tr>
+
+                                            <!-- Modal Sửa Lớp Học -->
+                                            <div class="modal fade" id="editModal-@item.ClassId" tabindex="-1">
+                                                <div class="modal-dialog modal-dialog-centered">
+                                                    <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+                                                        <form class="edit-class-form" asp-action="EditClass" method="post">
+                                                            <input type="hidden" name="classId" value="@item.ClassId" />
+                                                            <div class="modal-header bg-white border-0 pb-0 pt-4 px-5">
+                                                                <h4 class="modal-title fw-bold text-dark"><i class="bi bi-pencil-square text-primary me-2"></i>Cập nhật Lớp</h4>
+                                                                <button type="button" class="btn-close bg-light rounded-circle p-2" data-bs-dismiss="modal"></button>
+                                                            </div>
+                                                            <div class="modal-body text-start p-5">
+                                                                <div class="mb-4">
+                                                                    <label class="form-label small fw-bold text-muted text-uppercase">Tên lớp mới</label>
+                                                                    <input type="text" name="newClassName" class="form-control form-control-premium" value="@item.ClassName" required />
+                                                                </div>
+                                                                <div class="mb-2">
+                                                                    <label class="form-label small fw-bold text-muted text-uppercase">Niên khóa (Đã khóa bảo vệ)</label>
+                                                                    <!-- ĐÃ THÊM readonly ĐỂ KHÓA DỮ LIỆU CŨ -->
+                                                                    <div class="input-group">
+                                                                        <span class="input-group-text bg-light border-end-0 border-light"><i class="bi bi-lock-fill text-muted"></i></span>
+                                                                        <input type="text" name="newAcademicYear" class="form-control form-control-premium bg-light text-muted border-start-0" value="@item.AcademicYear" readonly tabindex="-1" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer bg-light border-0 px-5 py-4">
+                                                                <button type="button" class="btn btn-white border fw-bold rounded-3 px-4" data-bs-dismiss="modal">Hủy</button>
+                                                                <button type="submit" class="btn-premium px-4">Lưu thay đổi</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            stt++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr><td colspan="4" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-1 d-block mb-3 opacity-25"></i> Khởi tạo lớp học đầu tiên của bạn!</td></tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Phân trang -->
+                        @if (ViewBag.TotalPages > 1)
+                        {
+                            <div class="p-4 border-top border-light d-flex justify-content-center">
+                                <ul class="pagination pagination-sm mb-0">
+                                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                    {
+                                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "") mx-1">
+                                            <a class="page-link shadow-sm fw-bold rounded-3 border-0 @(i == ViewBag.CurrentPage ? "bg-primary text-white" : "bg-white text-dark")" href="?page=@i&searchStr=@ViewBag.CurrentSearch" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">@i</a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: PHÂN CÔNG GIẢNG DẠY (TÍN CHỈ) -->
+        <div class="tab-pane fade" id="assign-pane" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-xl-4 col-lg-5">
+                    <div class="premium-card p-4 p-xl-5">
+                        <h5 class="fw-bold text-dark mb-4">Tạo Phân Công Mới</h5>
+                        <form asp-action="AssignTeacher" method="post">
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">1. Chọn Môn Học <span class="text-danger">*</span></label>
+                                <select name="subjectId" id="assignSubjectId" class="form-select select2-search-box" asp-items="ViewBag.Subjects" required>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1 d-flex justify-content-between">
+                                    <span>2. Chọn Lớp Học <span class="text-danger">*</span></span>
+                                    <span class="badge badge-soft-warning py-1 px-2">Lọc theo Môn</span>
+                                </label>
+                                <select name="classId" id="assignClassId" class="form-select select2-search-box" required disabled>
+                                    <option value="">Vui lòng chọn môn học trước </option>
+                                </select>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="form-label small fw-bold text-muted text-uppercase letter-spacing-1">3. Cử Giáo Viên <span class="text-danger">*</span></label>
+                                <select name="teacherId" id="assignTeacherId" class="form-select select2-search-box" asp-items="ViewBag.Teachers" required disabled>
+                                    <option value=""> Vui lòng chọn lớp học trước </option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-premium w-100 py-3"><i class="bi bi-shield-check me-2"></i> XÁC NHẬN PHÂN CÔNG</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-8 col-lg-7">
+                    <div class="premium-card p-0 h-100 overflow-hidden">
+                        <div class="p-4 p-xl-5 border-bottom border-light d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <h5 class="fw-bold text-dark mb-0">Ma trận phân công</h5>
+                            <div class="position-relative" style="width: 280px;">
+                                <i class="bi bi-search position-absolute text-muted" style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                                <input type="text" id="searchAssignmentInput" class="form-control form-control-premium ps-5" placeholder="Tìm giáo viên, lớp, môn...">
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table premium-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Giáo viên</th>
+                                        <th>Lớp Học</th>
+                                        <th class="text-center">Sĩ số</th>
+                                        <th>Môn học phụ trách</th>
+                                        <th class="text-center">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (ViewBag.Assignments != null)
+                                    {
+                                        foreach (var assignment in ViewBag.Assignments as IEnumerable<datn.Models.TeacherClass>)
+                                        {
+                                            <tr id="assignment-row-@assignment.Id" class="search-item-assign">
+                                                <td class="fw-bold text-dark"><div class="d-flex align-items-center"><div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 36px; height: 36px;"><i class="bi bi-person-fill"></i></div> @assignment.Teacher?.FullName</div></td>
+                                                <td><span class="badge badge-soft-secondary px-3 py-2 rounded-2">@assignment.Class?.ClassName</span></td>
+                                                @{
+                                                    var dictCounts = ViewBag.StudentCounts as Dictionary<int, int>;
+                                                    int count = (dictCounts != null && dictCounts.ContainsKey(assignment.ClassId)) ? dictCounts[assignment.ClassId] : 0;
+                                                }
+                                                <td class="text-center"><span class="badge badge-soft-primary px-3 py-2 rounded-pill fw-bold">@count SV</span></td>
+                                                <td class="text-dark fw-bold">@assignment.Subject?.SubjectName</td>
+                                                <td class="text-center">
+                                                    <button onclick="deleteAssignment(@assignment.Id)" class="btn btn-sm text-danger bg-danger bg-opacity-10 fw-bold border-0 rounded-3 px-3">Hủy bỏ</button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: XẾP LỚP SINH VIÊN  -->
+        <div class="tab-pane fade" id="students-pane" role="tabpanel">
+            <div class="premium-card p-4 p-xl-5 mb-4 d-flex justify-content-center">
+                <div class="w-100" style="max-width: 600px;">
+                    <label class="form-label fw-bold text-primary text-center d-block mb-3 fs-5">Bước 1: Chọn lớp cần xếp học sinh</label>
+                    <select id="selectClassXepLop" class="form-select select2-search-box" asp-items="ViewBag.Classes">
+                        <option value=""></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-4 d-none" id="studentManagementArea">
+                <!-- Bên Trái: Nguồn SV ngoài -->
+                <div class="col-md-6">
+                    <div class="premium-card p-4 p-xl-5 border-top border-4 border-danger h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold text-danger mb-0"><i class="bi bi-person-dash-fill me-2"></i> Nguồn sinh viên ngoài</h5>
+                            <button type="button" class="btn btn-sm bg-danger bg-opacity-10 text-danger fw-bold rounded-pill px-3 border-0" data-bs-toggle="modal" data-bs-target="#importStudentModal">
+                                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import
+                            </button>
+                        </div>
+                        <div class="position-relative mb-4">
+                            <i class="bi bi-search position-absolute text-muted" style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                            <input type="text" id="searchUnassignedInput" class="form-control form-control-premium ps-5" placeholder="Lọc nhanh tên hoặc mã SV...">
+                        </div>
+                        <div id="noClassList" class="list-group overflow-auto border-0" style="max-height: 400px; scrollbar-width: thin;"></div>
+                        <button id="btnXepLopHangLoat" class="btn-premium w-100 mt-4"><i class="bi bi-arrow-right-circle-fill me-2"></i> ĐƯA VÀO LỚP</button>
+                    </div>
+                </div>
+
+                <!-- Bên Phải: Trong Lớp -->
+                <div class="col-md-6">
+                    <div class="premium-card p-4 p-xl-5 border-top border-4 border-success h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold text-success mb-0"><i class="bi bi-person-check-fill me-2"></i> Thành viên trong lớp</h5>
+                            <button type="button" class="btn btn-sm bg-secondary bg-opacity-10 text-secondary fw-bold rounded-pill px-3 border-0" data-bs-toggle="modal" data-bs-target="#removeStudentExcelModal">
+                                <i class="bi bi-file-earmark-excel-fill me-1"></i> Gỡ hàng loạt
+                            </button>
+                        </div>
+                        <div class="position-relative mb-4">
+                            <i class="bi bi-search position-absolute text-muted" style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                            <input type="text" id="searchInClassInput" class="form-control form-control-premium ps-5" placeholder="Tìm kiếm trong lớp...">
+                        </div>
+                        <div id="inClassList" class="list-group overflow-auto border-0" style="max-height: 470px; scrollbar-width: thin;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- TAB 4: TRA CỨU LỚP HỌC-->
+        <div class="tab-pane fade" id="view-pane" role="tabpanel">
+            <div class="premium-card p-0 overflow-hidden">
+                <div class="bg-light p-4 p-xl-5 border-bottom border-light">
+                    <div class="row align-items-end g-4">
+                        <div class="col-md-5">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Chọn lớp học cần xem</label>
+                            <select id="filterClassIdTab4" class="form-select select2-search-box" asp-items="ViewBag.Classes">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Tìm kiếm nhanh sinh viên</label>
+                            <div class="position-relative">
+                                <i class="bi bi-search position-absolute text-muted" style="top: 50%; left: 15px; transform: translateY(-50%);"></i>
+                                <input type="text" id="searchStudentInput" class="form-control form-control-premium ps-5" placeholder="Nhập tên hoặc mã số sinh viên..." disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table premium-table mb-0">
+                        <thead>
+                            <tr>
+                                <th width="10%" class="text-center">STT</th>
+                                <th width="20%">Mã SV (Tài khoản)</th>
+                                <th>Họ và Tên</th>
+                                <th>Email liên hệ</th>
+                                <th width="15%" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentListBodyTab4">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-5" style="height: 300px;">
+                                    <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                            <i class="bi bi-search fs-1 text-muted opacity-50"></i>
+                                        </div>
+                                        <h5 class="fw-bold text-dark">Chưa chọn lớp học</h5>
+                                        <p class="text-muted">Vui lòng chọn một lớp học ở trên để hiển thị danh sách sinh viên.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- MODALS (IMPORT / REMOVE EXCEL)                          -->
+        <!-- ======================================================= -->
+        <div class="modal fade" id="importStudentModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+                    <div class="modal-header bg-white border-0 pt-4 px-5">
+                        <h4 class="modal-title fw-bold text-dark"><i class="bi bi-file-earmark-excel text-success me-2"></i>Import Sinh Viên</h4>
+                        <button type="button" class="btn-close bg-light rounded-circle p-2" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form id="importStudentForm">
+                        @Html.AntiForgeryToken()
+                        <div class="modal-body p-5">
+                            <div class="p-4 bg-light rounded-4 mb-4 border border-light shadow-sm">
+                                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-info-circle-fill text-primary me-2"></i>Hướng dẫn định dạng .XLSX:</h6>
+                                <ul class="text-muted small mb-0 ps-3 lh-lg">
+                                    <li><b>Cột A (Cột 1)</b>: Mã Đăng Nhập (Mã SV).</li>
+                                    <li>Hệ thống tự động <b>bỏ qua Dòng 1</b> (Dòng tiêu đề).</li>
+                                    <li>Tự động <b>chặn trùng lặp</b> sinh viên khác lớp trong cùng Năm học.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <label class="form-label fw-bold text-dark">Tải lên file Excel <span class="text-danger">*</span></label>
+                                <input type="file" id="uploadStudentFile" name="uploadFile" class="form-control form-control-premium" accept=".xlsx" required />
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-light border-0 px-5 py-4">
+                            <button type="button" class="btn btn-white border fw-bold rounded-3 px-4" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn-premium px-4"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Tiến hành Import</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="removeStudentExcelModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+                    <div class="modal-header bg-white border-0 pt-4 px-5">
+                        <h4 class="modal-title fw-bold text-dark"><i class="bi bi-file-earmark-x text-danger me-2"></i>Gỡ SV Hàng Loạt</h4>
+                        <button type="button" class="btn-close bg-light rounded-circle p-2" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form id="removeStudentExcelForm">
+                        @Html.AntiForgeryToken()
+                        <div class="modal-body p-5">
+                            <div class="p-4 bg-danger bg-opacity-10 border-danger border-opacity-10 rounded-4 mb-4">
+                                <h6 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-2"></i>Lưu ý cấu trúc file:</h6>
+                                <ul class="text-danger opacity-75 small mb-0 ps-3 lh-lg">
+                                    <li>File <b>.xlsx</b>, Cột A chứa Mã SV cần gỡ khỏi lớp.</li>
+                                    <li>Dòng 1 là dòng Tiêu đề sẽ bị bỏ qua.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <label class="form-label fw-bold text-dark">Tải lên file Excel <span class="text-danger">*</span></label>
+                                <!-- Đã thêm name="uploadFile" tại đây -->
+                                <input type="file" id="uploadRemoveFile" name="uploadFile" class="form-control form-control-premium" accept=".xlsx" required />
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-light border-0 px-5 py-4">
+                            <button type="button" class="btn btn-white border fw-bold rounded-3 px-4" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn btn-danger fw-bold rounded-3 px-4 border-0 shadow-sm"><i class="bi bi-trash-fill me-2"></i>Tiến hành Gỡ</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            const f5Key = "DaLoad_" + window.location.pathname;
+
+            if (!sessionStorage.getItem(f5Key)) {
+                // Nếu chưa đánh dấu là đã Load -> Đánh dấu vào rồi F5
+                sessionStorage.setItem(f5Key, "true");
+                window.location.reload();
+                return; // Dừng chạy các code bên dưới trong lúc chờ trình duyệt F5
+            } else {
+                // Xóa cờ ngay lập tức sau khi F5 xong.
+                // Lợi ích: Lần sau sếp click từ Menu vào lại trang này, nó vẫn sẽ tự động F5 tiếp 1 lần nữa!
+                sessionStorage.removeItem(f5Key);
+            }
+            @if (TempData["ErrorMessage"] != null || TempData["SuccessMessage"] != null)
+            {
+                        <text>$('#assign-tab').tab('show');</text>
+            }
+
+            // ========================================================
+            // TỰ ĐỘNG KHỞI TẠO NIÊN KHÓA DỰA VÀO THỜI GIAN THỰC
+            // ========================================================
+            function calculateAcademicYear() {
+                var now = new Date();
+                var currentYear = now.getFullYear();
+                var currentMonth = now.getMonth() + 1; // 1-12
+
+                // Nếu tháng hiện tại >= 6 thì tính là niên khóa mới
+                var startYear = (currentMonth >= 6) ? currentYear : currentYear - 1;
+                return startYear + "-" + (startYear + 1);
+            }
+
+            // Gán dữ liệu cho ô Tạo Lớp (Đã set readonly trong HTML)
+            $('#autoAcademicYear').val(calculateAcademicYear());
+
+
+            // 1. CẤU HÌNH SELECT2 TÌM KIẾM TIẾNG VIỆT
+            function removeVietnameseTones(str) {
+                if (!str) return "";
+                return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+            }
+
+            function matchCustom(params, data) {
+                if ($.trim(params.term) === '') return data;
+                if (typeof data.text === 'undefined') return null;
+                var searchTerm = removeVietnameseTones(params.term);
+                var itemText = removeVietnameseTones(data.text);
+                if (itemText.indexOf(searchTerm) > -1) return data;
+                return null;
+            }
+
+            $('.select2-search-box').select2({
+                theme: 'bootstrap-5',
+                matcher: matchCustom,
+                placeholder: "Nhấp để tìm kiếm...",
+                allowClear: true,
+                width: '100%'
+            });
+
+            //  2. LOGIC LỌC LỚP THEO MÔN
+            var allClassesData = [];
+            @foreach (var item in (SelectList)ViewBag.Classes)
+            {
+                        <text>allClassesData.push({ id: '@item.Value', text: '@Html.Raw(item.Text)' });</text>
+            }
+
+            var assignedClassIds = [];
+            @if (ViewBag.Assignments != null)
+            {
+                        foreach (var assignment in (IEnumerable<datn.Models.TeacherClass>)ViewBag.Assignments)
+                        {
+                                    <text>assignedClassIds.push(parseInt('@assignment.ClassId'));</text>
+                        }
+            }
+
+            $('#assignSubjectId').on('change', function () {
+                var subjectId = $(this).val();
+                var subjectText = $(this).find("option:selected").text();
+                var classSelect = $('#assignClassId');
+
+                classSelect.empty().append('<option value=""></option>');
+
+                if (!subjectId) {
+                    classSelect.prop('disabled', true);
+                    $('#assignTeacherId').prop('disabled', true).val('').trigger('change');
+                    return;
+                }
+
+                classSelect.prop('disabled', false);
+                var matchGroup = $('<optgroup label="⭐ Lớp Gợi Ý (Khớp tên môn)"></optgroup>');
+                var otherGroup = $('<optgroup label="📌 Các Lớp Trống Khác"></optgroup>');
+                var sText = removeVietnameseTones(subjectText);
+
+                allClassesData.forEach(function (c) {
+                    if (!assignedClassIds.includes(parseInt(c.id))) {
+                        var cText = removeVietnameseTones(c.text);
+                        var opt = new Option(c.text, c.id, false, false);
+                        if (cText.indexOf(sText) > -1) { matchGroup.append(opt); } else { otherGroup.append(opt); }
+                    }
+                });
+
+                if (matchGroup.children().length > 0) classSelect.append(matchGroup);
+                if (otherGroup.children().length > 0) classSelect.append(otherGroup);
+                classSelect.trigger('change');
+            });
+
+            $('#assignClassId').on('change', function () {
+                if ($(this).val()) { $('#assignTeacherId').prop('disabled', false); } else { $('#assignTeacherId').prop('disabled', true).val('').trigger('change'); }
+            });
+
+            //  3. CÁC LOGIC AJAX XÓA & XẾP LỚP
+            window.deleteClassAjax = function(classId) {
+                Swal.fire({
+                    title: 'Xóa lớp học?',
+                    text: 'Dữ liệu sinh viên và phân công sẽ bị xóa theo!',
+                    icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444', cancelButtonColor: '#94a3b8',
+                    confirmButtonText: 'Xóa ngay', cancelButtonText: 'Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.post('/Classes/DeleteClass/' + classId, function (res) {
+                            if (res.success) { Swal.fire({ title: 'Đã xóa!', text: res.message, icon: 'success', timer: 1500, showConfirmButton: false }).then(() => { location.reload(); }); }
+                            else { Swal.fire('Lỗi!', res.message, 'error'); }
+                        });
+                    }
+                });
+            };
+
+            $('#selectClassXepLop').change(function() {
+                var classId = $(this).val();
+                if(!classId) { $('#studentManagementArea').addClass('d-none'); return; }
+                $('#searchUnassignedInput').val(''); $('#searchInClassInput').val('');
+                loadStudents(classId);
+            });
+
+            function loadStudents(classId) {
+                $.ajax({
+                    url: '/Classes/GetStudentsByClass', type: 'GET', data: { id: classId, searchStr: '' }, cache: false,
+                    success: function(data) {
+                        $('#studentManagementArea').removeClass('d-none');
+
+                        // Render ds chưa có lớp (trái)
+                        var noClassHtml = data.noClass.length === 0 ? '<div class="text-center py-5"><i class="bi bi-check-circle-fill text-success fs-1 d-block mb-3 opacity-50"></i><p class="text-muted">Tất cả sinh viên hợp lệ đã có lớp!</p></div>' : '';
+                        data.noClass.forEach(function(s) {
+                            noClassHtml += `<label class="list-group-item d-flex align-items-center border-bottom py-3 px-4 shadow-none pointer search-item-left" style="transition: background 0.2s;">
+                                <input class="form-check-input me-3 student-checkbox" style="transform: scale(1.3);" type="checkbox" value="${s.accountId}">
+                                <div><strong class="text-dark">${s.fullName}</strong> <span class="text-muted small d-block">Mã SV: ${s.username}</span></div>
+                            </label>`;
+                        });
+                        $('#noClassList').html(noClassHtml);
+
+                        // Render ds trong lớp (phải)
+                        var inClassHtml = data.inClass.length === 0 ? '<div class="text-center py-5"><i class="bi bi-inbox fs-1 d-block mb-3 opacity-25"></i><p class="text-muted">Lớp này đang trống.</p></div>' : '';
+                        data.inClass.forEach(function(s) {
+                            inClassHtml += `<div class="list-group-item d-flex justify-content-between align-items-center border-bottom py-3 px-4 shadow-none search-item-right">
+                                <div><strong class="text-success">${s.fullName}</strong><span class="text-muted small d-block">Mã SV: ${s.username}</span></div>
+                                <button onclick="removeStudent(${s.accountId}, ${classId})" class="btn btn-sm bg-danger bg-opacity-10 text-danger fw-bold rounded-3 px-3 border-0"><i class="bi bi-x-lg"></i></button>
+                            </div>`;
+                        });
+                        $('#inClassList').html(inClassHtml);
+                    }
+                });
+            }
+
+            $('#searchUnassignedInput').on('keyup', function() { var v = removeVietnameseTones($(this).val()); $('#noClassList .search-item-left').each(function() { $(this).toggle(removeVietnameseTones($(this).text()).indexOf(v) > -1); }); });
+            $('#searchInClassInput').on('keyup', function() { var v = removeVietnameseTones($(this).val()); $('#inClassList .search-item-right').each(function() { $(this).toggle(removeVietnameseTones($(this).text()).indexOf(v) > -1); }); });
+
+            $('#btnXepLopHangLoat').click(function() {
+                var classId = $('#selectClassXepLop').val();
+                var ids = []; $('.student-checkbox:checked').each(function() { ids.push($(this).val()); });
+                if(ids.length === 0) { Swal.fire('Cảnh báo', 'Vui lòng tích chọn sinh viên bên trái!', 'warning'); return; }
+
+                $.post('/Classes/AssignStudentsToClass', { classId: classId, studentIds: ids }, function(res) {
+                    if(res.success) {
+                        Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Thành công!', timer: 2000, showConfirmButton: false });
+                        $('#searchUnassignedInput').val(''); loadStudents(classId);
+                        if ($('#filterClassIdTab4').val() == classId) loadStudentsInClassTab4();
+                    } else { Swal.fire('Lỗi', res.message, 'error'); }
+                });
+            });
+
+            window.removeStudent = function(studentId, classId) {
+                Swal.fire({ title: 'Gỡ sinh viên?', text: "Sinh viên sẽ bị loại khỏi danh sách lớp.", icon: 'warning', showCancelButton: true, confirmButtonText: 'Đồng ý', confirmButtonColor: '#ef4444' }).then((r) => {
+                    if (r.isConfirmed) {
+                        $.post('/Classes/RemoveStudentFromClass', { classId: classId, studentId: studentId }, function(res) {
+                            if(res.success) { $('#searchInClassInput').val(''); loadStudents(classId); if ($('#filterClassIdTab4').val() == classId) loadStudentsInClassTab4(); }
+                        });
+                    }
+                });
+            };
+
+            $('#searchAssignmentInput').on('keyup', function() { var v = removeVietnameseTones($(this).val()); $('.search-item-assign').each(function() { $(this).toggle(removeVietnameseTones($(this).text()).indexOf(v) > -1); }); });
+
+            window.deleteAssignment = function(id) {
+                Swal.fire({ title: 'Hủy phân công?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444' }).then((r) => {
+                    if(r.isConfirmed) { $.post('/Classes/DeleteAssignment/' + id, function(res) { if(res.success) { $('#assignment-row-' + id).remove(); } }); }
+                });
+            };
+
+            $('#filterClassIdTab4').on('change', loadStudentsInClassTab4);
+
+            function loadStudentsInClassTab4() {
+                var classId = $('#filterClassIdTab4').val();
+                if(!classId) {
+                    $('#searchStudentInput').prop('disabled', true).val('');
+                    $('#studentListBodyTab4').html('<tr><td colspan="5" class="text-center text-muted py-5" style="height:300px;"><div class="d-flex flex-column align-items-center justify-content-center h-100"><div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width:80px;height:80px;"><i class="bi bi-search fs-1 text-muted opacity-50"></i></div><h5 class="fw-bold text-dark">Chưa chọn lớp học</h5><p class="text-muted">Vui lòng chọn một lớp học ở trên để hiển thị danh sách sinh viên.</p></div></td></tr>'); return;
+                }
+                $.get('/Classes/GetStudentListForTab4', { classId: classId, searchString: '' }, function(data) {
+                    $('#searchStudentInput').prop('disabled', false).val('');
+                    var html = '';
+                    if(data.length === 0) html = '<tr><td colspan="5" class="text-center text-muted py-5"><i class="bi bi-inbox fs-1 d-block mb-3 opacity-25"></i> Lớp này hiện chưa có sinh viên nào.</td></tr>';
+                    $.each(data, function(i, s) {
+                        html += `<tr class="search-item-tab4"><td class="text-center fw-bold text-muted">${i+1}</td><td><span class="fw-bold text-dark">${s.username}</span></td><td class="text-start">${s.fullName}</td><td>${s.email||''}</td>
+                                 <td class="text-center"><button class="btn btn-sm bg-danger bg-opacity-10 text-danger fw-bold rounded-3 px-3 border-0" onclick="removeStudentForTab4(${classId}, ${s.studentId})">Gỡ</button></td></tr>`;
+                    });
+                    $('#studentListBodyTab4').html(html);
+                });
+            }
+
+            $('#searchStudentInput').on('keyup', function() { var v = removeVietnameseTones($(this).val()); $('#studentListBodyTab4 .search-item-tab4').each(function() { $(this).toggle(removeVietnameseTones($(this).text()).indexOf(v) > -1); }); });
+
+            window.removeStudentForTab4 = function(classId, studentId) {
+                Swal.fire({ title: 'Gỡ sinh viên?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444' }).then((r) => {
+                    if(r.isConfirmed) { $.post('/Classes/RemoveStudentForTab4', { classId: classId, studentId: studentId }, function(res) { loadStudentsInClassTab4(); if ($('#selectClassXepLop').val() == classId) loadStudents(classId); }); }
+                });
+            };
+
+            $('#importStudentForm').on('submit', function(e) {
+                e.preventDefault(); var classId = $('#selectClassXepLop').val(); var file = $('#uploadStudentFile')[0].files[0];
+                if(!classId || !file) { Swal.fire('Lỗi', 'Vui lòng chọn Lớp học ở ngoài và File Excel!', 'error'); return; }
+                var fd = new FormData(this); fd.append('classId', classId);
+                Swal.fire({ title: 'Đang xử lý...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                $.ajax({ url: '/Classes/ImportStudentsFromFile', type: 'POST', data: fd, processData: false, contentType: false,
+                    success: function(res) { Swal.fire(res.success ? 'Thành công' : 'Lỗi', res.message, res.success ? 'success' : 'error');
+                        if(res.success) { $('#importStudentModal').modal('hide'); $('#importStudentForm')[0].reset(); $('#searchUnassignedInput').val(''); loadStudents(classId); }
+                    }
+                });
+            });
+
+            $('#removeStudentExcelForm').on('submit', function(e) {
+                e.preventDefault(); var classId = $('#selectClassXepLop').val(); var file = $('#uploadRemoveFile')[0].files[0];
+                if(!classId || !file) { Swal.fire('Lỗi', 'Vui lòng chọn Lớp học ở ngoài và File Excel!', 'error'); return; }
+                var fd = new FormData(this); fd.append('classId', classId);
+                Swal.fire({ title: 'Đang xử lý...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                $.ajax({ url: '/Classes/RemoveStudentsFromFile', type: 'POST', data: fd, processData: false, contentType: false,
+                    success: function(res) { Swal.fire(res.success ? 'Thành công' : 'Lỗi', res.message, res.success ? 'success' : 'error');
+                        if(res.success) { $('#removeStudentExcelModal').modal('hide'); $('#removeStudentExcelForm')[0].reset(); $('#searchInClassInput').val(''); loadStudents(classId); }
+                    }
+                });
+            });
+        });
+    </script>
+}

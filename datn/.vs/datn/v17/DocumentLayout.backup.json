@@ -1,0 +1,1365 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "G:\\DATN\\datn\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\chapter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\chapter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\studentresults\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\studentresults\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\studentresults\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\studentresults\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\takeexamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\takeexamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\examresultscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\examresultscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\examresults\\teacherreview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\examresults\\teacherreview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\takeexam\\examresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\takeexam\\examresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\examresults\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\examresults\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\examresults\\studenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\examresults\\studenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\examscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\examscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\takeexam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\takeexam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\exams\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\exams\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\exams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\exams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\exams\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\exams\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\classes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\classes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\questions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\questions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\statistics\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\statistics\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\statisticscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\statisticscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\subjectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\subjectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\examresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\examresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\examdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\examdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\questionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\questionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\aichatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\aichatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\practice\\customsetup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\practice\\customsetup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\practice\\takepractice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\practice\\takepractice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\subjects\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\subjects\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\subjects\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\subjects\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\subjects\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\subjects\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\questions\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\questions\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\questions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\questions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\questionoptions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\questionoptions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\questionoptions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\questionoptions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\practice\\takemockexam.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\practice\\takemockexam.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\practice\\pastexams.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\practice\\pastexams.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\practice\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\practice\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\practice\\essaylibrary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\practice\\essaylibrary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\pastexams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\pastexams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\pastexams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\pastexams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\gradeessay\\grade.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\gradeessay\\grade.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\gradeessay\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\gradeessay\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\exams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\exams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\examdetails\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\examdetails\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\chapters\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\chapters\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\chapters\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\chapters\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\accounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\accounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\accounts\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\accounts\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\classescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\classescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\accounts\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\accounts\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\questionoptionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\questionoptionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\practicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\practicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\pastexamscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\pastexamscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\gradeessaycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\gradeessaycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\examdetailscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\examdetailscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\chapterscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\chapterscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\teacherclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\teacherclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\subject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\subject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\studentclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\studentclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\studentanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\studentanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\questionoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\questionoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\question.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\question.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\pastexam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\pastexam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\exam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\exam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\essayanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\essayanswer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\models\\class.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\models\\class.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\migrations\\20260530063708_addclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\migrations\\20260530063708_addclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\migrations\\20260523075802_taodb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\migrations\\20260523075802_taodb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\views\\chapters\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\views\\chapters\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\migrations\\20260606032855_addchaptertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\migrations\\20260606032855_addchaptertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\migrations\\20260617065449_addacademicyeartoclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\migrations\\20260617065449_addacademicyeartoclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\migrations\\20260617122133_addotp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\migrations\\20260617122133_addotp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|g:\\datn\\datn\\datn\\migrations\\20260816063716_addtabswitchcount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B380C14-AEDD-4D0D-BB3E-A218334FDA30}|datn\\datn.csproj|solutionrelative:datn\\migrations\\20260816063716_addtabswitchcount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "StudentHistory.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\ExamResults\\StudentHistory.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\ExamResults\\StudentHistory.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\ExamResults\\StudentHistory.cshtml",
+              "RelativeToolTip": "datn\\Views\\ExamResults\\StudentHistory.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAADwv1cAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T05:50:36.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\TakeExam\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\TakeExam\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\TakeExam\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\TakeExam\\Index.cshtml",
+              "ViewState": "AgIAAG0BAAAAAAAAAAAswI0BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T05:36:24.885Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ExamResult.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\TakeExam\\ExamResult.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\TakeExam\\ExamResult.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\TakeExam\\ExamResult.cshtml",
+              "RelativeToolTip": "datn\\Views\\TakeExam\\ExamResult.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T05:43:01.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\StudentResults\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\StudentResults\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\StudentResults\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\StudentResults\\Index.cshtml",
+              "ViewState": "AgIAABcBAAAAAAAAAAAswFIBAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T07:10:20.238Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\StudentResults\\Details.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\StudentResults\\Details.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\StudentResults\\Details.cshtml",
+              "RelativeToolTip": "datn\\Views\\StudentResults\\Details.cshtml",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAswAMBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T07:14:03.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ExamResultsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\ExamResultsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\ExamResultsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\ExamResultsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\ExamResultsController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwI8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T04:51:22.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\ExamResults\\Details.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\ExamResults\\Details.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\ExamResults\\Details.cshtml",
+              "RelativeToolTip": "datn\\Views\\ExamResults\\Details.cshtml",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAswMwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T07:23:45.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Exams\\Create.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Exams\\Create.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Exams\\Create.cshtml",
+              "RelativeToolTip": "datn\\Views\\Exams\\Create.cshtml",
+              "ViewState": "AgIAAPMAAAAAAAAAAAAqwBEBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T05:04:29.216Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Chapter.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Chapter.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Chapter.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Chapter.cs",
+              "RelativeToolTip": "datn\\Models\\Chapter.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T03:27:08.925Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TeacherReview.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\ExamResults\\TeacherReview.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\ExamResults\\TeacherReview.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\ExamResults\\TeacherReview.cshtml",
+              "RelativeToolTip": "datn\\Views\\ExamResults\\TeacherReview.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAswNcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-16T07:09:50.386Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TakeExamController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\TakeExamController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\TakeExamController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\TakeExamController.cs",
+              "RelativeToolTip": "datn\\Controllers\\TakeExamController.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAkwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T05:35:44.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ExamsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\ExamsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\ExamsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\ExamsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\ExamsController.cs",
+              "ViewState": "AgIAAP0AAAAAAAAAAADwv8kAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T11:56:30.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Exams\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Exams\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Exams\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Exams\\Index.cshtml",
+              "ViewState": "AgIAAAoCAAAAAAAAAAAqwCgCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T04:50:24.18Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Exams\\Edit.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Exams\\Edit.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Exams\\Edit.cshtml",
+              "RelativeToolTip": "datn\\Views\\Exams\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T04:49:57.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Classes\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Classes\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Classes\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Classes\\Index.cshtml",
+              "ViewState": "AgIAADwDAAAAAAAAAAAqwFoDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T17:05:39.719Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "StatisticsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\StatisticsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\StatisticsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\StatisticsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\StatisticsController.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAAwLUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T11:57:55.247Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Questions\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Questions\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Questions\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Questions\\Index.cshtml",
+              "ViewState": "AgIAAJECAAAAAAAAAAAswJoCAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T17:00:28.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AIChatController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\AIChatController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\AIChatController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\AIChatController.cs",
+              "RelativeToolTip": "datn\\Controllers\\AIChatController.cs",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAswMsAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T08:40:05.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SubjectsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\SubjectsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\SubjectsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\SubjectsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\SubjectsController.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAkwBcAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T03:13:11.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Statistics\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Statistics\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Statistics\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Statistics\\Index.cshtml",
+              "ViewState": "AgIAAJ0BAAAAAAAAAAAswL0BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T11:56:46.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ExamResult.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\ExamResult.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\ExamResult.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\ExamResult.cs",
+              "RelativeToolTip": "datn\\Models\\ExamResult.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-16T06:36:38.029Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "20260816063716_AddTabSwitchCount.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Migrations\\20260816063716_AddTabSwitchCount.cs",
+              "RelativeDocumentMoniker": "datn\\Migrations\\20260816063716_AddTabSwitchCount.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Migrations\\20260816063716_AddTabSwitchCount.cs",
+              "RelativeToolTip": "datn\\Migrations\\20260816063716_AddTabSwitchCount.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-16T06:37:16.753Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "CustomSetup.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Practice\\CustomSetup.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Practice\\CustomSetup.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Practice\\CustomSetup.cshtml",
+              "RelativeToolTip": "datn\\Views\\Practice\\CustomSetup.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAGgAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T03:58:53.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "TakePractice.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Practice\\TakePractice.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Practice\\TakePractice.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Practice\\TakePractice.cshtml",
+              "RelativeToolTip": "datn\\Views\\Practice\\TakePractice.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T03:59:14.628Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "datn\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAL0BAAAAAAAAAAAqwMgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T08:05:50.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "QuestionsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\QuestionsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\QuestionsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\QuestionsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\QuestionsController.cs",
+              "ViewState": "AgIAAOMAAAAAAAAAAAAcwLUAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T03:55:46.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ExamDetail.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\ExamDetail.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\ExamDetail.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\ExamDetail.cs",
+              "RelativeToolTip": "datn\\Models\\ExamDetail.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T07:34:45.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Subjects\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Subjects\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Subjects\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Subjects\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T16:55:54.559Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Subjects\\Edit.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Subjects\\Edit.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Subjects\\Edit.cshtml",
+              "RelativeToolTip": "datn\\Views\\Subjects\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T07:33:56.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Subjects\\Create.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Subjects\\Create.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Subjects\\Create.cshtml",
+              "RelativeToolTip": "datn\\Views\\Subjects\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T08:12:13.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Questions\\Edit.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Questions\\Edit.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Questions\\Edit.cshtml",
+              "RelativeToolTip": "datn\\Views\\Questions\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T07:53:24.109Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Questions\\Create.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Questions\\Create.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Questions\\Create.cshtml",
+              "RelativeToolTip": "datn\\Views\\Questions\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAL0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T03:59:48.907Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\QuestionOptions\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\QuestionOptions\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\QuestionOptions\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\QuestionOptions\\Index.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAAoAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T04:44:26.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\QuestionOptions\\Create.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\QuestionOptions\\Create.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\QuestionOptions\\Create.cshtml",
+              "RelativeToolTip": "datn\\Views\\QuestionOptions\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-24T04:45:03.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Profile\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Profile\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Profile\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Profile\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-30T06:18:29.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "TakeMockExam.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Practice\\TakeMockExam.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Practice\\TakeMockExam.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Practice\\TakeMockExam.cshtml",
+              "RelativeToolTip": "datn\\Views\\Practice\\TakeMockExam.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAAkAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T04:33:16.223Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "PastExams.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Practice\\PastExams.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Practice\\PastExams.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Practice\\PastExams.cshtml",
+              "RelativeToolTip": "datn\\Views\\Practice\\PastExams.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAGwAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T04:03:10.656Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Practice\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Practice\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Practice\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Practice\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T03:51:18.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "EssayLibrary.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Practice\\EssayLibrary.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Practice\\EssayLibrary.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Practice\\EssayLibrary.cshtml",
+              "RelativeToolTip": "datn\\Views\\Practice\\EssayLibrary.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAAAG0AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T04:03:25.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\PastExams\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\PastExams\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\PastExams\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\PastExams\\Index.cshtml",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAAAFIBAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T16:11:11.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\PastExams\\Details.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\PastExams\\Details.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\PastExams\\Details.cshtml",
+              "RelativeToolTip": "datn\\Views\\PastExams\\Details.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T16:11:12.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Home\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T12:01:33.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Grade.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\GradeEssay\\Grade.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\GradeEssay\\Grade.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\GradeEssay\\Grade.cshtml",
+              "RelativeToolTip": "datn\\Views\\GradeEssay\\Grade.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAAgAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T10:01:56.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\GradeEssay\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\GradeEssay\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\GradeEssay\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\GradeEssay\\Index.cshtml",
+              "ViewState": "AgIAAEIBAAAAAAAAAAAIwBoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T03:15:43.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Exams\\Details.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Exams\\Details.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Exams\\Details.cshtml",
+              "RelativeToolTip": "datn\\Views\\Exams\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T02:37:35.218Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\ExamDetails\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\ExamDetails\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\ExamDetails\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\ExamDetails\\Index.cshtml",
+              "ViewState": "AgIAADQCAAAAAAAAAAAqwDsCAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T04:52:10.845Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Chapters\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Chapters\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Chapters\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Chapters\\Index.cshtml",
+              "ViewState": "AgIAADoBAAAAAAAAAAAqwCoBAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T07:29:12.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Chapters\\Create.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Chapters\\Create.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Chapters\\Create.cshtml",
+              "RelativeToolTip": "datn\\Views\\Chapters\\Create.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAAABIAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-06T04:31:59.319Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "QuestionOptionsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\QuestionOptionsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\QuestionOptionsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\QuestionOptionsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\QuestionOptionsController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:09:14.919Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Auth\\Login.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "datn\\Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAFwBAAAAAAAAAAAAABoBAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T12:17:51.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Accounts\\Edit.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Accounts\\Edit.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Accounts\\Edit.cshtml",
+              "RelativeToolTip": "datn\\Views\\Accounts\\Edit.cshtml",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAIwLgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T07:20:23.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Accounts\\Index.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Accounts\\Index.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Accounts\\Index.cshtml",
+              "RelativeToolTip": "datn\\Views\\Accounts\\Index.cshtml",
+              "ViewState": "AgIAAPoBAAAAAAAAAADwv1wCAADFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T16:51:47.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "ClassesController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\ClassesController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\ClassesController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\ClassesController.cs",
+              "RelativeToolTip": "datn\\Controllers\\ClassesController.cs",
+              "ViewState": "AgIAANEBAAAAAAAAAAAswL8AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T11:24:05.832Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Accounts\\Create.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Accounts\\Create.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Accounts\\Create.cshtml",
+              "RelativeToolTip": "datn\\Views\\Accounts\\Create.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAKsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T07:14:41.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "PastExamsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\PastExamsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\PastExamsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\PastExamsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\PastExamsController.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAAAC8AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:06:38.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "ProfileController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\ProfileController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\ProfileController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\ProfileController.cs",
+              "RelativeToolTip": "datn\\Controllers\\ProfileController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwCwAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T12:02:22.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "PracticeController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\PracticeController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\PracticeController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\PracticeController.cs",
+              "RelativeToolTip": "datn\\Controllers\\PracticeController.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAswIQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-14T03:50:21.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\HomeController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "datn\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAYwFAAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T15:52:07.522Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "GradeEssayController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\GradeEssayController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\GradeEssayController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\GradeEssayController.cs",
+              "RelativeToolTip": "datn\\Controllers\\GradeEssayController.cs",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAkwFoAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:05:14.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "ExamDetailsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\ExamDetailsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\ExamDetailsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\ExamDetailsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\ExamDetailsController.cs",
+              "ViewState": "AgIAAH4BAAAAAAAAAAAcwFEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T04:51:29.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "ChaptersController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\ChaptersController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\ChaptersController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\ChaptersController.cs",
+              "RelativeToolTip": "datn\\Controllers\\ChaptersController.cs",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAwwIQAAABkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T04:05:22.469Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\AuthController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "datn\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T12:02:09.517Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "Question.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Question.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Question.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Question.cs",
+              "RelativeToolTip": "datn\\Models\\Question.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAA3wA4AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:19:05.26Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "PastExam.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\PastExam.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\PastExam.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\PastExam.cs",
+              "RelativeToolTip": "datn\\Models\\PastExam.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwCMAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:18:27.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "AccountsController.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Controllers\\AccountsController.cs",
+              "RelativeDocumentMoniker": "datn\\Controllers\\AccountsController.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Controllers\\AccountsController.cs",
+              "RelativeToolTip": "datn\\Controllers\\AccountsController.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAswLkAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T02:36:21.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "StudentAnswer.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\StudentAnswer.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\StudentAnswer.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\StudentAnswer.cs",
+              "RelativeToolTip": "datn\\Models\\StudentAnswer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-14T09:14:29.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Role.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Role.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Role.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Role.cs",
+              "RelativeToolTip": "datn\\Models\\Role.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T07:41:15.61Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "Account.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Account.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Account.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Account.cs",
+              "RelativeToolTip": "datn\\Models\\Account.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAiwBsAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T12:21:05.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Exam.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Exam.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Exam.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Exam.cs",
+              "RelativeToolTip": "datn\\Models\\Exam.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:17:29.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "TeacherClass.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\TeacherClass.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\TeacherClass.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\TeacherClass.cs",
+              "RelativeToolTip": "datn\\Models\\TeacherClass.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:20:05.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "QuestionOption.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\QuestionOption.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\QuestionOption.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\QuestionOption.cs",
+              "RelativeToolTip": "datn\\Models\\QuestionOption.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:19:16.873Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "StudentClass.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\StudentClass.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\StudentClass.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\StudentClass.cs",
+              "RelativeToolTip": "datn\\Models\\StudentClass.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:19:48.722Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "Subject.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Subject.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Subject.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Subject.cs",
+              "RelativeToolTip": "datn\\Models\\Subject.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T07:35:59.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Program.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Program.cs",
+              "RelativeDocumentMoniker": "datn\\Program.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Program.cs",
+              "RelativeToolTip": "datn\\Program.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T11:36:27.3Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "20260530063708_AddClass.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Migrations\\20260530063708_AddClass.cs",
+              "RelativeDocumentMoniker": "datn\\Migrations\\20260530063708_AddClass.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Migrations\\20260530063708_AddClass.cs",
+              "RelativeToolTip": "datn\\Migrations\\20260530063708_AddClass.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:15:34.356Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "20260523075802_taodb.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Migrations\\20260523075802_taodb.cs",
+              "RelativeDocumentMoniker": "datn\\Migrations\\20260523075802_taodb.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Migrations\\20260523075802_taodb.cs",
+              "RelativeToolTip": "datn\\Migrations\\20260523075802_taodb.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-30T03:15:32.783Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "Class.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\Class.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\Class.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\Class.cs",
+              "RelativeToolTip": "datn\\Models\\Class.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T06:54:05.594Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "EssayAnswer.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Models\\EssayAnswer.cs",
+              "RelativeDocumentMoniker": "datn\\Models\\EssayAnswer.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Models\\EssayAnswer.cs",
+              "RelativeToolTip": "datn\\Models\\EssayAnswer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T05:59:01.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Views\\Chapters\\Edit.cshtml",
+              "RelativeDocumentMoniker": "datn\\Views\\Chapters\\Edit.cshtml",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Views\\Chapters\\Edit.cshtml",
+              "RelativeToolTip": "datn\\Views\\Chapters\\Edit.cshtml",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAIwKkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T03:31:04.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "20260617122133_AddOTP.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Migrations\\20260617122133_AddOTP.cs",
+              "RelativeDocumentMoniker": "datn\\Migrations\\20260617122133_AddOTP.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Migrations\\20260617122133_AddOTP.cs",
+              "RelativeToolTip": "datn\\Migrations\\20260617122133_AddOTP.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T12:21:33.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "20260617065449_AddAcademicYearToClass.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Migrations\\20260617065449_AddAcademicYearToClass.cs",
+              "RelativeDocumentMoniker": "datn\\Migrations\\20260617065449_AddAcademicYearToClass.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Migrations\\20260617065449_AddAcademicYearToClass.cs",
+              "RelativeToolTip": "datn\\Migrations\\20260617065449_AddAcademicYearToClass.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T06:54:49.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "datn\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "datn\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAADwv3cAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T03:28:21.486Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "site.js",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "datn\\wwwroot\\js\\site.js",
+              "ToolTip": "G:\\DATN\\datn\\datn\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "datn\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAYwGIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-13T08:01:57.266Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "20260606032855_AddChapterTable.cs",
+              "DocumentMoniker": "G:\\DATN\\datn\\datn\\Migrations\\20260606032855_AddChapterTable.cs",
+              "RelativeDocumentMoniker": "datn\\Migrations\\20260606032855_AddChapterTable.cs",
+              "ToolTip": "G:\\DATN\\datn\\datn\\Migrations\\20260606032855_AddChapterTable.cs",
+              "RelativeToolTip": "datn\\Migrations\\20260606032855_AddChapterTable.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAowH8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T03:28:55.486Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Trung tâm Luyện thi & Ôn tập - STU";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    .practice-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        border-radius: 15px;
+    }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 28px;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    }
+
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+    }
+
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+    }
+</style>
+
+<div class="container pt-1 pb-4">
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white shadow-lg border-0" style="border-radius: 20px;">
+                <div class="card-body p-5 d-flex align-items-center justify-content-between">
+                    <div>
+                        <h2 class="fw-bold mb-2"><i class="bi bi-rocket-takeoff-fill me-2 text-warning"></i>Trung tâm Luyện thi & Ôn tập</h2>
+                        <p class="fs-5 mb-0 opacity-75">Tự rèn luyện kỹ năng, chinh phục điểm cao cùng hệ thống đề thi thông minh của STU.</p>
+                    </div>
+                    <i class="bi bi-mortarboard fs-1 opacity-25" style="font-size: 5rem !important;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <h4 class="fw-bold text-dark border-bottom pb-2 border-3 border-primary d-inline-block mb-4">
+                <i class="bi bi-ui-checks-grid me-2 text-primary"></i>Phòng luyện thi Trắc nghiệm (Chấm tự động)
+            </h4>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card practice-card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-box bg-success bg-opacity-10 text-success me-3">
+                            <i class="bi bi-archive-fill"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mb-0">Thư viện Đề năm cũ</h4>
+                    </div>
+                    <p class="text-muted">Thử sức với các bộ đề thi chính thức từ những học kỳ trước. Đề thi được giữ nguyên cấu trúc, thời gian làm bài để bạn làm quen với áp lực phòng thi.</p>
+                    <ul class="list-unstyled text-muted small mb-4">
+                        <li class="mb-1"><i class="bi bi-check2-circle text-success me-2"></i>Chế độ làm bài như thi thật.</li>
+                        <li class="mb-1"><i class="bi bi-check2-circle text-success me-2"></i>Có đồng hồ đếm ngược.</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>Biết điểm ngay sau khi nộp bài.</li>
+                    </ul>
+                    <a asp-action="PastExams" class="btn btn-success fw-bold w-100 py-2 rounded-3"><i class="bi bi-play-circle-fill me-2"></i>BẮT ĐẦU VÀO KHO ĐỀ</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card practice-card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-box bg-primary bg-opacity-10 text-primary me-3">
+                            <i class="bi bi-shuffle"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mb-0">Tạo đề Luyện tập riêng</h4>
+                    </div>
+                    <p class="text-muted">Tự thiết lập một bộ đề Trắc nghiệm cho riêng mình. Lựa chọn môn học, các chương còn yếu và cấu hình số lượng câu hỏi mong muốn.</p>
+                    <ul class="list-unstyled text-muted small mb-4">
+                        <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Hệ thống AI tự động bốc câu hỏi ngẫu nhiên.</li>
+                        <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Luyện tập đến đâu, báo Đúng/Sai đến đó.</li>
+                        <li><i class="bi bi-check2-circle text-primary me-2"></i>Tối đa 50 câu / 1 lần tạo đề.</li>
+                    </ul>
+                    <a asp-action="CustomSetup" class="btn btn-primary fw-bold w-100 py-2 rounded-3"><i class="bi bi-sliders me-2"></i>THIẾT LẬP ĐỀ NGAY</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-5">
+            <h4 class="fw-bold text-dark border-bottom pb-2 border-3 border-warning d-inline-block mb-4">
+                <i class="bi bi-journal-text me-2 text-warning"></i>Kho bài tập Tự luận (Tự luyện ở nhà)
+            </h4>
+        </div>
+
+        <div class="col-md-12">
+            <div class="card practice-card shadow-sm border-warning border-start border-4">
+                <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+                    <div class="mb-3 mb-md-0 me-md-4">
+                        <h4 class="card-title fw-bold">Thư viện Ngân hàng Tự luận</h4>
+                        <p class="text-muted mb-0">Truy cập toàn bộ danh sách các câu hỏi tự luận, bài tập thực hành theo từng môn học và từng chương. Bạn có thể xem trực tiếp hoặc tải file về máy để tự in ra rèn luyện kỹ năng viết code, giải toán.</p>
+                    </div>
+                    <div class="flex-shrink-0" style="min-width: 200px;">
+                        <a asp-action="EssayLibrary" class="btn btn-warning fw-bold w-100 py-3 rounded-3 text-dark"><i class="bi bi-cloud-arrow-down-fill me-2 fs-5"></i>VÀO KHO TẢI BÀI TẬP</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

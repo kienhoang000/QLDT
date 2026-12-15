@@ -1,0 +1,398 @@
+﻿@model datn.Models.Exam
+@{
+    ViewData["Title"] = "Phòng thi: " + Model.ExamName;
+    ViewData["HideChatbot"] = true;
+    var questions = Model.ExamDetails?.Select(ed => ed.Question).Where(q => q != null).ToList() ?? new List<datn.Models.Question>();
+
+    int mcqCount = questions?.Count(q => q.QuestionType == "Trắc nghiệm") ?? 0;
+    int essayCount = questions?.Count(q => q.QuestionType == "Tự luận") ?? 0;
+}
+
+<style>
+    .matrix-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .matrix-btn:hover {
+            transform: scale(1.1);
+        }
+
+    .bg-purple-subtle {
+        background-color: #f1e6ff !important;
+    }
+
+    .exam-header-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+    }
+
+    .matrix-sticky {
+        position: sticky;
+        top: 110px;
+        z-index: 1010;
+    }
+</style>
+
+<form id="examForm" asp-action="SubmitExam" method="post">
+    <input type="hidden" name="examId" value="@Model.ExamId" />
+    <!-- ĐÃ XÓA 2 THẺ HIDDEN GÂY LỖI DỮ LIỆU Ở ĐÂY -->
+    <input type="hidden" id="tabSwitchCount" name="tabSwitchCount" value="0" />
+
+    <div class="exam-header-sticky bg-white py-3 shadow-sm border-bottom border-3 border-danger" id="topHeader">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div>
+                <h4 class="fw-bold text-dark mb-1"><i class="bi bi-shield-lock-fill text-danger me-2"></i>@Model.ExamName</h4>
+                <span class="badge bg-secondary me-1">@Model.Subject?.SubjectName</span>
+                <span class="badge bg-info me-1"><i class="bi bi-ui-checks"></i> Trắc nghiệm: @mcqCount câu</span>
+                @if (essayCount > 0)
+                {
+                    <span class="badge bg-purple-subtle text-dark border"><i class="bi bi-pen"></i> Tự luận: @essayCount câu</span>
+                }
+            </div>
+            <div class="d-flex align-items-center mt-3 mt-md-0">
+                <div class="text-danger fw-bold fs-3 me-4 d-flex align-items-center bg-danger bg-opacity-10 px-3 py-1 rounded-pill border border-danger border-opacity-25 shadow-sm">
+                    <i class="bi bi-alarm-fill me-2"></i> <span id="timerDisplay">--:--</span>
+                </div>
+                <button type="button" id="btnSubmitExam" class="btn btn-danger fw-bold px-4 py-2 rounded-pill shadow">
+                    <i class="bi bi-send-check-fill me-2"></i>NỘP BÀI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        @if (questions == null || !questions.Any())
+        {
+            <div class="alert alert-warning text-center p-5 rounded-4 shadow-sm">
+                <i class="bi bi-exclamation-triangle display-1 text-warning mb-3"></i>
+                <h4>Đề thi chưa có nội dung!</h4>
+                <p>Vui lòng báo lại cho Giảng viên bộ môn.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="alert alert-info border-0 rounded-4 shadow-sm mb-4 d-flex align-items-center">
+                        <i class="bi bi-person-badge fs-2 text-info me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1">Thí sinh: @User.Identity?.Name</h6>
+                            <p class="mb-0 small">Hệ thống sẽ tự động thu bài khi đồng hồ đếm ngược về 00:00.</p>
+                        </div>
+                    </div>
+
+                    @{
+                        int stt = 1;
+                    }
+                    @foreach (var q in questions)
+                    {
+                        <div class="card shadow-sm mb-4 border-0 rounded-4 question-card" id="q_@q.QuestionId" data-type="@q.QuestionType">
+                            <div class="card-header bg-white border-bottom py-4 rounded-top-4 d-flex justify-content-between align-items-start gap-3">
+                                <div class="d-flex align-items-start">
+                                    <h5 class="text-primary fw-bold me-2 mb-0" style="white-space: nowrap;">Câu @stt:</h5>
+                                    <div class="text-dark fs-6 fw-medium" style="line-height: 1.7; white-space: pre-wrap; margin-top: 1px;">@q.Content</div>
+                                </div>
+                                <div class="text-end flex-shrink-0" style="min-width: 80px;">
+                                    @if (q.QuestionType == "Tự luận")
+                                    {
+                                        <span class="badge bg-purple-subtle text-dark border mb-1 d-block">Tự luận</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="card-body p-4">
+                                @if (q.QuestionType == "Trắc nghiệm")
+                                {
+                                    <div class="row g-3">
+                                        @if (q.QuestionOptions != null)
+                                        {
+                                            foreach (var opt in q.QuestionOptions)
+                                            {
+                                                <div class="col-12">
+                                                    <label class="form-check-label border rounded-3 p-3 w-100 option-label d-flex align-items-start" style="cursor: pointer; transition: all 0.2s;">
+                                                        <input class="form-check-input me-3 mt-1 option-radio flex-shrink-0" type="radio" name="answers[@q.QuestionId]" value="@opt.OptionId">
+                                                        <span class="fw-medium" style="line-height: 1.5; padding-top: 1px;">@opt.OptionText</span>
+                                                    </label>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <label class="fw-bold mb-2">Bài làm của bạn:</label>
+                                    <textarea name="essayAnswers[@q.QuestionId]" class="form-control shadow-none border-primary essay-input" rows="6" placeholder="Gõ câu trả lời tự luận vào đây..."></textarea>
+                                }
+                            </div>
+
+                            <div class="card-footer bg-white border-top-0 text-end rounded-bottom-4 pb-3">
+                                <div class="form-check form-switch d-inline-block text-start" style="cursor: pointer;">
+                                    <input class="form-check-input flag-review shadow-none" type="checkbox" role="switch" id="flag_@q.QuestionId" data-id="@q.QuestionId" style="cursor: pointer;">
+                                    <label class="form-check-label text-warning fw-bold small mt-1" for="flag_@q.QuestionId" style="cursor: pointer;">
+                                        <i class="bi bi-flag-fill me-1"></i>Đánh dấu phân vân
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        stt++;
+                    }
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card shadow-sm border-0 rounded-4 matrix-sticky border-top border-4 border-danger">
+                        <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                            <h5 class="fw-bold text-dark mb-0"><i class="bi bi-grid-3x3-gap-fill text-danger me-2"></i>Ma trận bài làm</h5>
+                            <p class="text-muted small mt-1 mb-0">Click vào số để đi đến câu hỏi tương ứng</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                @{
+                                    int mIndex = 1;
+                                }
+                                @foreach (var q in questions)
+                                {
+                                    <button type="button" class="btn btn-outline-secondary matrix-btn" data-target="q_@q.QuestionId" id="btn_matrix_@q.QuestionId" title="@(q.QuestionType == "Tự luận" ? "Câu hỏi tự luận" : "Câu hỏi trắc nghiệm")">
+                                        @mIndex
+                                    </button>
+                                    mIndex++;
+                                }
+                            </div>
+                            <hr class="text-muted opacity-25">
+                            <div class="small fw-medium text-secondary">
+                                <div class="row g-2">
+                                    <div class="col-6 d-flex align-items-center"><span class="badge bg-primary rounded-pill me-2 shadow-sm" style="width: 16px; height: 16px;">&nbsp;</span> Đã làm</div>
+                                    <div class="col-6 d-flex align-items-center"><span class="badge bg-warning rounded-pill me-2 shadow-sm" style="width: 16px; height: 16px;">&nbsp;</span> Phân vân</div>
+                                    <div class="col-6 d-flex align-items-center"><span class="badge border border-secondary rounded-pill me-2 bg-white" style="width: 16px; height: 16px;">&nbsp;</span> Chưa làm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            let isSubmitting = false;
+            let cheatCount = 0;
+
+            function unlockExamSecurity() {
+                isSubmitting = true;
+                $(document).off('.antiCheat');
+                window.removeEventListener('beforeunload', beforeUnloadHandler);
+                document.removeEventListener("visibilitychange", visibilityHandler);
+            }
+
+            const beforeUnloadHandler = function (e) {
+                if (!isSubmitting) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            };
+            window.addEventListener('beforeunload', beforeUnloadHandler);
+
+            $(document).on('keydown.antiCheat', function (e) {
+                if (!isSubmitting) {
+                    if (e.which === 116 || (e.ctrlKey && (e.which === 82 || e.which === 114))) {
+                        e.preventDefault();
+                        Swal.fire({
+                            title: 'CẢNH BÁO!',
+                            html: 'Đang trong thời gian làm bài, <b>nghiêm cấm tải lại trang (F5)</b>.<br><span class="text-danger">Nếu hệ thống lỗi, hãy báo ngay cho Giám thị!</span>',
+                            icon: 'error',
+                            confirmButtonColor: '#dc3545',
+                            confirmButtonText: 'Tôi đã hiểu, tiếp tục thi'
+                        });
+                    }
+                }
+            });
+
+            function triggerExitWarning() {
+                Swal.fire({
+                    title: 'CẢNH BÁO RỜI PHÒNG THI!',
+                    html: 'Bạn đang cố gắng rời khỏi khu vực làm bài. <br><b class="text-danger">Nếu tiếp tục, hệ thống sẽ tự động NỘP BÀI ngay lập tức!</b>',
+                    icon: 'error',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Đồng ý nộp & Thoát',
+                    cancelButtonText: 'Hủy, ở lại phòng thi',
+                    backdrop: `rgba(0,0,0,0.8)`
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        unlockExamSecurity();
+                        clearInterval(timerInterval);
+                        Swal.fire({ title: 'Đang nộp bài...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                        $('#examForm').submit();
+                    }
+                });
+            }
+
+            $(document).on('pjax:beforeSend.antiCheat', function(e) {
+                if (!isSubmitting) {
+                    e.preventDefault();
+                    triggerExitWarning();
+                }
+            });
+
+            $(document).on('click.antiCheat', 'a', function(e) {
+                let href = $(this).attr('href');
+                if (isSubmitting || !href || href === '#' || href.startsWith('javascript')) return;
+
+                e.preventDefault();
+                triggerExitWarning();
+            });
+
+            const visibilityHandler = function() {
+                if (document.hidden && !isSubmitting) {
+                    cheatCount++;
+                    $('#tabSwitchCount').val(cheatCount);
+
+                    Swal.fire({
+                        title: 'PHÁT HIỆN GIAN LẬN!',
+                        html: `Bạn vừa <b>chuyển sang tab/ứng dụng khác</b> trong lúc thi.<br>Hệ thống đã ghi nhận <b>lần vi phạm thứ ${cheatCount}</b>!`,
+                        icon: 'warning',
+                        confirmButtonText: 'Tôi đã hiểu',
+                        confirmButtonColor: '#dc3545'
+                    });
+                }
+            };
+            document.addEventListener("visibilitychange", visibilityHandler);
+
+            $('.matrix-btn').click(function () {
+                let targetId = $(this).attr('data-target');
+                let targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    let $targetCard = $(targetElement);
+
+                    $targetCard.removeClass('border-0')
+                               .addClass('border border-3 border-warning shadow-lg')
+                               .css('transition', 'all 0.4s ease');
+
+                    setTimeout(function () {
+                        $targetCard.removeClass('border border-3 border-warning shadow-lg')
+                                   .addClass('border-0');
+                    }, 1500);
+                }
+            });
+
+            function updateMatrixState(qId) {
+                let $btn = $('#btn_matrix_' + qId);
+                let $card = $('#q_' + qId);
+                let isFlagged = $('#flag_' + qId).is(':checked');
+
+                let isAnswered = false;
+                if ($card.attr('data-type') === 'Trắc nghiệm') {
+                    isAnswered = $('input[name="answers[' + qId + ']"]:checked').length > 0;
+                } else {
+                    isAnswered = $('textarea[name="essayAnswers[' + qId + ']"]').val().trim().length > 0;
+                }
+
+                $btn.removeClass('btn-outline-secondary btn-primary btn-warning text-white');
+
+                if (isFlagged) {
+                    $btn.addClass('btn-warning text-white');
+                } else if (isAnswered) {
+                    $btn.addClass('btn-primary text-white');
+                } else {
+                    $btn.addClass('btn-outline-secondary');
+                }
+            }
+
+            $('.option-radio').change(function () {
+                var $card = $(this).closest('.question-card');
+                var qId = $card.attr('id').replace('q_', '');
+
+                $card.find('.option-label').removeClass('border-primary bg-primary bg-opacity-10 shadow-sm');
+                $(this).closest('.option-label').addClass('border-primary bg-primary bg-opacity-10 shadow-sm');
+
+                updateMatrixState(qId);
+            });
+
+            $('.essay-input').on('input', function() {
+                var qId = $(this).closest('.question-card').attr('id').replace('q_', '');
+                updateMatrixState(qId);
+            });
+
+            $('.flag-review').change(function () {
+                var qId = $(this).attr('data-id');
+                updateMatrixState(qId);
+            });
+
+            let durationSeconds = @(Model.Duration * 60);
+            let timerInterval;
+
+            function updateTimerDisplay() {
+                let m = Math.floor(durationSeconds / 60);
+                let s = durationSeconds % 60;
+                $('#timerDisplay').text((m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s));
+            }
+
+            updateTimerDisplay();
+
+            timerInterval = setInterval(function () {
+                if (isSubmitting) return;
+
+                durationSeconds--;
+                updateTimerDisplay();
+
+                if(durationSeconds < 60 && durationSeconds > 0) {
+                    $('#timerDisplay').parent().removeClass('bg-opacity-10 border-opacity-25').addClass('bg-danger text-white border-danger');
+                }
+
+                if (durationSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    unlockExamSecurity();
+                    Swal.fire('HẾT GIỜ!', 'Thời gian làm bài đã kết thúc. Hệ thống đang tự động thu bài...', 'warning');
+                    setTimeout(() => { $('#examForm').submit(); }, 2000);
+                }
+            }, 1000);
+
+            $('#btnSubmitExam').click(function () {
+                let notDoneCount = $('.matrix-btn.btn-outline-secondary').length;
+                let flaggedCount = $('.matrix-btn.btn-warning').length;
+                let warningText = "Hệ thống sẽ lưu bài làm của bạn và không thể sửa lại.";
+
+                if (notDoneCount > 0 || flaggedCount > 0) {
+                    warningText = `Bạn còn <b>${notDoneCount} câu chưa làm</b> và <b>${flaggedCount} câu đang phân vân</b>. Bạn có chắc chắn muốn nộp bài?`;
+                }
+
+                Swal.fire({
+                    title: 'Xác nhận nộp bài?',
+                    html: warningText,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Đồng ý nộp',
+                    cancelButtonText: 'Tiếp tục làm'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        unlockExamSecurity();
+                        clearInterval(timerInterval);
+                        Swal.fire({
+                            title: 'Đang lưu bài làm...',
+                            text: 'Vui lòng không đóng trình duyệt lúc này!',
+                            allowOutsideClick: false,
+                            didOpen: () => { Swal.showLoading(); }
+                        });
+                        $('#examForm').submit();
+                    }
+                });
+            });
+        });
+    </script>
+}

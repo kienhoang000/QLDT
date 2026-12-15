@@ -1,0 +1,241 @@
+﻿@model IEnumerable<datn.Models.EssayAnswer>
+@{
+    var examResult = ViewBag.ExamResult as datn.Models.ExamResult;
+    ViewData["Title"] = "Chấm điểm bài thi tự luận - STU";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .glass-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255,255,255,0.6);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+    .hero-dashboard {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(44, 83, 100, 0.4);
+    }
+
+    .terminal-answer {
+        background: #1e1e2e;
+        color: #a6accd;
+        border-radius: 12px;
+        padding: 24px;
+        font-family: 'Fira Code', Consolas, monospace;
+        line-height: 1.7;
+        font-size: 15px;
+        border-left: 5px solid #00f2fe;
+        box-shadow: inset 0 4px 10px rgba(0,0,0,0.2);
+        white-space: pre-wrap;
+    }
+
+    .grading-panel {
+        background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+        border-radius: 12px;
+        border: 1px dashed #ced4da;
+    }
+
+    .score-input {
+        font-size: 2.5rem !important;
+        font-weight: 900 !important;
+        color: #dc3545 !important;
+        text-align: center;
+        background-color: white;
+        border: 2px solid #adb5bd;
+        border-radius: 16px;
+        height: 90px;
+        transition: all 0.3s ease;
+    }
+
+        .score-input:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+            transform: scale(1.05);
+        }
+
+    .glow-btn {
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        border: none;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        transition: all 0.3s ease;
+    }
+
+        .glow-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.6);
+            transform: translateY(-2px) scale(1.01);
+            color: white;
+        }
+
+    .sticky-action-bar {
+        position: sticky;
+        bottom: 20px;
+        z-index: 1000;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="mb-4">
+        <a asp-action="Index" class="btn btn-sm btn-light border fw-bold rounded-pill px-3 shadow-sm hover-translate">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="hero-dashboard p-4 p-md-5 mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-lg-0 border-end border-light border-opacity-25 pe-lg-4">
+                <h4 class="fw-bold text-info mb-4">
+                    <i class="bi bi-person-bounding-box me-2"></i>HỒ SƠ BÀI THI
+                </h4>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="bi bi-mortarboard-fill fs-3 text-white"></i>
+                    </div>
+                    <div>
+                        <small class="text-white-50 text-uppercase letter-spacing-1">Sinh viên</small>
+                        <h5 class="mb-0 fw-bold">@examResult?.Student?.FullName</h5>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-sm-6">
+                        <div class="bg-white bg-opacity-10 rounded-3 p-3 h-100">
+                            <small class="text-white-50 d-block mb-1"><i class="bi bi-book me-1"></i>Đề thi</small>
+                            <strong class="text-white">@examResult?.Exam?.ExamName</strong>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bg-white bg-opacity-10 rounded-3 p-3 h-100">
+                            <small class="text-white-50 d-block mb-1"><i class="bi bi-clock-history me-1"></i>Thời gian nộp</small>
+                            <strong class="text-white">@examResult?.SubmitTime?.ToString("dd/MM/yyyy HH:mm:ss")</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 ps-lg-5 text-center text-lg-start">
+                <h6 class="text-white-50 mb-3 text-uppercase letter-spacing-1"><i class="bi bi-bar-chart-fill me-2"></i>Điểm hệ thống</h6>
+
+                <div class="d-flex justify-content-between align-items-center mb-3 bg-dark bg-opacity-25 p-3 rounded-3 border border-light border-opacity-10">
+                    <span class="text-light fw-medium">Điểm Trắc nghiệm:</span>
+                    <span class="fs-4 fw-bold text-info">@examResult?.ObjectiveScore.ToString("0.##") <span class="fs-6 text-white-50">/ 10</span></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center bg-white bg-opacity-10 p-3 rounded-3 border border-info border-opacity-25">
+                    <span class="text-white fw-bold">Tổng điểm tạm tính:</span>
+                    <span class="fs-2 fw-black text-warning">@examResult?.Score.ToString("0.##") <span class="fs-5 text-white-50">/ 10</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center mb-4">
+        <h4 class="fw-bold text-dark mb-0"><i class="bi bi-magic text-primary me-2"></i>ĐÁNH GIÁ TỰ LUẬN</h4>
+        <span class="ms-3 badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill">
+            Có @Model.Count() câu hỏi cần chấm
+        </span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+            <i class="bi bi-check-circle display-1 text-success mb-3"></i>
+            <h4 class="fw-bold">Bài thi hoàn tất!</h4>
+            <p class="text-muted">Đề thi này không chứa câu hỏi tự luận hoặc thí sinh không làm phần tự luận.</p>
+        </div>
+    }
+    else
+    {
+        <form asp-action="SaveScores" method="post" id="gradingForm">
+            <input type="hidden" name="resultId" value="@examResult?.ResultId" />
+
+            @foreach (var item in Model)
+            {
+                double maxEssayScore = 2.0;
+                if (examResult?.Exam?.ExamDetails != null)
+                {
+                    var config = examResult.Exam.ExamDetails.FirstOrDefault(ed => ed.QuestionId == item.QuestionId);
+                    if (config != null) maxEssayScore = config.MaxScore;
+                }
+
+                <div class="glass-card mb-5 overflow-hidden">
+                    <div class="card-header bg-white border-bottom py-4 px-4 px-md-5 d-flex align-items-start">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3 mt-1">
+                            <i class="bi bi-question-lg fs-4 text-primary"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-dark mb-2">Câu hỏi tự luận</span>
+                            <h5 class="fw-bold text-dark mb-0" style="line-height: 1.6;">@item.Question?.Content</h5>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <div class="row g-4">
+                            <div class="col-lg-8 col-xl-9 d-flex flex-column">
+                                <label class="fw-bold text-secondary mb-3 text-uppercase letter-spacing-1 small">
+                                    <i class="bi bi-terminal-fill me-2"></i>Khu vực bài làm của sinh viên
+                                </label>
+                                <div class="terminal-answer flex-grow-1" style="min-height: 160px;">@item.AnswerText</div>
+                            </div>
+
+                            <div class="col-lg-4 col-xl-3">
+                                <div class="grading-panel p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center shadow-sm">
+                                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-award-fill text-warning me-2"></i>Chấm điểm</h6>
+
+                                    <div class="mb-4">
+                                        <span class="badge bg-white text-primary border shadow-sm px-3 py-2">
+                                            Tối đa: @maxEssayScore.ToString("0.##") điểm
+                                        </span>
+                                    </div>
+
+                                    <input type="number"
+                                           step="0.1"
+                                           min="0"
+                                           max="@maxEssayScore"
+                                           name="essayScores[@item.EssayAnswerId]"
+                                           value="@(item.EssayScore ?? 0)"
+                                           class="form-control score-input w-100"
+                                           placeholder="0.0"
+                                           required />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="sticky-action-bar text-end">
+                <button type="submit" class="btn glow-btn px-5 py-3 rounded-pill fw-bold fs-5 shadow-lg">
+                    <i class="bi bi-rocket-takeoff-fill me-2"></i> LƯU KẾT QUẢ & CẬP NHẬT ĐIỂM
+                </button>
+            </div>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 100) {
+                $('.sticky-action-bar').css('transform', 'translateY(-10px)');
+            } else {
+                $('.sticky-action-bar').css('transform', 'translateY(0)');
+            }
+        });
+    </script>
+}

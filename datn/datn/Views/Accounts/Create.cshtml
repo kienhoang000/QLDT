@@ -1,0 +1,172 @@
+﻿@model datn.Models.Account
+
+@{
+    ViewData["Title"] = "Tạo tài khoản mới - STU";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .premium-card {
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+        border: 1px solid #ffffff;
+    }
+
+    .premium-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 32px 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .premium-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    .form-label-premium {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .form-control-premium, .form-select-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s;
+        box-shadow: none !important;
+    }
+
+        .form-control-premium:focus, .form-select-premium:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+        }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        border-radius: 14px;
+        padding: 14px 28px;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+    .btn-white {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-weight: 600;
+        border-radius: 14px;
+        padding: 14px 28px;
+        transition: all 0.2s;
+    }
+
+        .btn-white:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+
+            <div class="premium-card overflow-hidden">
+                <div class="premium-header d-flex align-items-center">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-circle me-4 shadow-sm border border-white border-opacity-10 d-flex justify-content-center align-items-center" style="width: 60px; height: 60px;">
+                        <i class="bi bi-person-plus-fill fs-3 text-info"></i>
+                    </div>
+                    <div class="position-relative z-1">
+                        <h4 class="mb-1 fw-black text-white letter-spacing-1">TẠO TÀI KHOẢN MỚI</h4>
+                        <p class="mb-0 text-white-50 fw-medium small">Khởi tạo thông tin người dùng cấp quyền truy cập hệ thống</p>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <form asp-action="Create">
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <label asp-for="FullName" class="form-label-premium">Họ và tên <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <i class="bi bi-person position-absolute text-muted fs-5" style="top: 50%; left: 18px; transform: translateY(-50%);"></i>
+                                    <input asp-for="FullName" class="form-control form-control-premium ps-5" placeholder="Nhập họ và tên đầy đủ..." required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Username" class="form-label-premium">Tên đăng nhập <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <i class="bi bi-person-badge position-absolute text-muted fs-5" style="top: 50%; left: 18px; transform: translateY(-50%);"></i>
+                                    <input asp-for="Username" class="form-control form-control-premium ps-5" placeholder="VD: kien.bh" required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PasswordHash" class="form-label-premium">Mật khẩu khởi tạo <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <i class="bi bi-key position-absolute text-muted fs-5" style="top: 50%; left: 18px; transform: translateY(-50%);"></i>
+                                    <input asp-for="PasswordHash" type="password" class="form-control form-control-premium ps-5" placeholder="Nhập mật khẩu..." required />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label-premium">Địa chỉ Email</label>
+                                <div class="position-relative">
+                                    <i class="bi bi-envelope position-absolute text-muted fs-5" style="top: 50%; left: 18px; transform: translateY(-50%);"></i>
+                                    <input asp-for="Email" type="email" class="form-control form-control-premium ps-5" placeholder="example@stu.edu.vn" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="RoleId" class="form-label-premium text-primary">Vai trò cấp phát <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <i class="bi bi-shield-check position-absolute text-primary fs-5" style="top: 50%; left: 18px; transform: translateY(-50%); z-index: 10;"></i>
+                                    <select asp-for="RoleId" class="form-select form-select-premium ps-5 fw-bold text-dark" asp-items="ViewBag.RoleId"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5 text-muted opacity-25">
+
+                        <div class="d-flex justify-content-end gap-3">
+                            <a asp-action="Index" class="btn btn-white"><i class="bi bi-arrow-left me-2"></i>Quay lại</a>
+                            <button type="submit" class="btn btn-premium"><i class="bi bi-plus-circle-fill me-2"></i>Tạo tài khoản</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

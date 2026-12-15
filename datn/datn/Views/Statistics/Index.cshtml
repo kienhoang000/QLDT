@@ -1,0 +1,446 @@
+﻿@{
+    ViewData["Title"] = "Trung tâm Thống kê & Báo cáo";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    /* Thẻ kính nổi dùng chung */
+    .glass-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255,255,255,0.6);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+    /* Bảng thông tin vĩ mô (Hero Dashboard) */
+    .hero-dashboard {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(44, 83, 100, 0.4);
+    }
+
+    /* Nút Dạ Quang (Glow Effect) cho Excel */
+    .glow-btn {
+        background: linear-gradient(45deg, #11998e, #38ef7d); /* Màu xanh Excel */
+        border: none;
+        color: white !important;
+        box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4);
+        transition: all 0.3s ease;
+    }
+
+        .glow-btn:hover {
+            box-shadow: 0 8px 25px rgba(56, 239, 125, 0.6);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+    /* Tùy chỉnh Select2 */
+    .select2-container .select2-selection--single {
+        height: 42px;
+        padding-top: 6px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        font-weight: 500;
+    }
+
+    /* Thẻ Số liệu (Stat Cards) */
+    .stat-card {
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-right: 15px;
+        flex-shrink: 0;
+    }
+
+    /* Bảng DataTables Custom */
+    .custom-table th {
+        background-color: #1e1e2e !important;
+        color: #a6accd !important;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        padding: 15px;
+        border-bottom: none;
+    }
+
+    .custom-table td {
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: #f8f9fa !important;
+    }
+
+    /* Chỉnh giao diện phân trang DataTables */
+    .dataTables_wrapper .pagination .page-item.active .page-link {
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 114, 255, 0.3);
+    }
+
+    .dataTables_wrapper .pagination .page-link {
+        border-radius: 8px !important;
+        margin: 0 3px;
+    }
+</style>
+
+<div class="container-fluid py-4 px-lg-5">
+
+    <div class="hero-dashboard p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+        <div>
+            <h3 class="fw-bold text-white mb-1">
+                <i class="bi bi-pie-chart-fill text-info me-2"></i>TRUNG TÂM PHÂN TÍCH & BÁO CÁO
+            </h3>
+            <span class="text-white-50 small text-uppercase letter-spacing-1">Thống kê kết quả học tập tự động</span>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <a id="btnExportExcel" href="#" class="btn glow-btn fw-bold px-4 py-2 rounded-pill d-none">
+                <i class="bi bi-file-earmark-excel-fill me-2 fs-5"></i>Xuất Excel Bảng Điểm
+            </a>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 mb-5 border-top border-4 border-info">
+        <h6 class="fw-bold text-secondary mb-3 text-uppercase small"><i class="bi bi-sliders me-2"></i>Bảng điều khiển dữ liệu</h6>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <label class="fw-bold mb-2 text-dark">Môn học <span class="text-danger">*</span></label>
+                <div class="shadow-sm rounded-3">
+                    <select id="sSubject" class="form-select select2-search">
+                        <option value="">Chọn Môn học</option>
+                        @foreach (var s in ViewBag.Subjects)
+                        {
+                            <option value="@s.SubjectId">@s.SubjectName</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="fw-bold mb-2 text-dark">Lớp học phần <span class="text-danger">*</span></label>
+                <div class="shadow-sm rounded-3">
+                    <select id="sClass" class="form-select select2-search">
+                        <option value="">Hãy chọn Môn học trước</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="fw-bold mb-2 text-dark">Bài thi / Kiểm tra <span class="text-danger">*</span></label>
+                <div class="shadow-sm rounded-3">
+                    <select id="sExam" class="form-select select2-search">
+                        <option value="">Hãy chọn Lớp trước</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dataDashboard" class="d-none">
+
+        <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card stat-card bg-primary text-white">
+                    <div class="stat-icon bg-white bg-opacity-25"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <div class="text-uppercase fw-bold text-white-50 text-xs mb-1">Sĩ số lớp</div>
+                        <h2 id="statTotal" class="fw-black mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card stat-card bg-success text-white">
+                    <div class="stat-icon bg-white bg-opacity-25"><i class="bi bi-check-circle-fill"></i></div>
+                    <div>
+                        <div class="text-uppercase fw-bold text-white-50 text-xs mb-1">Đã tham gia thi</div>
+                        <h2 id="statTaken" class="fw-black mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card stat-card bg-danger text-white">
+                    <div class="stat-icon bg-white bg-opacity-25"><i class="bi bi-x-circle-fill"></i></div>
+                    <div>
+                        <div class="text-uppercase fw-bold text-white-50 text-xs mb-1">Số SV bỏ thi</div>
+                        <h2 id="statMissing" class="fw-black mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card stat-card bg-info text-white">
+                    <div class="stat-icon bg-white bg-opacity-25"><i class="bi bi-bar-chart-line-fill"></i></div>
+                    <div>
+                        <div class="text-uppercase fw-bold text-white-50 text-xs mb-1">Điểm trung bình</div>
+                        <h2 id="statAvg" class="fw-black mb-0">0.0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 mb-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="p-4 border-bottom">
+                        <h6 class="m-0 fw-bold text-dark"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Tỷ lệ Phổ điểm</h6>
+                    </div>
+                    <div class="p-4 flex-grow-1 d-flex justify-content-center align-items-center">
+                        <canvas id="scorePieChart" style="max-height: 320px; width: 100%;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 mb-4">
+                <div class="glass-card h-100 overflow-hidden d-flex flex-column">
+                    <div class="p-4 border-bottom bg-light">
+                        <h6 class="m-0 fw-bold text-dark"><i class="bi bi-list-columns-reverse text-primary me-2"></i>Bảng điểm chi tiết</h6>
+                    </div>
+                    <div class="p-4 flex-grow-1 bg-white">
+                        <div class="table-responsive">
+                            <table id="studentTable" class="table custom-table w-100">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-3 rounded-start">Mã SV</th>
+                                        <th>Họ Tên Sinh Viên</th>
+                                        <th>Trạng thái</th>
+                                        <!-- 🌟 CỘT GIAN LẬN ĐƯỢC PHỤC HỒI -->
+                                        <th class="text-center">Gian lận</th>
+                                        <th class="text-center">Điểm số</th>
+                                        <th class="text-center rounded-end">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        let pieChart;
+        let dtTable;
+
+        $(document).ready(function() {
+
+            const f5Key = "DaLoad_" + window.location.pathname;
+
+            if (!sessionStorage.getItem(f5Key)) {
+                sessionStorage.setItem(f5Key, "true");
+                window.location.reload();
+                return;
+            } else {
+                sessionStorage.removeItem(f5Key);
+            }
+
+            function normalizeText(text) {
+                return window.vnNormalize ? window.vnNormalize(text) : (text ? text.toLowerCase().trim() : "");
+            }
+
+            function matchVietnamese(params, data) {
+                if ($.trim(params.term) === '') { return data; }
+                if (typeof data.text === 'undefined') { return null; }
+
+                let term = normalizeText(params.term);
+                let text = normalizeText(data.text);
+
+                if (text.indexOf(term) > -1) { return data; }
+                return null;
+            }
+
+            $('.select2-search').select2({
+                theme: 'bootstrap-5',
+                width: '100%',
+                matcher: matchVietnamese
+            });
+
+            jQuery.fn.DataTable.ext.type.search.string = function (data) {
+                return !data ? '' : typeof data === 'string' ? normalizeText(data) : data;
+            };
+
+            $('#sSubject').on('change', function () {
+                let subId = $(this).val();
+
+                $('#sClass').html('<option value="">Chọn Lớp</option>').trigger('change.select2');
+                $('#sExam').html('<option value="">Chọn Bài thi</option>').trigger('change.select2');
+                $('#dataDashboard, #btnExportExcel').addClass('d-none');
+
+                if (subId) {
+                    $.get('/Statistics/GetClasses?subjectId=' + subId, (data) => {
+                        let html = '<option value="">Chọn Lớp</option>';
+                        data.forEach(c => html += `<option value="${c.classId}">${c.className}</option>`);
+                        $('#sClass').html(html).trigger('change.select2');
+                    }).fail(() => alert("Lỗi tải danh sách Lớp học phần!"));
+                }
+            });
+
+            $('#sClass').on('change', function () {
+                let classId = $(this).val();
+
+                $('#sExam').html('<option value="">Chọn Bài thi</option>').trigger('change.select2');
+                $('#dataDashboard, #btnExportExcel').addClass('d-none');
+
+                if (classId) {
+                    $.get('/Statistics/GetExams?classId=' + classId, (data) => {
+                        let html = '<option value="">Chọn Bài thi</option>';
+                        data.forEach(e => html += `<option value="${e.examId}">${e.examName}</option>`);
+                        $('#sExam').html(html).trigger('change.select2');
+                    }).fail(() => alert("Lỗi tải danh sách Bài thi!"));
+                }
+            });
+
+            $('#sExam').on('change', function () {
+                let classId = $('#sClass').val();
+                let examId = $(this).val();
+
+                if(!classId || !examId) {
+                    $('#dataDashboard, #btnExportExcel').addClass('d-none');
+                    return;
+                }
+
+                $.get('/Statistics/GetStatisticsData', { classId: classId, examId: examId })
+                    .done((data) => {
+                        $('#dataDashboard, #btnExportExcel').removeClass('d-none');
+
+                        $('#statTotal').text(data.total);
+                        $('#statTaken').text(data.taken);
+                        $('#statMissing').text(data.missing);
+                        $('#statAvg').text(data.average);
+                        $('#btnExportExcel').attr('href', `/Statistics/ExportExcel?classId=${classId}&examId=${examId}`);
+
+                        drawPieChart(data.counts, data.total);
+
+                        if (dtTable) {
+                            dtTable.destroy();
+                        }
+
+                        let tbodyHtml = '';
+                        data.students.forEach(sv => {
+                            let statusBadge = sv.hasTaken
+                                ? '<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill"><i class="bi bi-check-circle-fill me-1"></i> Đã nộp</span>'
+                                : '<span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-3 py-2 rounded-pill"><i class="bi bi-x-circle-fill me-1"></i> Bỏ thi</span>';
+
+                            // 🌟 CHỈ HIỆN SỐ LẦN NẾU > 0, CÒN LẠI ĐỂ GẠCH NGANG
+                            let cheatBadge = '---';
+                            if (sv.hasTaken && sv.tabSwitchCount > 0) {
+                                cheatBadge = `<span class="badge bg-danger px-2 py-1 rounded"><i class="bi bi-exclamation-triangle-fill"></i> Thoát tab ${sv.tabSwitchCount} lần</span>`;
+                            }
+
+                            // Nút con mắt trỏ về TeacherReview
+                            let actionBtn = sv.hasTaken
+                                ? `<a href="/ExamResults/TeacherReview/${sv.resultId}" class="btn btn-sm btn-light border text-primary shadow-sm" target="_blank" title="Xem chi tiết bài làm"><i class="bi bi-eye-fill"></i></a>`
+                                : `<button class="btn btn-sm btn-light border text-muted shadow-sm" disabled><i class="bi bi-eye-slash"></i></button>`;
+
+                            let scoreColor = sv.score < 5 ? 'text-danger' : 'text-primary';
+
+                            tbodyHtml += `
+                                <tr>
+                                    <td class="ps-3 fw-bold text-secondary align-middle">#${sv.username}</td>
+                                    <td class="fw-bold text-dark align-middle">${sv.fullName}</td>
+                                    <td class="align-middle">${statusBadge}</td>
+                                    <td class="text-center align-middle">${cheatBadge}</td>
+                                    <td class="text-center fs-4 fw-black ${scoreColor} align-middle">${sv.score}</td>
+                                    <td class="text-center align-middle">${actionBtn}</td>
+                                </tr>
+                            `;
+                        });
+                        $('#studentTableBody').html(tbodyHtml);
+
+                        dtTable = $('#studentTable').DataTable({
+                            language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/vi.json' },
+                            pageLength: 5,
+                            lengthMenu: [5, 10, 25, 50],
+                            // DataTables index: 0(Mã), 1(Tên), 2(Trạng thái), 3(Gian lận), 4(Điểm), 5(Thao tác)
+                            order: [[4, 'desc']]
+                        });
+                    })
+                    .fail((err) => {
+                        alert("Lỗi tải dữ liệu: " + (err.responseJSON ? err.responseJSON.message : "Mất kết nối với Server!"));
+                    });
+            });
+
+            function drawPieChart(counts, total) {
+                const ctx = document.getElementById('scorePieChart').getContext('2d');
+                if (pieChart) pieChart.destroy();
+
+                let safeTotal = total === 0 ? 1 : total;
+                let getPercent = (val) => Math.round((val / safeTotal) * 100) + "%";
+
+                pieChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            `Kém (<5): ${getPercent(counts[0])}`,
+                            `Trung bình (5-6.5): ${getPercent(counts[1])}`,
+                            `Khá (6.5-8): ${getPercent(counts[2])}`,
+                            `Giỏi (>=8): ${getPercent(counts[3])}`
+                        ],
+                        datasets: [{
+                            data: counts,
+                            backgroundColor: ['#ff4d4d', '#ffc107', '#00c6ff', '#00b09b'],
+                            borderWidth: 0,
+                            hoverOffset: 15
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { padding: 20, font: { family: "'Segoe UI', sans-serif", size: 13 } } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,219 @@
+﻿@model datn.Models.PastExam
+
+@{
+    ViewData["Title"] = "Đề thi: " + Model.Title;
+    int questionNumber = 1;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .exam-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 24px;
+        color: white;
+        padding: 48px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .exam-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    /* Thẻ Container nội dung */
+    .content-box {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        border: 1px solid #ffffff;
+    }
+
+    /* Thẻ thống kê (Stat Cards) */
+    .stat-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 24px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        text-align: center;
+    }
+
+    /* Styling câu hỏi */
+    .question-item {
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+        .question-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    /* Option Box */
+    .option-pill {
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: #f8fafc;
+        border: 2px solid #f1f5f9;
+        transition: all 0.2s;
+        height: 100%;
+    }
+
+        .option-pill.correct {
+            background: #f0fdf4;
+            border-color: #16a34a;
+            color: #166534;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.1);
+        }
+
+    .btn-white {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-weight: 600;
+        border-radius: 14px;
+        padding: 12px 24px;
+        transition: all 0.2s;
+    }
+
+        .btn-white:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="mb-4 position-relative" style="z-index: 10;">
+        <a asp-action="Index" class="btn btn-white shadow-sm">
+            <i class="bi bi-arrow-left me-2"></i>Quay lại kho đề
+        </a>
+    </div>
+
+    <div class="exam-header mb-5 text-center">
+        <h1 class="fw-black text-white mb-3" style="letter-spacing: -1px;">@Model.Title</h1>
+        <div class="d-flex justify-content-center flex-wrap gap-3 text-white-50 fw-medium">
+            <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2 rounded-pill fs-6"><i class="bi bi-calendar-event me-2"></i>Năm học: @Model.AcademicYear</span>
+            <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2 rounded-pill fs-6"><i class="bi bi-journal-bookmark me-2"></i>Môn: @Model.Subject?.SubjectName</span>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5 align-items-stretch">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="bi bi-clock-history fs-4"></i>
+                </div>
+                <h6 class="text-muted text-uppercase small fw-bold letter-spacing-1">Thời gian làm bài</h6>
+                <h3 class="fw-black text-danger mb-0 lh-1 mt-1">@Model.DurationInMinutes phút</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="bi bi-list-check fs-4"></i>
+                </div>
+                <h6 class="text-muted text-uppercase small fw-bold letter-spacing-1">Tổng số câu hỏi</h6>
+                <h3 class="fw-black text-success mb-0 lh-1 mt-1">@(Model.PastExamQuestions?.Count ?? 0) câu</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="bg-info bg-opacity-10 text-info rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="bi bi-person-badge fs-4"></i>
+                </div>
+                <h6 class="text-muted text-uppercase small fw-bold letter-spacing-1">Người tải lên</h6>
+                <h4 class="fw-bold text-dark mb-0 lh-1 mt-1 text-truncate w-100 px-3">@Model.CreatedBy?.FullName</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h3 class="fw-black text-dark mb-5 border-bottom border-light pb-4"><i class="bi bi-layout-text-sidebar-reverse text-warning me-3"></i>NỘI DUNG CHI TIẾT</h3>
+
+        @if (Model.PastExamQuestions == null || !Model.PastExamQuestions.Any())
+        {
+            <div class="text-center py-5">
+                <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style="width: 100px; height: 100px;">
+                    <i class="bi bi-inbox fs-1 text-warning"></i>
+                </div>
+                <h4 class="fw-bold text-dark">Đề thi trống</h4>
+                <p class="text-muted fw-medium fs-6">Đề thi này chưa chứa dữ liệu câu hỏi nào.</p>
+            </div>
+        }
+        else
+        {
+            foreach (var item in Model.PastExamQuestions.OrderBy(q => q.OrderIndex))
+            {
+                var q = item.Question;
+                <div class="question-item">
+                    <div class="d-flex align-items-start mb-4">
+                        <span class="badge bg-primary fs-6 me-3 mt-1 px-3 py-2 rounded-3 shadow-sm border border-primary">Câu @(questionNumber++)</span>
+                        <div class="flex-grow-1">
+                            <h5 class="fw-bold text-dark lh-base mb-2" style="font-size: 1.15rem;">@Html.Raw(q.Content.Replace("\n", "<br/>"))</h5>
+                            <span class="badge badge-soft-secondary rounded-pill small px-3 py-1">Độ khó: @q.Level</span>
+                        </div>
+                    </div>
+
+                    @if (q.QuestionType == "Trắc nghiệm" && q.QuestionOptions != null && q.QuestionOptions.Any())
+                    {
+                        char optionLabel = 'A';
+                        <div class="row g-3 ps-md-5">
+                            @foreach (var opt in q.QuestionOptions.OrderBy(o => o.OptionText))
+                            {
+                                <div class="col-md-6">
+                                    <div class="option-pill @(opt.IsCorrect ? "correct" : "") d-flex align-items-center">
+                                        <div class="fw-bold rounded-circle d-flex align-items-center justify-content-center me-3 @(opt.IsCorrect ? "bg-success text-white shadow-sm" : "bg-white border text-dark")" style="width: 35px; height: 35px; flex-shrink: 0; font-size: 1.1rem;">
+                                            @(optionLabel++)
+                                        </div>
+                                        <span class="fw-semibold" style="font-size: 1.05rem;">@opt.OptionText</span>
+                                        @if (opt.IsCorrect)
+                                        {
+                                            <i class="bi bi-check-circle-fill ms-auto fs-5"></i>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ps-md-5">
+                            <div class="p-4 bg-light rounded-4 text-muted fst-italic border border-light text-center">
+                                <i class="bi bi-pen-fill me-2 fs-5 align-middle"></i> <span class="fw-medium">[Câu hỏi tự luận - Sinh viên sẽ tự trình bày đáp án trên giấy hoặc khung nhập liệu]</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="text-center mt-5 pt-4">
+                <span class="fw-bold text-muted text-uppercase letter-spacing-1">--- HẾT ---</span>
+            </div>
+        }
+    </div>
+</div>

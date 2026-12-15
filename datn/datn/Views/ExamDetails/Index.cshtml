@@ -1,0 +1,586 @@
+﻿@model IEnumerable<datn.Models.ExamDetail>
+@using System.Text.Json
+
+@{
+    var exam = ViewBag.Exam as datn.Models.Exam;
+    var availableQuestions = ViewBag.AvailableQuestions as IEnumerable<datn.Models.Question> ?? new List<datn.Models.Question>();
+    ViewData["Title"] = "Cấu trúc đề thi - STU";
+
+    double currentEssayScore = Model.Where(ed => ed.Question?.QuestionType == "Tự luận").Sum(ed => ed.MaxScore);
+    double currentObjectiveScore = Math.Max(0, 10 - currentEssayScore);
+    int totalObjectiveQuestions = Model.Count(ed => ed.Question?.QuestionType != "Tự luận");
+    double scorePerObjective = totalObjectiveQuestions > 0 ? (currentObjectiveScore / totalObjectiveQuestions) : 0;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .glass-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .hero-header {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        padding: 30px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(44, 83, 100, 0.4);
+    }
+
+    .stat-box {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 15px 20px;
+        border-radius: 14px;
+        transition: transform 0.3s ease;
+    }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+    .glow-btn {
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        border: none;
+        color: white !important;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        transition: all 0.3s ease;
+        font-weight: bold;
+    }
+
+        .glow-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+    .custom-table th {
+        background-color: #1e1e2e !important;
+        color: #a6accd !important;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        padding: 15px;
+        border-bottom: none;
+    }
+
+    .custom-table td {
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .control-pills .nav-link {
+        border-radius: 12px;
+        color: #64748b;
+        font-weight: 600;
+        padding: 12px 20px;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+    }
+
+        .control-pills .nav-link:hover {
+            background: #e2e8f0;
+        }
+
+        .control-pills .nav-link.active {
+            background: var(--bs-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+            border-color: var(--bs-primary);
+        }
+
+    #questionSearch {
+        border-radius: 12px;
+        padding: 10px 15px;
+    }
+
+    .q-item:hover {
+        background-color: #f8fafc;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container-fluid px-4 py-4">
+    <div class="hero-header mb-5 d-flex flex-column flex-xl-row justify-content-between align-items-center gap-4">
+        <div class="text-center text-xl-start">
+            <span class="badge bg-white bg-opacity-25 text-white mb-2 px-3 py-2 rounded-pill shadow-sm text-uppercase letter-spacing-1">
+                <i class="bi bi-journal-bookmark-fill me-1"></i> Môn học: @exam?.Subject?.SubjectName
+            </span>
+            <h2 class="fw-black text-white mb-2">@exam?.ExamName</h2>
+            <div class="text-info fw-bold fs-6">
+                <i class="bi bi-stopwatch-fill me-1"></i> @exam?.Duration phút &nbsp;|&nbsp;
+                <i class="bi bi-layers-fill ms-2 me-1"></i> Đang chứa @Model.Count() câu hỏi rổ
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center justify-content-xl-end align-items-center gap-3">
+            <div class="stat-box text-center">
+                <div class="text-white-50 small text-uppercase">Điểm Tự luận</div>
+                <h4 class="mb-0 text-warning fw-bold">@currentEssayScore.ToString("0.##") <span class="fs-6">đ</span></h4>
+                <span class="badge bg-white text-dark mt-1">@Model.Count(ed => ed.Question?.QuestionType == "Tự luận") câu</span>
+            </div>
+            <div class="stat-box text-center">
+                <div class="text-white-50 small text-uppercase">Điểm Trắc nghiệm</div>
+                <h4 class="mb-0 text-info fw-bold">@currentObjectiveScore.ToString("0.##") <span class="fs-6">đ</span></h4>
+                <span class="badge bg-white text-dark mt-1">@totalObjectiveQuestions câu</span>
+            </div>
+            <div class="stat-box text-center">
+                <div class="text-white-50 small text-uppercase">Giá trị mỗi câu TN</div>
+                <h4 class="mb-0 text-success fw-bold">@scorePerObjective.ToString("0.##") <span class="fs-6">đ</span></h4>
+                <span class="badge bg-white text-dark mt-1">Tự động chia</span>
+            </div>
+            <button onclick="publishExamFromDetails()" class="btn glow-btn px-4 py-3 ms-xl-2 rounded-4">
+                <i class="bi bi-rocket-takeoff-fill fs-5 d-block mb-1"></i> PHÁT HÀNH
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7 col-xl-8">
+            <div class="glass-card h-100 overflow-hidden d-flex flex-column">
+                <div class="card-header bg-white py-4 border-bottom">
+                    <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-list-check text-primary me-2"></i>Rổ Câu Hỏi Hiện Tại</h5>
+                </div>
+                <div class="table-responsive flex-grow-1">
+                    <table class="table custom-table mb-0 w-100">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">#</th>
+                                <th>Nội dung câu hỏi</th>
+                                <th class="text-center">Độ khó</th>
+                                <th class="text-center">Điểm số</th>
+                                <th class="text-center pe-4">Loại bỏ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exam-details-body">
+                            @{
+                                int stt = 1;
+                                var sortedDetails = Model
+                                .OrderByDescending(ed => ed.Question?.QuestionType == "Trắc nghiệm")
+                                .ThenBy(ed => ed.QuestionOrder)
+                                .ToList();
+                            }
+                            @foreach (var item in sortedDetails)
+                            {
+                                <tr class="exam-detail-row">
+                                    <td class="ps-4 fw-black text-secondary stt-cell fs-5">@(stt++)</td>
+                                    <td>
+                                        <div class="d-flex align-items-start">
+                                            <button class="btn btn-sm btn-light border text-info me-3 shadow-sm flex-shrink-0" data-bs-toggle="modal" data-bs-target="#detailModal"
+                                                    onclick="setModalContent('@Html.Raw(item.Question?.Content.Replace("'", "\\'"))', '@item.Question?.Level', '@item.Question?.QuestionType', @Json.Serialize(item.Question?.QuestionOptions))">
+                                                <i class="bi bi-eye-fill"></i>
+                                            </button>
+                                            <div>
+                                                <div class="text-truncate fw-bold text-dark mb-1" style="max-width: 300px;">@item.Question?.Content</div>
+                                                <span class="badge bg-secondary bg-opacity-10 text-secondary border rounded-pill">@item.Question?.QuestionType</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-dark rounded-pill px-3">@item.Question?.Level</span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.Question?.QuestionType == "Tự luận")
+                                        {
+                                            <form asp-action="UpdateEssayScore" method="post" class="d-flex justify-content-center align-items-center">
+                                                <input type="hidden" name="detailId" value="@item.Id" />
+                                                <input type="number" step="0.1" name="newScore" value="@item.MaxScore" class="form-control form-control-sm text-center fw-bold text-warning border-warning" style="width: 70px;" />
+                                                <button type="submit" class="btn btn-sm btn-warning text-white ms-1 shadow-sm"><i class="bi bi-check-lg"></i></button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill shadow-sm">
+                                                ~ @scorePerObjective.ToString("0.##") đ
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-center pe-4">
+                                        <form asp-action="RemoveQuestion" asp-route-id="@item.Id" method="post" class="ajax-remove-form" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button type="button" class="btn btn-sm btn-light text-danger border btn-remove-ajax shadow-sm" title="Loại khỏi rổ">
+                                                <i class="bi bi-trash3-fill"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 col-xl-4">
+            <div class="glass-card h-100 d-flex flex-column">
+                <div class="card-header bg-white p-3 border-bottom">
+                    <ul class="nav nav-pills control-pills flex-column flex-sm-row gap-1" role="tablist">
+                        <li class="nav-item flex-fill text-center"><button class="nav-link w-100 active" data-bs-toggle="tab" data-bs-target="#wordTab"><i class="bi bi-file-word-fill me-1"></i> Word</button></li>
+                        <li class="nav-item flex-fill text-center"><button class="nav-link w-100 text-info" data-bs-toggle="tab" data-bs-target="#randomTab"><i class="bi bi-shuffle me-1"></i> Auto</button></li>
+                        <li class="nav-item flex-fill text-center"><button class="nav-link w-100" data-bs-toggle="tab" data-bs-target="#manualTab"><i class="bi bi-hand-index-thumb-fill me-1"></i> Chọn</button></li>
+                        <li class="nav-item flex-fill text-center"><button class="nav-link w-100" data-bs-toggle="tab" data-bs-target="#quickAddQuestion"><i class="bi bi-plus-circle-fill me-1"></i> Mới</button></li>
+                    </ul>
+                </div>
+                <div class="card-body p-4 bg-light flex-grow-1">
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade show active" id="wordTab">
+                            <form asp-action="ImportFromWord" asp-controller="ExamDetails" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="currentExamId" value="@exam?.ExamId" />
+                                <div class="text-center mb-4 mt-2">
+                                    <i class="bi bi-cloud-upload-fill display-4 text-primary opacity-50"></i>
+                                    <p class="small text-muted mt-2 fw-semibold">Tải lên file định dạng .docx chuẩn</p>
+                                </div>
+                                <input type="file" name="uploadFile" class="form-control form-control-lg border-primary shadow-sm mb-3" required />
+                                <button class="btn btn-primary w-100 fw-bold py-2 rounded-3 shadow-sm">XỬ LÝ DỮ LIỆU FILE <i class="bi bi-arrow-right-circle-fill ms-1"></i></button>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="randomTab">
+                            <form action="/ExamDetails/AddRandom?currentExamId=@exam?.ExamId" method="post">
+                                @Html.AntiForgeryToken()
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small fw-bold text-uppercase">Phạm vi Chương:</label>
+                                    <select name="chapterId" class="form-select border-primary shadow-sm">
+                                        <option value="">Tất cả chương</option>
+                                        @if (ViewBag.Chapters != null)
+                                        {
+                                            foreach (var chap in ViewBag.Chapters)
+                                            {
+                                                <option value="@chap.ChapterId">@chap.ChapterName</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label text-muted small fw-bold text-uppercase">Loại câu hỏi muốn bơm:</label>
+                                    <select name="questionType" class="form-select border-info shadow-sm">
+                                        <option value="">Trắc nghiệm & Tự luận</option>
+                                        <option value="Trắc nghiệm">Chỉ bốc Trắc nghiệm</option>
+                                        <option value="Tự luận">Chỉ bốc Tự luận</option>
+                                    </select>
+                                </div>
+                                <div class="row g-2 mb-4">
+                                    <div class="col-4">
+                                        <label class="form-label text-success fw-bold small text-uppercase mb-1">Dễ</label>
+                                        <input type="number" name="easyQty" value="0" min="0" class="form-control form-control-lg text-center fw-bold text-success border-success shadow-sm" />
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label text-warning fw-bold small text-uppercase mb-1">TB</label>
+                                        <input type="number" name="mediumQty" value="0" min="0" class="form-control form-control-lg text-center fw-bold text-warning border-warning shadow-sm" />
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label text-danger fw-bold small text-uppercase mb-1">Khó</label>
+                                        <input type="number" name="hardQty" value="0" min="0" class="form-control form-control-lg text-center fw-bold text-danger border-danger shadow-sm" />
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-info w-100 text-white fw-bold py-2 shadow-sm rounded-3"><i class="bi bi-shuffle me-2"></i>BƠM CÂU HỎI VÀO RỔ</button>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="manualTab">
+                            <div class="row g-2 mb-3">
+                                <div class="col-12">
+                                    <input type="text" id="questionSearch" class="form-control shadow-sm" placeholder="Tìm nội dung câu hỏi..." onkeyup="filterManualQuestions()">
+                                </div>
+                                <div class="col-12">
+                                    <select id="chapterSearch" class="form-select shadow-sm" onchange="filterManualQuestions()">
+                                        <option value="">Tất cả chương</option>
+                                        @if (ViewBag.Chapters != null)
+                                        {
+                                            foreach (var chap in ViewBag.Chapters)
+                                            {
+                                                <option value="@chap.ChapterId">@chap.ChapterName</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <form action="/ExamDetails/AddManual?currentExamId=@exam?.ExamId" method="post">
+                                @Html.AntiForgeryToken()
+                                <div id="questionList" class="overflow-auto border rounded-3 bg-white p-2 mb-3 shadow-sm" style="max-height: 280px;">
+                                    @foreach (var q in availableQuestions)
+                                    {
+                                        <div class="form-check border-bottom py-2 q-item px-3" data-chapter-id="@q.ChapterId">
+                                            <input class="form-check-input mt-1" type="checkbox" name="SelectedQuestionIds" value="@q.QuestionId" id="q_@q.QuestionId">
+                                            <label class="form-check-label small ms-2 w-100 text-dark fw-medium" for="q_@q.QuestionId" style="cursor: pointer;">
+                                                @q.Content
+                                                <span class="badge bg-secondary ms-1">@q.Level</span>
+                                                @if (q.QuestionType == "Tự luận")
+                                                {
+                                                    <input type="number" step="0.1" name="QuestionScores[@q.QuestionId]" value="2.0" class="form-control form-control-sm mt-2 border-warning" placeholder="Điểm tự luận" />
+                                                }
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
+                                <button type="submit" class="btn btn-dark w-100 fw-bold py-2 rounded-3 shadow-sm"><i class="bi bi-check2-square me-1"></i> CHỌN VÀO RỔ</button>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="quickAddQuestion">
+                            <form asp-action="QuickAddQuestion" asp-controller="ExamDetails" method="post">
+                                <input type="hidden" name="examId" value="@exam?.ExamId" />
+                                <textarea name="content" class="form-control shadow-sm mb-3" rows="3" placeholder="Gõ nội dung câu hỏi mới..." required></textarea>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <select name="type" class="form-select shadow-sm" id="qType" onchange="toggleOptions()">
+                                            <option value="Trắc nghiệm">Trắc nghiệm</option>
+                                            <option value="Tự luận">Tự luận</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <select name="level" class="form-select shadow-sm">
+                                            <option value="Dễ">Dễ</option>
+                                            <option value="Trung Bình">Trung Bình</option>
+                                            <option value="Khó">Khó</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="optionArea" class="bg-white p-3 rounded-3 border shadow-sm mb-3">
+                                    <div class="input-group mb-2"><span class="input-group-text fw-bold">A</span><input type="text" name="optA" class="form-control shadow-none" required></div>
+                                    <div class="input-group mb-2"><span class="input-group-text fw-bold">B</span><input type="text" name="optB" class="form-control shadow-none" required></div>
+                                    <div class="input-group mb-2"><span class="input-group-text fw-bold">C</span><input type="text" name="optC" class="form-control shadow-none" required></div>
+                                    <div class="input-group mb-3"><span class="input-group-text fw-bold">D</span><input type="text" name="optD" class="form-control shadow-none" required></div>
+                                    <select name="correctOpt" class="form-select fw-bold text-success border-success bg-success bg-opacity-10 shadow-sm">
+                                        <option value="A">Khóa đáp án đúng: A</option>
+                                        <option value="B">Khóa đáp án đúng: B</option>
+                                        <option value="C">Khóa đáp án đúng: C</option>
+                                        <option value="D">Khóa đáp án đúng: D</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-warning w-100 fw-bold py-2 rounded-3 shadow-sm text-dark"><i class="bi bi-save2-fill me-1"></i> LƯU VÀ ĐƯA VÀO RỔ</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header bg-light border-bottom-0"><h5 class="modal-title fw-bold text-dark"><i class="bi bi-search me-2 text-primary"></i>Nội dung chi tiết</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body p-4" id="modalBody"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            toggleOptions();
+
+            // 🌟 HIỂN THỊ THÔNG BÁO LỖI KHI BƠM CÂU HỎI TỰ ĐỘNG THẤT BẠI
+            @if (TempData["Error"] != null)
+            {
+                    <text>
+                    Swal.fire({
+                        title: 'Thiếu câu hỏi!',
+                        html: '@Html.Raw(TempData["Error"])',
+                        icon: 'error',
+                        confirmButtonColor: '#dc3545'
+                    });
+                    </text>
+            }
+            @if (TempData["Success"] != null)
+            {
+                    <text>
+                    Swal.fire({
+                        toast: true, position: 'bottom-end', icon: 'success',
+                        title: '@Html.Raw(TempData["Success"])', showConfirmButton: false, timer: 3000
+                    });
+                    </text>
+            }
+        });
+        //xem chi tiết câu hỏi
+        function setModalContent(content, level, type, options) {
+            let optionsHtml = '';
+            if (options && options.length > 0) {
+                optionsHtml = '<div class="mt-3 bg-light p-3 rounded-3 border"><h6 class="fw-bold mb-3 text-secondary">Các phương án chọn:</h6><ul class="list-unstyled mb-0">';
+                options.forEach((opt, index) => {
+                    let label = String.fromCharCode(65 + index);
+                    let colorClass = opt.isCorrect ? 'text-success fw-bold bg-success bg-opacity-10 border border-success p-2 rounded-2' : 'text-dark p-2 border-bottom';
+                    let icon = opt.isCorrect ? '<i class="bi bi-check-circle-fill me-2"></i>' : '<i class="bi bi-circle me-2 text-muted"></i>';
+                    optionsHtml += `<li class="${colorClass} mb-2 d-flex align-items-center">${icon} <span class="me-2">${label}.</span> ${opt.optionText}</li>`;
+                });
+                optionsHtml += '</ul></div>';
+            }
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2 rounded-pill">${type}</span>
+                    <span class="badge bg-dark px-3 py-2 rounded-pill">Mức độ: ${level}</span>
+                </div>
+                <h5 class="fw-bold text-dark lh-base">${content}</h5>
+                ${optionsHtml}
+            `;
+        }
+        //lọc câu hỏi ở thêm thủ công
+        function filterManualQuestions() {
+            let rawKeyword = document.getElementById('questionSearch').value;
+            let keyword = window.vnNormalize ? window.vnNormalize(rawKeyword) : rawKeyword.toLowerCase().trim();
+            let chapterId = document.getElementById('chapterSearch').value;
+
+            document.querySelectorAll('.q-item').forEach(el => {
+                let rawText = el.innerText;
+                let textContent = window.vnNormalize ? window.vnNormalize(rawText) : rawText.toLowerCase();
+                let itemChapter = el.getAttribute('data-chapter-id');
+
+                let matchKeyword = textContent.includes(keyword);
+                let matchChapter = (chapterId === "" || itemChapter === chapterId);
+
+                if (matchKeyword && matchChapter) {
+                    el.style.display = "";
+                } else {
+                    el.style.display = "none";
+                }
+            });
+        }
+        //phát hành đề thi
+        function publishExamFromDetails() {
+            const examId = '@exam?.ExamId';
+            const totalInPool = @Model.Count();
+            const totalEssayInPool = @Model.Count(ed => ed.Question?.QuestionType == "Tự luận");
+
+            if(totalInPool === 0) {
+                Swal.fire('Cảnh báo', 'Đề thi chưa có câu hỏi nào. Vui lòng thêm câu hỏi vào rổ!', 'warning');
+                return;
+            }
+
+            Swal.fire({
+                title: 'CẤU HÌNH ĐỀ & PHÁT HÀNH',
+                html: `
+                    <div class="text-start mt-3 text-dark">
+                        <div class="alert alert-primary py-2 small border-primary shadow-sm fw-medium">
+                            <i class="bi bi-info-circle-fill me-1"></i> Rổ câu hỏi hiện có: <b>${totalInPool} câu</b> (Gồm ${totalEssayInPool} câu tự luận).
+                        </div>
+                        <label class="form-label fw-bold mt-2">1. Số lượng câu sẽ rút ra thành đề chính thức <span class="text-danger">*</span></label>
+                        <input type="number" id="swal-input-total" class="form-control form-control-lg mb-3 border-primary shadow-sm fw-bold text-center" value="${totalInPool}" min="1" max="${totalInPool}">
+
+                        <label class="form-label fw-bold">2. Số câu Tự luận sẽ rút <span class="text-danger">*</span></label>
+                        <input type="number" id="swal-input-essay" class="form-control form-control-lg border-warning shadow-sm fw-bold text-center text-warning" value="${totalEssayInPool}" min="0" max="${totalEssayInPool}">
+
+                        <div class="mt-4 small text-danger fw-bold bg-danger bg-opacity-10 p-3 rounded-3 border border-danger border-opacity-25">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> LƯU Ý: Những câu hỏi nằm ngoài số lượng được rút sẽ bị loại bỏ vĩnh viễn khỏi đề này! Đề thi sẽ chốt và không thể thêm bớt câu hỏi nữa.
+                        </div>
+                    </div>
+                `,
+                focusConfirm: false,
+                showCancelButton: true,
+                confirmButtonColor: '#0d6efd',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="bi bi-rocket-takeoff-fill me-2"></i>Chốt Đề & Phát hành',
+                cancelButtonText: 'Hủy bỏ',
+                preConfirm: () => {
+                    const maxTotal = document.getElementById('swal-input-total').value;
+                    const maxEssay = document.getElementById('swal-input-essay').value;
+
+                    if (!maxTotal || maxTotal <= 0 || maxTotal > totalInPool) {
+                        Swal.showValidationMessage(`Tổng số câu phải từ 1 đến ${totalInPool}`);
+                        return false;
+                    }
+                    if (!maxEssay || maxEssay < 0 || maxEssay > totalEssayInPool) {
+                        Swal.showValidationMessage(`Số câu tự luận phải từ 0 đến ${totalEssayInPool}`);
+                        return false;
+                    }
+                    if (parseInt(maxEssay) > parseInt(maxTotal)) {
+                        Swal.showValidationMessage('Số câu tự luận không được lớn hơn tổng số câu!');
+                        return false;
+                    }
+                    return { maxTotal: maxTotal, maxEssay: maxEssay };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({ title: 'Đang xóc câu hỏi và chốt đề...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
+
+                    $.post('/Exams/Publish/' + examId, {
+                        maxTotal: result.value.maxTotal,
+                        maxEssay: result.value.maxEssay
+                    }, function (res) {
+                        if (res.success) {
+                            Swal.fire('Thành công!', res.message, 'success').then(() => {
+                                window.location.href = '/Exams/Index';
+                            });
+                        } else {
+                            Swal.fire('Thất bại!', res.message, 'error');
+                        }
+                    });
+                }
+            });
+        }
+        //xóa câu hỏi khỏi ma trận đề thi
+        $(document).on('click', '.btn-remove-ajax', function () {
+            var btn = $(this);
+            var form = btn.closest('form');
+            var row = btn.closest('.exam-detail-row');
+
+            Swal.fire({
+                title: 'Loại khỏi rổ?',
+                text: "Câu hỏi này sẽ bị loại khỏi đề thi hiện tại.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Đồng ý',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        type: 'POST',
+                        url: form.attr('action'),
+                        data: form.serialize(),
+                        success: function (res) {
+                            if (res.success) {
+                                row.fadeOut(300, function () {
+                                    $(this).remove();
+                                    $('.exam-detail-row').each(function(index) {
+                                        $(this).find('.stt-cell').text(index + 1);
+                                    });
+                                });
+
+                                Swal.fire({
+                                    toast: true, position: 'bottom-end', icon: 'success',
+                                    title: 'Đã loại câu hỏi!', showConfirmButton: false, timer: 2000
+                                });
+                            } else {
+                                Swal.fire('Lỗi!', res.message, 'error');
+                            }
+                        },
+                        error: function () { Swal.fire('Lỗi kết nối!', 'Không thể kết nối đến máy chủ.', 'error'); }
+                    });
+                }
+            });
+        });
+        //form nhập dữ liệu cho phần thêm câu hỏi ngoài 
+         function toggleOptions() {
+            var type = document.getElementById('qType').value;
+            var optArea = document.getElementById('optionArea');
+
+            if (type === 'Trắc nghiệm') {
+                optArea.style.display = 'block';
+                optArea.querySelectorAll('input').forEach(i => i.setAttribute('required', 'true'));
+            } else {
+                optArea.style.display = 'none';
+                optArea.querySelectorAll('input').forEach(i => i.removeAttribute('required'));
+            }
+        }
+    </script>
+}

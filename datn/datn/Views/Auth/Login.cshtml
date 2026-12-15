@@ -1,0 +1,370 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Đăng nhập hệ thống STU";
+    ViewData["HideChatbot"] = true; 
+}
+
+<style>
+    /* KHÓA CUỘN TRANG & XÓA NỀN CŨ */
+    body {
+        overflow: hidden !important;
+    }
+
+    /*  LỚP KÍNH MỜ PHỦ TOÀN BỘ MÀN HÌNH (ĐÈ LÊN CẢ HEADER & DASHBOARD BÊN TRONG LAYOUT) */
+    .glass-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(241, 245, 249, 0.5); 
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        z-index: 99; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeInGlass 0.6s ease-out forwards;
+    }
+
+    @@keyframes fadeInGlass {
+        from {
+            opacity: 0;
+            backdrop-filter: blur(0px);
+        }
+
+        to {
+            opacity: 1;
+            backdrop-filter: blur(14px);
+        }
+    }
+
+    /*  THẺ ĐĂNG NHẬP (CARD) NỔI TRÊN LỚP KÍNH */
+    .login-card {
+        width: 100%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255,255,255,0.8) inset;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: slideUpCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.1s;
+        position: relative;
+    }
+
+    @@keyframes slideUpCard {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /*  INPUT & NÚT BẤM */
+    .form-control-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 14px 16px;
+        font-weight: 500;
+        color: #1e293b;
+        box-shadow: none !important;
+        transition: all 0.2s;
+        border-radius: 12px;
+    }
+
+        .form-control-premium:focus {
+            background-color: #ffffff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1) !important;
+        }
+
+    .input-group-text-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #64748b;
+        border-radius: 12px;
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #0d6efd 0%, #00c6ff 100%);
+        border: none;
+        color: white !important;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: 0 10px 20px rgba(13, 110, 253, 0.25);
+        transition: all 0.3s;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(13, 110, 253, 0.35);
+        }
+
+    /* HIỆU ỨNG CHUYỂN FORM LOG/OTP */
+    .view-mode {
+        display: none;
+        animation: fadeInForm 0.3s forwards;
+    }
+
+        .view-mode.active {
+            display: block;
+        }
+
+    @@keyframes fadeInForm {
+        from {
+            opacity: 0;
+            transform: translateX(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Xương nền giả lập Dashboard (nằm phía sau lưng lớp kính) */
+    .skeleton-box {
+        background: #cbd5e1;
+        border-radius: 16px;
+        opacity: 0.3;
+        margin-bottom: 20px;
+    }
+
+    swal2-container {
+        z-index: 999 !important;
+    }
+</style>
+
+<!-- 1. NỀN GIẢ LẬP DASHBOARD (ĐỂ LỚP KÍNH BÊN DƯỚI CÓ CÁI ĐỂ LÀM MỜ) -->
+<div class="container-fluid py-4" style="pointer-events: none; user-select: none;">
+    <div class="skeleton-box" style="height: 180px; background: linear-gradient(135deg, #0f2027, #2c5364); opacity: 0.9; border-radius: 20px;"></div>
+    <div class="row g-4 mt-2">
+        <div class="col-md-4"><div class="skeleton-box" style="height: 250px; background: white; border: 1px solid #e2e8f0; opacity: 0.6;"></div></div>
+        <div class="col-md-4"><div class="skeleton-box" style="height: 250px; background: white; border: 1px solid #e2e8f0; opacity: 0.6;"></div></div>
+        <div class="col-md-4"><div class="skeleton-box" style="height: 250px; background: white; border: 1px solid #e2e8f0; opacity: 0.6;"></div></div>
+    </div>
+</div>
+
+<!--  2. OVERLAY KÍNH MỜ VÀ THẺ LOGIN CHÍNH THỨC -->
+<div class="glass-overlay">
+    <div class="login-card p-4 p-sm-5">
+
+        <!-- ==============================================
+             GIAO DIỆN 1: ĐĂNG NHẬP
+             ============================================== -->
+        <div id="loginMode" class="view-mode active">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex bg-primary bg-opacity-10 p-3 rounded-circle mb-3">
+                    <i class="bi bi-shield-lock-fill text-primary fs-2"></i>
+                </div>
+                <h3 class="fw-black text-dark mb-0 letter-spacing-1">HỆ THỐNG STU</h3>
+                <small class="text-muted fw-bold text-uppercase letter-spacing-1" style="font-size: 0.75rem;">Hệ thống thi & Quản lý đề thi</small>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger bg-danger bg-opacity-10 border-0 p-3 small text-center rounded-3 mb-4 fw-bold text-danger">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary text-uppercase mb-1" style="font-size: 0.75rem;">Tên đăng nhập</label>
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text input-group-text-premium border-end-0 bg-transparent"><i class="bi bi-person fs-5"></i></span>
+                        <input type="text" name="username" class="form-control form-control-premium border-start-0" placeholder="Mã số SV / Tài khoản..." required autofocus />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label class="form-label small fw-bold text-secondary text-uppercase mb-0" style="font-size: 0.75rem;">Mật khẩu</label>
+                    </div>
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text input-group-text-premium border-end-0 bg-transparent"><i class="bi bi-key fs-5"></i></span>
+                        <input type="password" id="loginPassword" name="password" class="form-control form-control-premium border-start-0" placeholder="Nhập mật khẩu..." required />
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2 mb-1">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input shadow-none" type="checkbox" id="showPasswordToggle" style="cursor: pointer;">
+                            <label class="form-check-label small fw-bold text-secondary" for="showPasswordToggle" style="user-select: none; cursor: pointer;">
+                                Hiện mật khẩu
+                            </label>
+                        </div>
+                        <a href="#" class="small text-decoration-none fw-bold text-primary" onclick="switchMode('forgotMode')" tabindex="-1">Quên mật khẩu?</a>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-premium w-100 mt-2">ĐĂNG NHẬP <i class="bi bi-arrow-right-short ms-1 fs-5 align-middle"></i></button>
+            </form>
+        </div>
+
+        <!-- ==============================================
+             GIAO DIỆN 2: QUÊN MẬT KHẨU 
+             ============================================== -->
+        <div id="forgotMode" class="view-mode">
+            <button class="btn btn-sm btn-light position-absolute border shadow-sm rounded-circle d-flex align-items-center justify-content-center" style="top: 20px; left: 20px; width: 36px; height: 36px;" onclick="switchMode('loginMode')">
+                <i class="bi bi-arrow-left fs-5 text-secondary"></i>
+            </button>
+
+            <div class="text-center mb-4 mt-2">
+                <i class="bi bi-envelope-at-fill text-warning fs-1 mb-2 d-block"></i>
+                <h4 class="fw-black text-dark">Khôi phục mật khẩu</h4>
+                <p class="text-muted small fw-medium">Hệ thống sẽ gửi mã xác thực (OTP) qua Email bạn đã đăng ký để đặt lại mật khẩu.</p>
+            </div>
+
+            <!-- BƯỚC 1: NHẬP EMAIL -->
+            <div id="step1" class="step-form active">
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-secondary text-uppercase">Email tài khoản</label>
+                    <input type="email" id="resetEmail" class="form-control form-control-premium" placeholder="VD: sinhvienA@student.stu.edu.vn" />
+                </div>
+                <button type="button" class="btn btn-warning w-100 fw-bold py-3 text-dark rounded-3 shadow-sm" onclick="sendOTP()">
+                    <span id="btnTextStep1">GỬI MÃ XÁC THỰC</span>
+                    <div class="spinner-border spinner-border-sm ms-2 d-none" id="spinnerStep1" role="status"></div>
+                </button>
+            </div>
+
+            <!-- BƯỚC 2: NHẬP OTP -->
+            <div id="step2" class="step-form">
+                <div class="alert alert-success bg-opacity-10 border border-success border-opacity-25 small text-center rounded-3 p-3 mb-4">
+                    Mã xác thực đã được gửi đến: <br /><strong class="text-dark fw-bold fs-6" id="displayEmail"></strong>
+                </div>
+                <div class="mb-4 text-center">
+                    <label class="form-label fw-bold small text-secondary text-uppercase">Mã OTP (6 số)</label>
+                    <input type="text" id="resetOtp" class="form-control form-control-premium text-center fw-black fs-3" style="letter-spacing: 8px;" maxlength="6" placeholder="------" />
+                </div>
+                <button type="button" class="btn btn-premium w-100" onclick="verifyOTP()">
+                    <span id="btnTextStep2">XÁC NHẬN MÃ OTP</span>
+                    <div class="spinner-border spinner-border-sm ms-2 d-none" id="spinnerStep2" role="status"></div>
+                </button>
+            </div>
+
+            <!-- BƯỚC 3: NHẬP MẬT KHẨU MỚI -->
+            <div id="step3" class="step-form">
+                <div class="mb-3">
+                    <label class="form-label fw-bold small text-secondary text-uppercase">Mật khẩu mới</label>
+                    <input type="password" id="newPassword" class="form-control form-control-premium" placeholder="Tối thiểu 6 ký tự..." />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-secondary text-uppercase">Xác nhận mật khẩu</label>
+                    <input type="password" id="confirmPassword" class="form-control form-control-premium" placeholder="Nhập lại mật khẩu..." />
+                </div>
+                <button type="button" class="btn btn-success w-100 fw-bold py-3 rounded-3 shadow-sm" onclick="resetPassword()">
+                    <span id="btnTextStep3">LƯU MẬT KHẨU & ĐĂNG NHẬP</span>
+                    <div class="spinner-border spinner-border-sm ms-2 d-none" id="spinnerStep3" role="status"></div>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function() {
+            //TOGGLE ẨN/HIỆN MẬT KHẨU
+            $('#showPasswordToggle').change(function () {
+                var passInput = $('#loginPassword');
+                if ($(this).is(':checked')) {
+                    passInput.attr('type', 'text');
+                } else {
+                    passInput.attr('type', 'password');
+                }
+            });
+        });
+
+        var currentEmail = "";
+
+        // 🌟 SWIPE GIỮA FORM LOGIN VÀ FORGOT PASS( chung card)
+        function switchMode(mode) {
+            $('.view-mode').removeClass('active').hide();
+            $('#' + mode).show().addClass('active');
+            if (mode === 'forgotMode') resetToStep1();
+        }
+
+        function showStep(stepNumber) {
+            $('.step-form').removeClass('active').hide();
+            $('#step' + stepNumber).show().addClass('active');
+        }
+
+        function resetToStep1() {
+            $('#resetEmail').val(''); $('#resetOtp').val(''); $('#newPassword').val(''); $('#confirmPassword').val('');
+            showStep(1);
+        }
+
+        // BƯỚC 1: GỬI OTP
+        function sendOTP() {
+            var email = $('#resetEmail').val().trim();
+            if(!email) { Swal.fire('Lỗi', 'Vui lòng nhập Email!', 'error'); return; }
+
+            $('#btnTextStep1').text('ĐANG GỬI...'); $('#spinnerStep1').removeClass('d-none');
+
+            $.ajax({
+                url: '/Auth/SendOTP', type: 'POST', contentType: 'application/json',
+                data: JSON.stringify({ email: email }),
+                success: function (res) {
+                    $('#btnTextStep1').text('GỬI MÃ XÁC THỰC'); $('#spinnerStep1').addClass('d-none');
+                    if(res.success) {
+                        currentEmail = email;
+                        $('#displayEmail').text(email);
+                        showStep(2);
+                    } else { Swal.fire('Lỗi', res.message, 'error'); }
+                },
+                error: function() {
+                    $('#btnTextStep1').text('GỬI MÃ XÁC THỰC'); $('#spinnerStep1').addClass('d-none');
+                    Swal.fire('Lỗi', 'Không thể kết nối tới Server!', 'error');
+                }
+            });
+        }
+
+        // BƯỚC 2: XÁC MINH OTP
+        function verifyOTP() {
+            var otp = $('#resetOtp').val().trim();
+            if(otp.length !== 6) { Swal.fire('Lỗi', 'Vui lòng nhập đủ 6 số OTP!', 'error'); return; }
+
+            $('#btnTextStep2').text('ĐANG KIỂM TRA...'); $('#spinnerStep2').removeClass('d-none');
+
+            $.ajax({
+                url: '/Auth/VerifyOTP', type: 'POST', contentType: 'application/json',
+                data: JSON.stringify({ email: currentEmail, otp: otp }),
+                success: function (res) {
+                    $('#btnTextStep2').text('XÁC NHẬN MÃ OTP'); $('#spinnerStep2').addClass('d-none');
+                    if(res.success) { showStep(3); }
+                    else { Swal.fire('Lỗi', res.message, 'error'); }
+                }
+            });
+        }
+
+        // BƯỚC 3: ĐỔI MẬT KHẨU
+        function resetPassword() {
+            var pass = $('#newPassword').val();
+            var confirm = $('#confirmPassword').val();
+            var otp = $('#resetOtp').val().trim();
+
+            if(pass.length < 6) { Swal.fire('Lỗi', 'Mật khẩu phải từ 6 ký tự!', 'error'); return; }
+            if(pass !== confirm) { Swal.fire('Lỗi', 'Mật khẩu xác nhận không khớp!', 'error'); return; }
+
+            $('#btnTextStep3').text('ĐANG XỬ LÝ...'); $('#spinnerStep3').removeClass('d-none');
+
+            $.ajax({
+                url: '/Auth/ResetPassword', type: 'POST', contentType: 'application/json',
+                data: JSON.stringify({ email: currentEmail, otp: otp, newPassword: pass }),
+                success: function (res) {
+                    $('#btnTextStep3').text('LƯU MẬT KHẨU & ĐĂNG NHẬP'); $('#spinnerStep3').addClass('d-none');
+                    if(res.success) {
+                        Swal.fire('Thành công!', res.message, 'success').then(() => {
+                            switchMode('loginMode');
+                            $('input[name="username"]').val(currentEmail);
+                            $('input[name="password"]').focus();
+                        });
+                    } else { Swal.fire('Lỗi', res.message, 'error'); }
+                }
+            });
+        }
+    </script>
+}

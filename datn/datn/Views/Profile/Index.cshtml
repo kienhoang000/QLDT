@@ -1,0 +1,247 @@
+﻿@model datn.Models.ChangePasswordViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân - STU Portal";
+    var account = ViewBag.AccountInfo as datn.Models.Account;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .hero-dashboard {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(44, 83, 100, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-dashboard::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 198, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+    .glass-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255,255,255,0.6);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+    .glow-btn {
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        border: none;
+        color: white !important;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        transition: all 0.3s ease;
+        border-radius: 10px;
+    }
+
+        .glow-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+    .form-label-premium {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .form-control-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-weight: 500;
+        color: #1e293b;
+        transition: all 0.2s;
+        box-shadow: none !important;
+    }
+
+        .form-control-premium:focus {
+            background-color: #ffffff;
+            border-color: #00c6ff;
+            box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.15) !important;
+        }
+</style>
+
+<div class="container py-4 px-lg-5 mb-5">
+
+    <div class="hero-dashboard p-4 p-md-5 mb-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-10 p-3 rounded-circle me-3 shadow-sm border border-white border-opacity-25">
+                <i class="bi bi-person-badge-fill fs-1 text-info"></i>
+            </div>
+            <div class="position-relative z-1">
+                <h2 class="display-6 fw-black text-white mb-0 letter-spacing-1">HỒ SƠ CÁ NHÂN</h2>
+                <p class="text-white-50 fs-6 mb-0 mt-1">Quản lý thông tin tài khoản và thiết lập bảo mật hệ thống STU</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+
+        <div class="col-lg-4">
+            <div class="glass-card h-100 d-flex flex-column overflow-hidden border-top border-4 border-info p-4">
+                <div class="text-center mb-4 pt-2">
+                    <div class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex p-4 mb-3 shadow-sm border border-info border-opacity-25">
+                        <i class="bi bi-person-bounding-box" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h4 class="fw-black text-dark mb-1">@account?.FullName</h4>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-3 py-2 rounded-pill mt-2 fw-bold">Quản trị viên (Admin)</span>
+                    }
+                    else if (User.IsInRole("Teacher"))
+                    {
+
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill mt-2 fw-bold">Giảng viên (Teacher)</span>
+                    }
+                    else
+                    {
+
+                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill mt-2 fw-bold">Sinh viên (Student)</span>
+                    }
+                </div>
+
+                <div class="bg-light rounded-3 p-3 flex-grow-1 border">
+                    <div class="mb-3">
+                        <div class="text-muted small fw-bold text-uppercase mb-1"><i class="bi bi-person-vcard text-primary me-2"></i> Tên đăng nhập</div>
+                        <div class="fw-bold text-dark fs-6 ms-4">@account?.Username</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="text-muted small fw-bold text-uppercase mb-1"><i class="bi bi-envelope-at text-warning me-2"></i> Email liên hệ</div>
+                        <div class="fw-bold text-dark fs-6 ms-4 text-truncate" title="@account?.Email">@(string.IsNullOrEmpty(account?.Email) ? "Chưa cập nhật" : account.Email)</div>
+                    </div>
+                    <div>
+                        <div class="text-muted small fw-bold text-uppercase mb-1"><i class="bi bi-activity text-success me-2"></i> Trạng thái</div>
+                        <div class="fw-bold text-success fs-6 ms-4"><i class="bi bi-patch-check-fill me-1"></i> Đang hoạt động</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="glass-card h-100 d-flex flex-column overflow-hidden border-top border-4 border-warning p-4 p-md-5">
+                <h4 class="fw-black text-dark mb-4 border-bottom border-light pb-3"><i class="bi bi-shield-lock-fill text-warning me-2"></i>THIẾT LẬP BẢO MẬT</h4>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success bg-success bg-opacity-10 border-success border-opacity-25 rounded-3 shadow-sm mb-4 p-3 text-success fw-bold d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+                        <div>
+                            <div class="fs-6">Cập nhật thành công!</div>
+                            <div class="small fw-medium text-success text-opacity-75">@TempData["SuccessMessage"]</div>
+                        </div>
+                    </div>
+                }
+
+                <form asp-action="ChangePassword" method="post" class="d-flex flex-column flex-grow-1">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-4">
+                        <label asp-for="CurrentPassword" class="form-label-premium">Mật khẩu hiện tại <span class="text-danger">*</span></label>
+                        <div class="position-relative">
+                            <i class="bi bi-key position-absolute text-muted fs-5" style="top: 50%; left: 16px; transform: translateY(-50%); z-index: 10;"></i>
+                            <input asp-for="CurrentPassword" type="password" class="form-control form-control-premium ps-5" placeholder="Nhập mật khẩu bạn đang sử dụng..." required />
+                        </div>
+                        <!-- Checkbox Hiện mật khẩu 1 -->
+                        <div class="form-check mt-2 mb-0">
+                            <input class="form-check-input shadow-none toggle-password" type="checkbox" id="toggleCurrent" data-target="CurrentPassword" style="cursor: pointer;">
+                            <label class="form-check-label small fw-bold text-secondary" for="toggleCurrent" style="user-select: none; cursor: pointer;">
+                                Hiện mật khẩu
+                            </label>
+                        </div>
+                        <span asp-validation-for="CurrentPassword" class="text-danger small mt-1 d-block fw-bold"></span>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="NewPassword" class="form-label-premium text-primary">Mật khẩu mới <span class="text-danger">*</span></label>
+                            <div class="position-relative">
+                                <i class="bi bi-lock position-absolute text-primary fs-5" style="top: 50%; left: 16px; transform: translateY(-50%); z-index: 10;"></i>
+                                <input asp-for="NewPassword" type="password" class="form-control form-control-premium ps-5" placeholder="Tối thiểu 6 ký tự..." required />
+                            </div>
+                            <!-- Checkbox Hiện mật khẩu 2 -->
+                            <div class="form-check mt-2 mb-0">
+                                <input class="form-check-input shadow-none toggle-password" type="checkbox" id="toggleNew" data-target="NewPassword" style="cursor: pointer;">
+                                <label class="form-check-label small fw-bold text-secondary" for="toggleNew" style="user-select: none; cursor: pointer;">
+                                    Hiện mật khẩu
+                                </label>
+                            </div>
+                            <span asp-validation-for="NewPassword" class="text-danger small mt-1 d-block fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label-premium text-primary">Xác nhận mật khẩu mới <span class="text-danger">*</span></label>
+                            <div class="position-relative">
+                                <i class="bi bi-shield-check position-absolute text-primary fs-5" style="top: 50%; left: 16px; transform: translateY(-50%); z-index: 10;"></i>
+                                <input asp-for="ConfirmPassword" type="password" class="form-control form-control-premium ps-5" placeholder="Nhập lại mật khẩu mới..." required />
+                            </div>
+                            <!-- Checkbox Hiện mật khẩu 3 -->
+                            <div class="form-check mt-2 mb-0">
+                                <input class="form-check-input shadow-none toggle-password" type="checkbox" id="toggleConfirm" data-target="ConfirmPassword" style="cursor: pointer;">
+                                <label class="form-check-label small fw-bold text-secondary" for="toggleConfirm" style="user-select: none; cursor: pointer;">
+                                    Hiện mật khẩu
+                                </label>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small mt-1 d-block fw-bold"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-4">
+                        <button type="submit" class="btn glow-btn w-100 fw-bold py-3 fs-6">
+                            <i class="bi bi-cloud-arrow-up-fill me-2 fs-5 align-middle"></i> LƯU THAY ĐỔI MẬT KHẨU
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            //logic CHECKBOX ẨN/HIỆN MẬT KHẨU
+            $('.toggle-password').change(function() {
+                // Đọc thuộc tính data-target để biết đang click vào Checkbox của Input nào
+                var targetId = $(this).attr('data-target');
+                var passInput = $('#' + targetId);
+
+                // Đổi type text <-> password tương ứng
+                if ($(this).is(':checked')) {
+                    passInput.attr('type', 'text');
+                } else {
+                    passInput.attr('type', 'password');
+                }
+            });
+        });
+    </script>
+}

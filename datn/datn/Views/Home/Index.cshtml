@@ -1,0 +1,302 @@
+﻿@model IEnumerable<datn.Models.Exam>
+
+@{
+    ViewData["Title"] = "Trang chủ - STU Portal";
+    var takenList = ViewBag.TakenExamIds as List<int> ?? new List<int>();
+    var now = DateTime.Now;
+
+    // THUẬT TOÁN 1: LỌC TÁCH BÀI THI ĐÃ LÀM VÀ CHƯA LÀM
+    var completedExams = Model.Where(e => takenList.Contains(e.ExamId)).ToList();
+    var pendingExams = Model.Where(e => !takenList.Contains(e.ExamId)).ToList();
+
+    // THUẬT TOÁN 2: SẮP XẾP BÀI THI CHƯA LÀM
+    // Ưu tiên 0: Đang mở (Được thi) -> Lên đầu
+    // Ưu tiên 1: Sắp diễn ra (Chưa đến giờ)
+    // Ưu tiên 2: Đã khóa (Quá hạn) -> Xuống cuối
+    var sortedExams = pendingExams.OrderBy(e =>
+    {
+        bool hasStart = e.StartTime.HasValue;
+        bool hasEnd = e.EndTime.HasValue;
+
+        if ((!hasStart || e.StartTime <= now) && (!hasEnd || e.EndTime >= now)) return 0; // Đang mở
+        if (hasStart && e.StartTime > now) return 1; // Sắp diễn ra
+        return 2; // Đã quá hạn
+    }).ToList();
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .hero-dashboard {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(44, 83, 100, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-dashboard::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 198, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+    .glass-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255,255,255,0.6);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border-color: #00c6ff;
+        }
+
+    /* Nút Dạ quang xanh */
+    .glow-btn {
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        border: none;
+        color: white !important;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        transition: all 0.3s ease;
+        border-radius: 10px;
+    }
+
+        .glow-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+    .history-card {
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        border: 1px solid #bbf7d0;
+        border-radius: 16px;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: block;
+    }
+
+        .history-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.15);
+        }
+</style>
+
+<div class="container py-4 px-lg-5">
+
+    <div class="hero-dashboard p-4 p-md-5 mb-5">
+        <div class="d-flex align-items-center mb-3">
+            <div class="bg-white bg-opacity-10 p-3 rounded-circle me-3 shadow-sm border border-white border-opacity-25">
+                <i class="bi bi-mortarboard-fill fs-1 text-info"></i>
+            </div>
+            <div>
+                <h2 class="display-6 fw-black text-white mb-0 letter-spacing-1">EXAM SYSTEM</h2>
+                <p class="text-white-50 fs-6 mb-0 mt-1">Hệ thống đánh giá năng lực trực tuyến sinh viên STU</p>
+            </div>
+        </div>
+
+        <hr class="border-light opacity-25 my-4">
+
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="text-white fw-medium"><i class="bi bi-broadcast me-2"></i>Trạng thái kết nối:</span>
+            <span id="networkStatusBadge" class="badge px-3 py-2 rounded-pill shadow-sm fs-6" style="transition: all 0.3s ease;">
+                <i class="spinner-border spinner-border-sm me-1" role="status"></i> Đang dò sóng...
+            </span>
+            <div class="text-info small ms-md-auto fst-italic">
+                <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Vui lòng ổn định mạng trước khi làm bài
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center mb-4">
+        <h4 class="fw-bold text-dark mb-0"><i class="bi bi-collection-play-fill text-primary me-2"></i>CÁC BÀI THI CẦN HOÀN THÀNH</h4>
+        <span class="badge bg-primary rounded-pill ms-3 shadow-sm">@sortedExams.Count bài</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @if (!sortedExams.Any())
+        {
+            <div class="col-12">
+                <div class="glass-card text-center py-5">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                        <i class="bi bi-check2-all display-4"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Tuyệt vời! Bạn đã hoàn thành mọi mục tiêu.</h4>
+                    <p class="text-muted mb-0">Hiện tại không có bài thi nào đang chờ bạn xử lý.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            foreach (var exam in sortedExams)
+            {
+                // Xác định trạng thái của từng bài
+                bool isOpen = (!exam.StartTime.HasValue || exam.StartTime <= now) && (!exam.EndTime.HasValue || exam.EndTime >= now);
+                bool isUpcoming = exam.StartTime.HasValue && exam.StartTime > now;
+                bool isClosed = exam.EndTime.HasValue && exam.EndTime < now;
+
+                string borderClass = isOpen ? "border-primary" : (isUpcoming ? "border-warning" : "border-secondary");
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card h-100 d-flex flex-column overflow-hidden border-top border-4 @borderClass">
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+
+                            <div class="mb-3 d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border px-2 py-1 mb-2">
+                                        <i class="bi bi-journal-bookmark-fill me-1"></i> @exam.Subject?.SubjectName
+                                    </span>
+                                    <h5 class="card-title fw-black text-dark lh-base">@exam.ExamName</h5>
+                                </div>
+                                @if (isOpen)
+                                {
+                                    <span class="badge bg-danger pulse-animation rounded-pill px-2 py-1"><i class="bi bi-circle-fill small me-1"></i>Mở</span>
+                                }
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 mb-4 flex-grow-1 border">
+                                <div class="text-dark fw-bold small mb-2">
+                                    <i class="bi bi-stopwatch text-danger fs-5 align-middle me-2"></i> Thời lượng: <span class="text-danger fs-6">@exam.Duration phút</span>
+                                </div>
+
+                                @if (exam.StartTime.HasValue && exam.EndTime.HasValue)
+                                {
+                                    <div class="text-muted small mb-2 d-flex align-items-center">
+                                        <i class="bi bi-calendar-check-fill text-success me-2"></i>
+                                        <div>Bắt đầu:<br><strong class="text-dark">@exam.StartTime.Value.ToString("HH:mm - dd/MM/yyyy")</strong></div>
+                                    </div>
+                                    <div class="text-muted small d-flex align-items-center">
+                                        <i class="bi bi-calendar-x-fill text-secondary me-2"></i>
+                                        <div>Đóng ca:<br><strong class="text-dark">@exam.EndTime.Value.ToString("HH:mm - dd/MM/yyyy")</strong></div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-muted small">
+                                        <i class="bi bi-info-circle-fill text-warning me-2"></i> Trạng thái đề:
+                                        @if (exam.IsPublished)
+                                        {
+                                            <span class="text-success fw-bold">Đang mở làm bài</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="text-warning fw-bold">Đang khóa (Chỉ Admin thấy)</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="mt-auto">
+                                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                                {
+                                    <a asp-controller="Exams" asp-action="Details" asp-route-id="@exam.ExamId" class="btn btn-outline-dark w-100 fw-bold rounded-3 py-2 shadow-sm">
+                                        <i class="bi bi-eye-fill me-1"></i> Xem Cấu Trúc Đề
+                                    </a>
+                                }
+                                else
+                                {
+                                    if (isUpcoming)
+                                    {
+                                        <button class="btn bg-warning bg-opacity-10 text-dark border border-warning w-100 fw-bold rounded-3 py-2 shadow-sm" style="pointer-events: none;">
+                                            <i class="bi bi-lock-fill text-warning me-1"></i> CHƯA ĐẾN GIỜ THI
+                                        </button>
+                                        <div class="text-center text-warning small mt-2 fw-semibold">
+                                            Mở lúc: @exam.StartTime.Value.ToString("HH:mm")
+                                        </div>
+                                    }
+                                    else if (isClosed)
+                                    {
+                                        <button class="btn btn-secondary text-white w-100 fw-bold rounded-3 py-2 shadow-sm" style="pointer-events: none; opacity: 0.85;">
+                                            <i class="bi bi-calendar-x-fill me-1"></i> CA THI ĐÃ ĐÓNG
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="TakeExam" asp-action="Index" asp-route-id="@exam.ExamId" class="btn glow-btn w-100 fw-bold py-2 fs-6">
+                                            <i class="bi bi-play-circle-fill me-1"></i> VÀO THI NGAY
+                                        </a>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    @if (completedExams.Any())
+    {
+        <a asp-controller="StudentResults" asp-action="Index" class="history-card p-4">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-award-fill fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold text-success mb-0">Bạn đã hoàn thành @completedExams.Count bài thi</h5>
+                        <p class="text-success text-opacity-75 mb-0 small fw-medium">Các bài thi này đã được ẩn đi. Nhấn vào đây để xem Lịch sử & Điểm số.</p>
+                    </div>
+                </div>
+                <i class="bi bi-chevron-right text-success fs-3"></i>
+            </div>
+        </a>
+    }
+
+</div>
+
+@section Scripts {
+    <script>
+        // Thuật toán dò mạng thời gian thực
+        function checkNetworkStatus() {
+            var badge = document.getElementById('networkStatusBadge');
+            if (!badge) return; // Chốt chặn an toàn
+
+            if (navigator.onLine) {
+                badge.className = 'badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 px-3 py-2 rounded-pill shadow-sm fs-6';
+                badge.innerHTML = '<i class="bi bi-shield-check-fill me-1"></i> Đường truyền an toàn';
+            } else {
+                badge.className = 'badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 px-3 py-2 rounded-pill shadow-sm fs-6';
+                badge.innerHTML = '<i class="bi bi-wifi-off me-1"></i> Rớt mạng! Hãy kiểm tra lại';
+            }
+        }
+        checkNetworkStatus();
+        // Vẫn giữ lại lắng nghe sự kiện để nếu đang làm bài mà rớt mạng thì nó báo ngay
+        window.addEventListener('online', checkNetworkStatus);
+        window.addEventListener('offline', checkNetworkStatus);
+    </script>
+    <style>
+        /* Hiệu ứng chớp nháy nhỏ cho icon Mở bài thi */
+        @@keyframes pulse-red {
+            0% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 6px rgba(220, 53, 69, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse-red 2s infinite;
+        }
+    </style>
+}

@@ -1,0 +1,375 @@
+﻿@model datn.Models.PastExam
+@{
+    ViewData["Title"] = "Thi thử: " + Model.Title;
+    var questions = ViewBag.Questions as List<datn.Models.Question>;
+
+    int mcqCount = questions?.Count(q => q.QuestionType == "Trắc nghiệm") ?? 0;
+    int essayCount = questions?.Count(q => q.QuestionType == "Tự luận") ?? 0;
+}
+
+<style>
+    .matrix-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .matrix-btn:hover {
+            transform: scale(1.1);
+        }
+
+    .bg-purple-subtle {
+        background-color: #f1e6ff !important;
+    }
+
+    .text-purple {
+        color: #6f42c1 !important;
+    }
+
+    .border-purple {
+        border-color: #d6bdf2 !important;
+    }
+
+    .exam-header-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+    }
+
+    .matrix-sticky {
+        position: sticky;
+        top: 110px;
+        z-index: 1010;
+    }
+</style>
+
+<div class="exam-header-sticky bg-white py-3 shadow-sm border-bottom border-3 border-danger" id="topHeader">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>
+            <h4 class="fw-bold text-dark mb-1"><i class="bi bi-file-earmark-text text-primary me-2"></i>@Model.Title</h4>
+            <span class="badge bg-secondary me-1">@Model.Subject?.SubjectName</span>
+            <span class="badge bg-info me-1"><i class="bi bi-ui-checks"></i> Trắc nghiệm: @mcqCount câu</span>
+            @if (essayCount > 0)
+            {
+                <span class="badge bg-purple-subtle text-dark border"><i class="bi bi-pen"></i> Tự luận: @essayCount câu</span>
+            }
+        </div>
+        <div class="d-flex align-items-center mt-3 mt-md-0">
+            <div class="text-danger fw-bold fs-3 me-4 d-flex align-items-center bg-danger bg-opacity-10 px-3 py-1 rounded-pill border border-danger border-opacity-25 shadow-sm">
+                <i class="bi bi-alarm-fill me-2"></i> <span id="timerDisplay">--:--</span>
+            </div>
+            <button id="btnSubmitExam" class="btn btn-primary fw-bold px-4 py-2 rounded-pill shadow">
+                <i class="bi bi-send-check-fill me-2"></i>NỘP BÀI
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    @if (questions == null || !questions.Any())
+    {
+        <div class="alert alert-warning text-center p-5 rounded-4 shadow-sm">
+            <i class="bi bi-exclamation-triangle display-1 text-warning mb-3"></i>
+            <h4>Đề thi này chưa có dữ liệu câu hỏi!</h4>
+            <a asp-action="PastExams" class="btn btn-outline-secondary mt-3">Quay lại</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                @{
+                    int stt = 1;
+                }
+                @foreach (var q in questions)
+                {
+                    <div class="card shadow-sm mb-4 border-0 rounded-4 question-card" id="q_@q.QuestionId" data-type="@q.QuestionType">
+                        <div class="card-header bg-white border-bottom py-4 rounded-top-4 d-flex justify-content-between align-items-start gap-3">
+                            <div class="d-flex align-items-start">
+                                <h5 class="text-primary fw-bold me-2 mb-0" style="white-space: nowrap;">Câu @stt:</h5>
+                                <div class="text-dark fs-6 fw-medium" style="line-height: 1.7; white-space: pre-wrap; margin-top: 1px;">@q.Content</div>
+                            </div>
+                            <div class="text-end flex-shrink-0" style="min-width: 80px;">
+                                @if (q.QuestionType == "Tự luận")
+                                {
+                                    <span class="badge bg-purple-subtle text-dark border mb-1 d-block">Tự luận</span>
+                                }
+                                <span class="badge bg-dark d-block">@q.Level</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4">
+                            @if (q.QuestionType == "Trắc nghiệm")
+                            {
+                                <div class="row g-3">
+                                    @if (q.QuestionOptions != null)
+                                    {
+                                        foreach (var opt in q.QuestionOptions)
+                                        {
+                                            <div class="col-12">
+                                                <label class="form-check-label border rounded-3 p-3 w-100 option-label d-flex align-items-start" style="cursor: pointer; transition: all 0.2s;">
+                                                    <input class="form-check-input me-3 mt-1 option-radio flex-shrink-0" type="radio" name="ans_@q.QuestionId" data-is-correct="@opt.IsCorrect.ToString().ToLower()">
+                                                    <span class="fw-medium" style="line-height: 1.5; padding-top: 1px;">@opt.OptionText</span>
+                                                </label>
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert border-0 mb-0 d-flex align-items-start rounded-3 bg-light text-secondary">
+                                    <i class="bi bi-info-circle-fill fs-5 me-3 mt-1"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Phần Tự luận (Tham khảo)</h6>
+                                        <p class="mb-0 small">Hệ thống sẽ bỏ qua câu này và chỉ chấm điểm tự động đối với các câu Trắc nghiệm.</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        @if (q.QuestionType == "Trắc nghiệm")
+                        {
+                            <div class="card-footer bg-white border-top-0 text-end rounded-bottom-4 pb-3">
+                                <div class="form-check form-switch d-inline-block text-start" style="cursor: pointer;">
+                                    <input class="form-check-input flag-review shadow-none" type="checkbox" role="switch" id="flag_@q.QuestionId" data-id="@q.QuestionId" style="cursor: pointer;">
+                                    <label class="form-check-label text-warning fw-bold small mt-1" for="flag_@q.QuestionId" style="cursor: pointer;">
+                                        <i class="bi bi-flag-fill me-1"></i>Đánh dấu phân vân
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    stt++;
+                }
+
+                <div id="resultArea" class="text-center mt-5 mb-5 card shadow-sm border-0 rounded-4 p-5 bg-light" style="display: none;">
+                    <i class="bi bi-trophy-fill display-1 text-warning mb-3"></i>
+                    <h2 class="fw-bold text-success mb-2" id="finalScore"></h2>
+                    <p class="text-muted fw-bold mb-4">Điểm số được hệ thống tự động quy đổi trên thang điểm 10.</p>
+                    <p class="text-muted mb-4">Hãy xem lại các câu trả lời bên trên. Đáp án đúng được tô <b class="text-success">màu Xanh</b>, đáp án bạn chọn sai bị tô <b class="text-danger">màu Đỏ</b>.</p>
+                    <a asp-action="PastExams" class="btn btn-outline-primary btn-lg fw-bold rounded-pill px-5 shadow-sm">
+                        <i class="bi bi-arrow-left me-2"></i>Về thư viện đề
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4 matrix-sticky border-top border-4 border-primary">
+                    <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>Ma trận câu hỏi</h5>
+                        <p class="text-muted small mt-1 mb-0">Theo dõi tiến độ làm bài của bạn</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            @{
+                                int mIndex = 1;
+                            }
+                            @foreach (var q in questions)
+                            {
+                                if (q.QuestionType == "Trắc nghiệm")
+                                {
+                                    <button type="button" class="btn btn-outline-secondary matrix-btn" data-target="q_@q.QuestionId" id="btn_matrix_@q.QuestionId">@mIndex</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn border-purple text-purple bg-purple-subtle matrix-btn" data-target="q_@q.QuestionId" title="Câu hỏi tự luận">@mIndex</button>
+                                }
+                                mIndex++;
+                            }
+                        </div>
+                        <hr class="text-muted opacity-25">
+                        <div class="small fw-medium text-secondary">
+                            <div class="row g-2">
+                                <div class="col-6 d-flex align-items-center"><span class="badge bg-success rounded-pill me-2 shadow-sm" style="width: 16px; height: 16px;">&nbsp;</span> Đã làm</div>
+                                <div class="col-6 d-flex align-items-center"><span class="badge bg-warning rounded-pill me-2 shadow-sm" style="width: 16px; height: 16px;">&nbsp;</span> Phân vân</div>
+                                <div class="col-6 d-flex align-items-center"><span class="badge border border-secondary rounded-pill me-2 bg-white" style="width: 16px; height: 16px;">&nbsp;</span> Chưa làm</div>
+                                @if (essayCount > 0)
+                                {
+                                    <div class="col-6 d-flex align-items-center"><span class="badge bg-purple-subtle border border-purple rounded-pill me-2" style="width: 16px; height: 16px;">&nbsp;</span> Tự luận</div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+
+           // 1. CHỨC NĂNG CLICK MA TRẬN CUỘN TỚI CÂU HỎI & HIGHLIGHT
+            $('.matrix-btn').click(function () {
+                let targetId = $(this).attr('data-target');
+                let targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    //Tự tìm thanh cuộn và đưa thẻ vào giữa màn hình
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    // Lấy đối tượng jQuery để làm hiệu ứng màu sắc
+                    let $targetCard = $(targetElement);
+
+                    // Tạo hiệu ứng Highlight (Phát sáng viền)
+                    $targetCard.removeClass('border-0')
+                               .addClass('border border-3 border-warning shadow-lg')
+                               .css('transition', 'all 0.4s ease');
+
+                    // Tắt hiệu ứng sau 1.5 giây
+                    setTimeout(function () {
+                        $targetCard.removeClass('border border-3 border-warning shadow-lg')
+                                   .addClass('border-0');
+                    }, 1500);
+                }
+            });
+            // 2. HÀM CẬP NHẬT MÀU SẮC MA TRẬN
+            function updateMatrixState(qId) {
+                let $btn = $('#btn_matrix_' + qId);
+                let isFlagged = $('#flag_' + qId).is(':checked');
+                let isAnswered = $('input[name="ans_' + qId + '"]:checked').length > 0;
+
+                $btn.removeClass('btn-outline-secondary btn-success btn-warning text-white');
+
+                if (isFlagged) {
+                    $btn.addClass('btn-warning text-white');
+                } else if (isAnswered) {
+                    $btn.addClass('btn-success text-white');
+                } else {
+                    $btn.addClass('btn-outline-secondary');
+                }
+            }
+
+            // 3. TẠO HIỆU ỨNG CHỌN ĐÁP ÁN & CẬP NHẬT MA TRẬN
+            $('.option-radio').change(function () {
+                var $card = $(this).closest('.question-card');
+                var qId = $card.attr('id').replace('q_', '');
+
+                $card.find('.option-label').removeClass('border-primary bg-primary bg-opacity-10 shadow-sm');
+                $(this).closest('.option-label').addClass('border-primary bg-primary bg-opacity-10 shadow-sm');
+
+                updateMatrixState(qId);
+            });
+
+            $('.flag-review').change(function () {
+                var qId = $(this).attr('data-id');
+                updateMatrixState(qId);
+            });
+
+            // 4. LOGIC ĐỒNG HỒ ĐẾM NGƯỢC
+            let durationSeconds = @(Model.DurationInMinutes * 60);
+            let timerInterval;
+
+            function updateTimerDisplay() {
+                let m = Math.floor(durationSeconds / 60);
+                let s = durationSeconds % 60;
+                $('#timerDisplay').text((m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s));
+            }
+
+            updateTimerDisplay();
+
+            timerInterval = setInterval(function () {
+                durationSeconds--;
+                updateTimerDisplay();
+
+                if(durationSeconds < 60) {
+                    $('#timerDisplay').parent().removeClass('bg-opacity-10 border-opacity-25').addClass('bg-danger text-white border-danger');
+                }
+
+                if (durationSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    Swal.fire('Hết giờ!', 'Thời gian làm bài đã kết thúc. Hệ thống sẽ tự động nộp bài.', 'info').then(() => {
+                        gradeExam();
+                    });
+                }
+            }, 1000);
+
+            // 5. NÚT NỘP BÀI
+            $('#btnSubmitExam').click(function () {
+                let notDoneCount = $('.matrix-btn.btn-outline-secondary').length;
+                let flaggedCount = $('.matrix-btn.btn-warning').length;
+                let warningText = "Hãy chắc chắn bạn đã kiểm tra kỹ các đáp án!";
+
+                if (notDoneCount > 0 || flaggedCount > 0) {
+                    warningText = `Bạn còn <b>${notDoneCount} câu chưa làm</b> và <b>${flaggedCount} câu đang phân vân</b>. Vẫn muốn nộp bài?`;
+                }
+
+                Swal.fire({
+                    title: 'Bạn muốn nộp bài?',
+                    html: warningText,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0d6efd',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Đồng ý nộp',
+                    cancelButtonText: 'Tiếp tục làm'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        gradeExam();
+                    }
+                });
+            });
+
+            // 6. HÀM CHẤM ĐIỂM HỆ THỐNG
+            function gradeExam() {
+                clearInterval(timerInterval);
+                $('#btnSubmitExam').prop('disabled', true).html('<i class="bi bi-check2-all me-2"></i>ĐÃ NỘP');
+
+                $('.option-radio').prop('disabled', true);
+                $('.flag-review').prop('disabled', true);
+
+                let correctCount = 0;
+                let totalCount = @mcqCount;
+
+                $('.question-card[data-type="Trắc nghiệm"]').each(function () {
+                    let $card = $(this);
+                    let qId = $card.attr('id').replace('q_', '');
+                    let $btnMatrix = $('#btn_matrix_' + qId);
+                    let $selectedRadio = $card.find('.option-radio:checked');
+
+                    $card.find('.option-label').removeClass('border-primary bg-primary bg-opacity-10 shadow-sm border');
+
+                    $card.find('.option-radio').each(function () {
+                        if ($(this).attr('data-is-correct') === 'true') {
+                            $(this).closest('.option-label').addClass('bg-success text-white shadow');
+                        }
+                    });
+
+                    if ($selectedRadio.length > 0) {
+                        if ($selectedRadio.attr('data-is-correct') === 'true') {
+                            correctCount++;
+                            $btnMatrix.removeClass('btn-outline-secondary btn-warning bg-danger').addClass('btn-success text-white');
+                        } else {
+                            $selectedRadio.closest('.option-label').addClass('bg-danger text-white shadow');
+                            $btnMatrix.removeClass('btn-outline-secondary btn-success btn-warning').addClass('bg-danger text-white border-danger');
+                        }
+                    } else {
+                        $card.find('.card-header').append('<span class="badge bg-warning ms-2 mt-2"><i class="bi bi-exclamation-circle me-1"></i>Bỏ trống</span>');
+                        $btnMatrix.removeClass('btn-outline-secondary btn-success').addClass('btn-warning text-dark border-warning');
+                    }
+                });
+
+                let score10 = totalCount > 0 ? ((correctCount / totalCount) * 10).toFixed(2) : 0;
+
+                $('#finalScore').html(`Điểm số: ${score10} <span class="fs-4 text-muted">/10</span><br><span class="fs-5 text-dark fw-normal mt-2 d-block">Đúng ${correctCount}/${totalCount} câu Trắc nghiệm</span>`);
+                $('#resultArea').slideDown();
+
+                Swal.fire({
+                    title: 'ĐÃ NỘP BÀI THÀNH CÔNG',
+                    html: `Điểm quy đổi: <b class="text-primary fs-2">${score10}/10</b>`,
+                    icon: 'success'
+                }).then(() => {
+                    $('html, body').animate({ scrollTop: $('#resultArea').offset().top - 150 }, 800);
+                });
+            }
+        });
+    </script>
+}

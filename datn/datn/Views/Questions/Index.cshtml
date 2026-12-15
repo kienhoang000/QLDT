@@ -1,0 +1,690 @@
+﻿@model IEnumerable<datn.Models.Question>
+
+@{
+    ViewData["Title"] = "Ngân hàng câu hỏi - STU";
+
+    int totalQuestions = Model.Count();
+    int easyCount = Model.Count(q => q.Level == "Dễ" || q.Level.ToLower() == "easy");
+    int mediumCount = Model.Count(q => q.Level == "Trung bình" || q.Level.ToLower() == "medium");
+    int hardCount = Model.Count(q => q.Level == "Khó" || q.Level.ToLower() == "hard");
+
+    var subjectsList = ViewBag.Subjects as IEnumerable<datn.Models.Subject> ?? new List<datn.Models.Subject>();
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+
+<style>
+    /* ========================================================
+           PHONG CÁCH "PREMIUM SAAS" TỐI THƯỢNG
+           ======================================================== */
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Banner Đỉnh cao */
+    .premium-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 24px;
+        color: white;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+        position: relative;
+        overflow: hidden;
+        padding: 40px 48px;
+    }
+
+        .premium-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+    /* Thẻ Card Trôi Nổi */
+    .premium-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s ease;
+    }
+
+    /* Thẻ Thống kê Cân bằng */
+    .stat-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 24px 10px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 100%;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+    }
+
+    /* Nút bấm Gradient */
+    .btn-premium {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        border: none;
+        color: white !important;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px 24px;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+    .btn-premium-success {
+        background: linear-gradient(135deg, #10b981 0%, #16a34a 100%);
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+        .btn-premium-success:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+    /* Form Input & Select2 Bo tròn */
+    .form-control-premium, .form-select-premium {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s;
+        box-shadow: none !important;
+    }
+
+        .form-control-premium:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+        }
+
+    .select2-container--bootstrap-5 .select2-selection {
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+        background-color: #f8fafc !important;
+        border-radius: 12px !important;
+        height: 48px !important;
+        padding: 4px 12px;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .select2-container--bootstrap-5 .select2-selection__rendered {
+        color: #0f172a !important;
+        line-height: 38px !important;
+    }
+
+    .select2-container--bootstrap-5.select2-container--focus .select2-selection {
+        background-color: #ffffff !important;
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+    }
+
+    /* Bảng (Table) Hiện Đại */
+    .premium-table th {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        border-bottom: 2px solid #f1f5f9;
+        padding: 20px;
+        background: #ffffff;
+    }
+
+    .premium-table td {
+        padding: 20px;
+        vertical-align: middle;
+        color: #334155;
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    .premium-table tr:hover td {
+        background-color: #f8fafc;
+    }
+</style>
+
+<div class="container-fluid px-4 py-4">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-4 fw-bold p-4 mb-4" style="background-color: #f0fdf4; color: #166534;" role="alert">
+            <i class="bi bi-check-circle-fill me-2 fs-5 align-middle text-success"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="premium-banner mb-5 d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-10 p-3 rounded-circle me-4 shadow-sm border border-white border-opacity-10 d-flex justify-content-center align-items-center" style="width: 70px; height: 70px;">
+                <i class="bi bi-database-fill fs-2 text-warning"></i>
+            </div>
+            <div>
+                <h1 class="fw-black text-white mb-1" style="letter-spacing: -1px;">NGÂN HÀNG CÂU HỎI</h1>
+                <p class="text-white-50 fs-6 mb-0 fw-medium">Hệ thống lưu trữ, phân loại và thiết lập ma trận đề thi STU</p>
+            </div>
+        </div>
+        <div class="d-flex flex-column flex-sm-row gap-3 position-relative" style="z-index: 10;">
+            <button type="button" class="btn btn-premium btn-premium-success" data-bs-toggle="modal" data-bs-target="#importWordModal">
+                <i class="bi bi-file-earmark-word-fill me-2"></i>Nhập Từ File Word
+            </button>
+            <a asp-action="Create" class="btn btn-premium">
+                <i class="bi bi-plus-circle-fill me-2"></i>Soạn Câu Hỏi Mới
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5 align-items-stretch justify-content-center">
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-database-fill"></i></div>
+                <h3 class="fw-black text-dark mb-2 lh-1">@totalQuestions</h3>
+                <span class="text-muted fw-bold text-uppercase text-nowrap" style="font-size: 0.7rem; letter-spacing: 0.5px;">Tổng câu hỏi</span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-emoji-smile-fill"></i></div>
+                <h3 class="fw-black text-dark mb-2 lh-1">@easyCount</h3>
+                <span class="text-muted fw-bold text-uppercase text-nowrap" style="font-size: 0.7rem; letter-spacing: 0.5px;">Mức độ: Dễ</span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-emoji-expressionless-fill"></i></div>
+                <h3 class="fw-black text-dark mb-2 lh-1">@mediumCount</h3>
+                <span class="text-muted fw-bold text-uppercase text-nowrap" style="font-size: 0.7rem; letter-spacing: 0.5px;">Mức độ: Trung Bình</span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-emoji-frown-fill"></i></div>
+                <h3 class="fw-black text-dark mb-2 lh-1">@hardCount</h3>
+                <span class="text-muted fw-bold text-uppercase text-nowrap" style="font-size: 0.7rem; letter-spacing: 0.5px;">Mức độ: Khó</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="premium-card p-4 mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-3">
+                <div class="position-relative">
+                    <i class="bi bi-search position-absolute text-muted" style="top: 50%; left: 16px; transform: translateY(-50%); z-index: 10;"></i>
+                    <input type="text" class="form-control form-control-premium ps-5" placeholder="Tìm nội dung câu hỏi..." id="filterSearch" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select select2-search" id="filterSubject">
+                    <option value="">Tất cả môn học</option>
+                    @foreach (var sub in subjectsList)
+                    {
+                        <option value="@sub.SubjectId">@sub.SubjectName</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select select2-search" id="filterChapter">
+                    <option value="">Tất cả chương</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select form-control-premium fw-bold text-dark" id="filterLevel" style="height: 48px;">
+                    <option value="">Tất cả độ khó</option>
+                    <option value="Dễ">Dễ</option>
+                    <option value="Trung bình">Trung bình</option>
+                    <option value="Khó">Khó</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select form-control-premium fw-bold text-dark" id="filterType" style="height: 48px;">
+                    <option value="">Tất cả hình thức</option>
+                    <option value="Trắc nghiệm">Trắc nghiệm</option>
+                    <option value="Tự luận">Tự luận</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-light w-100 fw-bold border text-secondary shadow-sm" id="btnResetFilters" title="Đặt lại" style="height: 48px; border-radius: 12px;">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="premium-card overflow-hidden mb-5">
+        <div class="table-responsive">
+            <table class="table premium-table mb-0 align-middle" id="questionsTable">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 80px;">STT</th>
+                        <th>Nội dung câu hỏi</th>
+                        <th style="width: 200px;">Thuộc Môn học</th>
+                        <th style="width: 250px;">Chương / Bài học</th>
+                        <th class="text-center" style="width: 120px;">Độ khó</th>
+                        <th class="text-center" style="width: 130px;">Hình thức</th>
+                        <th class="text-center" style="width: 140px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr id="noDataRow">
+                            <td colspan="7" class="text-center py-5">
+                                <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 100px; height: 100px;">
+                                        <i class="bi bi-inbox fs-1 text-primary opacity-50"></i>
+                                    </div>
+                                    <h4 class="fw-bold text-dark">Ngân hàng câu hỏi trống</h4>
+                                    <p class="text-muted fw-medium fs-6 mb-4">Hiện tại hệ thống chưa có dữ liệu câu hỏi. Hãy bắt đầu tạo mới hoặc Import từ Word.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr id="noResultsRow" style="display: none;">
+                            <td colspan="7" class="text-center py-5">
+                                <div class="d-flex flex-column align-items-center justify-content-center h-100 py-5">
+                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="bi bi-search fs-1 text-muted opacity-50"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark">Không tìm thấy câu hỏi</h5>
+                                    <p class="text-muted">Không có câu hỏi nào khớp với từ khóa hoặc bộ lọc của bạn.</p>
+                                </div>
+                            </td>
+                        </tr>
+
+                        int stt = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr class="question-row" data-subject="@item.SubjectId" data-chapter="@item.ChapterId" data-level="@item.Level" data-type="@item.QuestionType">
+                                <td class="text-center stt-cell">
+                                    <span class="text-muted fw-bold">@(stt++)</span>
+                                </td>
+                                <td class="question-content">
+                                    <div class="text-dark fw-bold mb-1 text-wrap lh-base" style="max-width: 500px; font-size: 1rem;">
+                                        @item.Content
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2 text-muted small fw-medium">
+                                        <i class="bi bi-person-circle me-1"></i> Báo cáo bởi: @(item.Creator?.FullName ?? "Hệ thống")
+                                        <span class="mx-2 opacity-50">|</span>
+                                        <i class="bi bi-calendar-event me-1"></i> @item.CreatedAt.ToString("dd/MM/yyyy")
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="d-inline-flex align-items-center bg-primary bg-opacity-10 text-primary px-3 py-1.5 rounded-pill fw-bold" style="max-width: 180px;">
+                                        <i class="bi bi-journal-text me-2"></i> <span class="text-truncate">@item.Subject?.SubjectName</span>
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (item.Chapter != null)
+                                    {
+                                        <div class="fw-bold text-dark mb-1 d-flex align-items-center">
+                                            <i class="bi bi-bookmark-star-fill text-warning me-2"></i> @item.Chapter.ChapterName
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small fst-italic"><i class="bi bi-dash"></i> Chưa phân chương</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.Level == "Dễ" || item.Level.ToLower() == "easy")
+                                    {
+                                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-2 fw-bold w-100 border border-success border-opacity-25">Dễ</span>
+                                    }
+                                    else if (item.Level == "Trung bình" || item.Level.ToLower() == "medium")
+                                    {
+                                        <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2 rounded-2 fw-bold w-100 border border-warning border-opacity-25">Trung bình</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-2 fw-bold w-100 border border-danger border-opacity-25">Khó</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.QuestionType == "Trắc nghiệm")
+                                    {
+                                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill fw-bold"><i class="bi bi-ui-checks"></i> Trắc nghiệm</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 px-3 py-2 rounded-pill fw-bold"><i class="bi bi-file-text"></i> Tự luận</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-controller="QuestionOptions" asp-action="Index" asp-route-questionId="@item.QuestionId" class="btn btn-sm bg-primary bg-opacity-10 text-primary fw-bold rounded-3 px-2 border-0 shadow-none" title="Quản lý đáp án"><i class="bi bi-list-check fs-6"></i></a>
+                                        <a asp-action="Edit" asp-route-id="@item.QuestionId" class="btn btn-sm bg-warning bg-opacity-10 text-warning fw-bold rounded-3 px-2 border-0 shadow-none" title="Chỉnh sửa">
+                                            <i class="bi bi-pencil-square fs-6"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.QuestionId" method="post" style="display:inline;" class="ajax-delete-form m-0">
+                                            @Html.AntiForgeryToken()
+                                            <button type="button" class="btn btn-sm bg-danger bg-opacity-10 text-danger fw-bold rounded-3 px-2 border-0 shadow-none btn-delete-ajax" title="Xóa">
+                                                <i class="bi bi-trash3-fill fs-6"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-4 border-top border-light d-flex justify-content-center bg-white" id="paginationWrapper" style="display: none;">
+            <ul class="pagination pagination-sm mb-0" id="paginationControls"></ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="importWordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+            <div class="modal-header bg-white border-0 pt-4 px-5">
+                <h4 class="modal-title fw-bold text-dark"><i class="bi bi-cloud-arrow-up-fill text-primary me-2"></i>Nhập Câu Hỏi Từ Word</h4>
+                <button type="button" class="btn-close bg-light rounded-circle p-2" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="ImportFromWord" method="post" enctype="multipart/form-data">
+                <div class="modal-body p-5 pt-3 text-start">
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Chọn Môn Học <span class="text-danger">*</span></label>
+                        <select name="subjectId" class="form-select select2-modal" required>
+                            <option value="">Vui lòng chọn môn học</option>
+                            @foreach (var sub in subjectsList)
+                            {
+                                <option value="@sub.SubjectId">@sub.SubjectName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Tải file Word (.docx) lên <span class="text-danger">*</span></label>
+                        <input type="file" name="uploadFile" class="form-control form-control-premium" accept=".docx" required />
+                        <div class="alert alert-info bg-opacity-10 border-info border-opacity-25 shadow-sm small fw-medium rounded-4 p-4 mt-4 mb-0 text-info">
+                            <i class="bi bi-info-circle-fill me-2"></i> Hệ thống sẽ tự động phân loại Trắc nghiệm/Tự luận, nhận diện đáp án đúng và <b>loại bỏ các câu hỏi trùng lặp</b> đã có trong kho.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 px-5 py-4">
+                    <button type="button" class="btn btn-white border fw-bold rounded-3 px-4" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-premium px-4"><i class="bi bi-rocket-takeoff-fill me-2"></i>Tiến hành Import</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // CẤU HÌNH SELECT2 LỌC TIẾNG VIỆT
+            function matchVietnamese(params, data) {
+                if ($.trim(params.term) === '') return data;
+                if (typeof data.text === 'undefined') return null;
+
+                let term = window.vnNormalize ? window.vnNormalize(params.term) : params.term.toLowerCase();
+                let text = window.vnNormalize ? window.vnNormalize(data.text) : data.text.toLowerCase();
+
+                if (text.indexOf(term) > -1) return data;
+                return null;
+            }
+
+            $('.select2-search').select2({
+                theme: 'bootstrap-5', width: '100%', matcher: matchVietnamese
+            });
+
+            $('.select2-modal').select2({
+                theme: 'bootstrap-5', width: '100%', dropdownParent: $('#importWordModal'), matcher: matchVietnamese
+            });
+
+            // LOGIC LỌC DỮ LIỆU CÂU HỎI & PHÂN TRANG
+            var rowsPerPage = 10;
+            var currentPage = 1;
+
+            $('#filterSubject').change(function () {
+                var subjectId = $(this).val();
+                var $filterChapter = $('#filterChapter');
+
+                $filterChapter.empty().append('<option value="">Tất cả chương</option>');
+
+                if (subjectId) {
+                    $.ajax({
+                        url: '@Url.Action("GetChaptersBySubject", "Questions")',
+                        type: 'GET',
+                        data: { subjectId: subjectId },
+                        success: function (data) {
+                            if (data && data.length > 0) {
+                                $.each(data, function (index, item) {
+                                    $filterChapter.append($('<option>', { value: item.value, text: item.text }));
+                                });
+                            }
+                            $filterChapter.trigger('change.select2');
+                            performFilter();
+                        }
+                    });
+                } else {
+                    $filterChapter.trigger('change.select2');
+                    performFilter();
+                }
+            });
+
+            $('#filterSearch, #filterChapter, #filterLevel, #filterType').on('input change', function () { performFilter(); });
+
+            $('#btnResetFilters').click(function () {
+                $('#filterSearch').val('');
+                $('#filterSubject').val('').trigger('change.select2');
+                $('#filterChapter').empty().append('<option value="">Tất cả chương</option>').trigger('change.select2');
+                $('#filterLevel').val('');
+                $('#filterType').val('');
+                performFilter();
+            });
+
+            // Hàm lọc (Filter)
+            function performFilter() {
+                var rawKeyword = $('#filterSearch').val();
+                var keyword = window.vnNormalize ? window.vnNormalize(rawKeyword) : rawKeyword.toLowerCase().trim();
+                var subjectId = $('#filterSubject').val();
+                var chapterId = $('#filterChapter').val();
+                var level = $('#filterLevel').val();
+                var qType = $('#filterType').val();
+
+                var visibleCount = 0;
+
+                $('.question-row').each(function () {
+                    var row = $(this);
+                    var rawText = row.find('.question-content').text().toLowerCase();
+                    var cleanText = window.vnNormalize ? window.vnNormalize(rawText) : rawText.toLowerCase();
+
+                    var rowSubject = row.attr('data-subject');
+                    var rowChapter = row.attr('data-chapter');
+                    var rowLevel = row.attr('data-level');
+                    var rowType = row.attr('data-type');
+
+                    var matchKeyword = keyword === "" || cleanText.indexOf(keyword) > -1;
+                    var matchSubject = subjectId === "" || rowSubject === subjectId;
+                    var matchChapter = chapterId === "" || rowChapter === chapterId;
+                    var matchLevel = level === "" || rowLevel === level;
+                    var matchType = qType === "" || rowType === qType;
+
+                    if (matchKeyword && matchSubject && matchChapter && matchLevel && matchType) {
+                        row.addClass('filtered-in').removeClass('filtered-out');
+                        visibleCount++;
+                    } else {
+                        row.removeClass('filtered-in').addClass('filtered-out').hide();
+                    }
+                });
+
+                if (visibleCount === 0 && $('.question-row').length > 0) {
+                    $('#noResultsRow').show();
+                    $('#paginationWrapper').hide();
+                } else {
+                    $('#noResultsRow').hide();
+                }
+
+                var currentStt = 1;
+                $('.question-row.filtered-in').each(function () {
+                    $(this).find('.stt-cell').html('<span class="text-muted fw-bold">' + (currentStt++) + '</span>');
+                });
+
+                currentPage = 1;
+                paginate();
+            }
+
+            function paginate() {
+                var visibleRows = $('.question-row.filtered-in');
+                var totalRows = visibleRows.length;
+                var totalPages = Math.ceil(totalRows / rowsPerPage);
+
+                if (totalRows === 0) return;
+
+                visibleRows.hide();
+                var start = (currentPage - 1) * rowsPerPage;
+                var end = start + rowsPerPage;
+                visibleRows.slice(start, end).show();
+
+                renderPagination(totalPages);
+            }
+
+            // ==========================================
+            // THUẬT TOÁN PHÂN TRANG CỬA SỔ TRƯỢT (SLIDING)
+            // ==========================================
+            function renderPagination(totalPages) {
+                var $controls = $('#paginationControls');
+                $controls.empty();
+
+                if (totalPages <= 1) {
+                    $('#paginationWrapper').hide();
+                    return;
+                } else {
+                    $('#paginationWrapper').show();
+                }
+
+                // Nút "Trước"
+                $controls.append(`<li class="page-item mx-1 ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link shadow-none fw-bold rounded-3 border-0 bg-light text-dark" href="#" data-page="${currentPage - 1}">Trước</a></li>`);
+
+                // Thiết lập cấu hình hiển thị tối đa 7 nút
+                var maxPages = 7;
+                var startPage = Math.max(1, currentPage - 3);
+                var endPage = startPage + maxPages - 1;
+
+                if (endPage > totalPages) {
+                    endPage = totalPages;
+                    startPage = Math.max(1, endPage - maxPages + 1);
+                }
+
+                // Nếu có trang ẩn ở đầu thì in số 1 và dấu ...
+                if (startPage > 1) {
+                    $controls.append(`<li class="page-item mx-1"><a class="page-link shadow-none fw-bold rounded-3 border-0 bg-light text-dark" href="#" data-page="1" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">1</a></li>`);
+                    if (startPage > 2) {
+                        $controls.append(`<li class="page-item mx-1 disabled"><span class="page-link shadow-none fw-bold rounded-3 border-0 bg-transparent text-dark" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">...</span></li>`);
+                    }
+                }
+
+                // In các trang trong khoảng trượt
+                for (var i = startPage; i <= endPage; i++) {
+                    var activeClass = currentPage === i ? 'bg-primary text-white' : 'bg-light text-dark';
+                    $controls.append(`<li class="page-item mx-1 ${currentPage === i ? 'active' : ''}"><a class="page-link shadow-none fw-bold rounded-3 border-0 ${activeClass}" href="#" data-page="${i}" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">${i}</a></li>`);
+                }
+
+                // Nếu có trang ẩn ở cuối thì in dấu ... và số trang cuối
+                if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) {
+                        $controls.append(`<li class="page-item mx-1 disabled"><span class="page-link shadow-none fw-bold rounded-3 border-0 bg-transparent text-dark" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">...</span></li>`);
+                    }
+                    $controls.append(`<li class="page-item mx-1"><a class="page-link shadow-none fw-bold rounded-3 border-0 bg-light text-dark" href="#" data-page="${totalPages}" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">${totalPages}</a></li>`);
+                }
+
+                // Nút "Sau"
+                $controls.append(`<li class="page-item mx-1 ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link shadow-none fw-bold rounded-3 border-0 bg-light text-dark" href="#" data-page="${currentPage + 1}">Sau</a></li>`);
+            }
+
+            $(document).on('click', '.page-link', function(e) {
+                e.preventDefault();
+                var $parent = $(this).parent();
+                if ($parent.hasClass('disabled') || $parent.hasClass('active')) return;
+
+                currentPage = parseInt($(this).attr('data-page'));
+                paginate();
+            });
+
+            performFilter();
+
+            // AJAX XÓA CÂU HỎI
+            $('.btn-delete-ajax').click(function () {
+                var btn = $(this);
+                var form = btn.closest('form');
+                var row = btn.closest('.question-row');
+
+                Swal.fire({
+                    title: 'Xóa câu hỏi này?',
+                    text: "Bạn có chắc chắn muốn xóa không? Mọi đáp án và liên kết trong đề thi sẽ bị xóa vĩnh viễn!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ef4444',
+                    cancelButtonColor: '#94a3b8',
+                    confirmButtonText: 'Đồng ý xóa',
+                    cancelButtonText: 'Hủy bỏ'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: form.attr('action'),
+                            data: form.serialize(),
+                            success: function (res) {
+                                if (res.success) {
+                                    row.fadeOut(300, function () { $(this).remove(); performFilter(); });
+                                    Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã xóa câu hỏi thành công!', showConfirmButton: false, timer: 2000 });
+                                } else {
+                                    Swal.fire('Lỗi!', res.message, 'error');
+                                }
+                            },
+                            error: function () { Swal.fire('Lỗi kết nối!', 'Không thể kết nối đến máy chủ.', 'error'); }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}
